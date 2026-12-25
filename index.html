@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Большой Физтех — Стратегия непрерывного образования 2026-2030</title>
+<style>
+  :root {
+    --bg-dark: #07111C;
+    --bg-card: rgba(15, 30, 46, 0.78);
+    --bg-light: #F8FAFC;
+    --navy: #0F2537;
+    --emerald: #10B981;
+    --emerald-bright: #34D399;
+    --teal: #0D9488;
+    --text-light: #F1F5F9;
+    --text-muted: #94A3B8;
+    --text-dark: #1E293B;
+    --border-dark: rgba(148, 163, 184, 0.16);
+    --border-light: #E2E8F0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-light);
+    overflow-x: hidden;
+    line-height: 1.5;
+  }
+
+  /* Top Progress & Nav */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(7, 17, 28, 0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-dark);
+  }
+  .nav-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 1.6px;
+    color: var(--emerald-bright);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-dot {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--emerald);
+    box-shadow: 0 0 12px var(--emerald);
+    animation: pulse 2s infinite;
+  }
+  .nav-links {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--emerald-bright); }
+  .progress-bar {
+    height: 3px;
+    background: linear-gradient(90deg, var(--emerald), #38BDF8);
+    width: 0%;
+    transition: width 0.1s ease-out;
+  }
+
+  /* Sections */
+  section {
+    padding: 86px 24px;
+    position: relative;
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+  .sec-light {
+    background: var(--bg-light);
+    color: var(--text-dark);
+  }
+  .sec-dark {
+    background: linear-gradient(160deg, #07111C 0%, #0F2236 100%);
+    color: var(--text-light);
+  }
+  .sec-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--emerald);
+    margin-bottom: 10px;
+  }
+  .sec-light .sec-tag { color: var(--teal); }
+  h1, h2 {
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  h1 { font-size: clamp(28px, 4vw, 44px); }
+  h2 { font-size: clamp(24px, 3vw, 34px); }
+  .sec-sub {
+    font-size: 16px;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+    max-width: 780px;
+  }
+  .sec-light .sec-sub { color: #475569; }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 96px;
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 40px;
+    align-items: center;
+  }
+  @media (max-width: 920px) {
+    .hero-grid, .grid-2, .grid-3, .mto-layout { grid-template-columns: 1fr !important; }
+    .nav-links { display: none; }
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-top: 28px;
+  }
+  .kpi-box {
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    border-radius: 14px;
+    padding: 16px 18px;
+    transition: transform 0.25s, border-color 0.25s;
+  }
+  .kpi-box:hover {
+    transform: translateY(-3px);
+    border-color: var(--emerald-bright);
+  }
+  .kpi-num {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--emerald-bright);
+    line-height: 1.1;
+  }
+  .kpi-label {
+    font-size: 12.5px;
+    color: #CBD5E1;
+    margin-top: 4px;
+  }
+
+  /* Rotating Ecosystem Orbit */
+  .orbit-wrap {
+    position: relative;
+    width: 380px;
+    height: 380px;
+    margin: 0 auto;
+    max-width: 100%;
+  }
+  .orbit-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(52, 211, 153, 0.35);
+    animation: spinSlow 28s linear infinite;
+  }
+  .orbit-ring-2 {
+    position: absolute;
+    inset: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    animation: spinReverse 18s linear infinite;
+  }
+  .orbit-center {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(16,185,129,0.28) 0%, rgba(15,37,55,0.95) 75%);
+    border: 2px solid var(--emerald);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 0 35px rgba(16, 185, 129, 0.25);
+    z-index: 3;
+  }
+  .orbit-node {
+    position: absolute;
+    background: #0F2537;
+    border: 1.5px solid var(--emerald);
+    border-radius: 12px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #ECFDF5;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+    z-index: 4;
+    white-space: nowrap;
+  }
+  .n-top { top: 4px; left: 50%; transform: translateX(-50%); }
+  .n-right { right: -10px; top: 50%; transform: translateY(-50%); }
+  .n-bottom { bottom: 4px; left: 50%; transform: translateX(-50%); }
+  .n-left { left: -10px; top: 50%; transform: translateY(-50%); }
+
+  /* Grids & Cards */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+  .card {
+    border-radius: 16px;
+    padding: 22px 24px;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .sec-dark .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-dark);
+  }
+  .sec-light .card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-light);
+    box-shadow: 0 4px 18px rgba(15, 37, 55, 0.05);
+  }
+  .card:hover { transform: translateY(-3px); }
+
+  /* Accordion / Plus buttons */
+  .plus-card {
+    cursor: pointer;
+    position: relative;
+  }
+  .plus-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .plus-btn {
+    width: 30px; height: 30px;
+    min-width: 30px;
+    border-radius: 50%;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1.5px solid var(--emerald);
+    color: var(--emerald);
+    font-size: 20px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s, background 0.2s, color 0.2s;
+  }
+  .plus-card.open .plus-btn {
+    transform: rotate(45deg);
+    background: var(--emerald);
+    color: #07111C;
+  }
+  .plus-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, margin-top 0.3s ease, opacity 0.3s ease;
+    opacity: 0;
+  }
+  .plus-card.open .plus-body {
+    max-height: 520px;
+    margin-top: 14px;
+    opacity: 1;
+    padding-top: 12px;
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+  }
+
+  /* Animated Bars */
+  .bar-track {
+    background: rgba(148, 163, 184, 0.18);
+    border-radius: 8px;
+    height: 26px;
+    overflow: hidden;
+    position: relative;
+    margin: 6px 0 12px 0;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 8px;
+    background: linear-gradient(90deg, var(--teal), var(--emerald-bright));
+    width: 0%;
+    transition: width 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #07111C;
+  }
+
+  /* Tabs & Simulator */
+  .tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+  .tab-btn {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border-light);
+    background: #FFFFFF;
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .sec-dark .tab-btn {
+    background: rgba(255,255,255,0.06);
+    border-color: var(--border-dark);
+    color: var(--text-light);
+  }
+  .tab-btn.active {
+    background: var(--emerald);
+    border-color: var(--emerald);
+    color: #07111C;
+  }
+
+  /* Interactive Timeline */
+  .timeline-track {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin: 22px 0;
+  }
+  @media (max-width: 800px) {
+    .timeline-track { grid-template-columns: 1fr; }
+  }
+  .tl-step {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 14px;
+    padding: 16px;
+    position: relative;
+    transition: all 0.3s;
+  }
+  .tl-step.highlight {
+    background: rgba(16, 185, 129, 0.14);
+    border-color: var(--emerald);
+  }
+  .tl-step.danger {
+    background: rgba(239, 68, 68, 0.12);
+    border-color: #EF4444;
+  }
+  .tl-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--emerald);
+    margin-bottom: 10px;
+    box-shadow: 0 0 0 4px rgba(16,185,129,0.25);
+    animation: pulse 2s infinite;
+  }
+  .tl-step.danger .tl-dot {
+    background: #EF4444;
+    box-shadow: 0 0 0 4px rgba(239,68,68,0.25);
+  }
+
+  /* MTO Floorplan Interactive */
+  .mto-layout {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .blueprint-box {
+    background: #0B1928;
+    border: 1.5px solid #1E3A5F;
+    border-radius: 16px;
+    padding: 20px;
+    position: relative;
+    color: #E2E8F0;
+    background-image:
+      linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .hotspot {
+    position: absolute;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--emerald);
+    color: #07111C;
+    font-weight: 900;
+    font-size: 18px;
+    border: 2px solid #FFFFFF;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 0 rgba(16,185,129,0.7);
+    animation: hotspotPulse 2s infinite;
+    transition: transform 0.2s;
+  }
+  .hotspot:hover, .hotspot.active {
+    transform: scale(1.18);
+    background: #38BDF8;
+  }
+
+  /* Modal for Blueprints / Details */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 17, 28, 0.86);
+    backdrop-filter: blur(8px);
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-card {
+    background: #0F2236;
+    border: 1.5px solid var(--emerald);
+    border-radius: 18px;
+    max-width: 860px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px;
+    color: #F8FAFC;
+    position: relative;
+    animation: modalIn 0.25s ease-out;
+  }
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.08);
+    color: #FFFFFF;
+    font-size: 20px;
+    cursor: pointer;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--emerald);
+    color: #07111C;
+    font-weight: 700;
+    font-size: 13.5px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+    text-decoration: none;
+  }
+  .btn-primary:hover { transform: translateY(-2px); background: var(--emerald-bright); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { background: var(--navy); color: #FFF; padding: 12px; text-align: left; }
+  td { padding: 12px; border-bottom: 1px solid var(--border-light); vertical-align: top; }
+  .badge { display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 700; }
+  .b-green { background: #D1FAE5; color: #065F46; }
+  .b-amber { background: #FEF3C7; color: #92400E; }
+  .b-blue { background: #DBEAFE; color: #1E40AF; }
+
+  .quote {
+    background: rgba(16, 185, 129, 0.1);
+    border-left: 3px solid var(--emerald);
+    padding: 12px 16px;
+    font-size: 13px;
+    font-style: italic;
+    border-radius: 0 8px 8px 0;
+  }
+
+  /* Reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(22px); transition: all 0.65s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.65; transform: scale(1.18); }
+  }
+  @keyframes hotspotPulse {
+    0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.7); }
+    70% { box-shadow: 0 0 0 14px rgba(16,185,129,0); }
+    100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+  }
+  @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+  @keyframes modalIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand"><span class="brand-dot"></span> БОЛЬШОЙ ФИЗТЕХ · 2026-2030</div>
+    <div class="nav-links">
+      <a href="#risks">Риски и Сириус</a>
+      <a href="#spo">СПО и Профессионалитет</a>
+      <a href="#army">Симулятор отсрочки</a>
+      <a href="#scenarios">3 сценария</a>
+      <a href="#mto">Чертежи и МТО</a>
+      <a href="#roadmap">Дорожная карта</a>
+    </div>
+  </div>
+  <div class="progress-bar" id="progressBar"></div>
+</nav>
+
+<!-- HERO -->
+<section class="sec-dark hero" id="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="sec-tag">ЭКСПЕРТНОЕ ПРЕДЛОЖЕНИЕ · ДЕКАБРЬ 2026</div>
+      <h1>Непрерывная траектория:<br><span style="color:var(--emerald-bright)">Школа - Колледж - ОУ ВО</span></h1>
+      <p class="sec-sub">Правовая архитектура, статистика РФ, аудит МТО кампуса и поэтапная дорожная карта 2026-2030 гг. для Дмитрия Боровикова и Игоря Рыбакова</p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="#army" class="btn-primary">Запустить симулятор траектории →</a>
+        <a href="#mto" class="btn-primary" style="background:rgba(255,255,255,0.1); color:#FFF; border:1px solid rgba(255,255,255,0.25);">Открыть чертежи и МТО</a>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-num"><span class="countup" data-target="26">0</span></div>
+          <div class="kpi-label">учеников текущего 8-го класса (2026/27)</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-num"><span class="countup" data-target="30">0</span> лет</div>
+          <div class="kpi-label">горизонт образовательной экосистемы</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-num">16 495,7 м²</div>
+          <div class="kpi-label">кампус на пр-де Лазоревом, д. 7</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-num"><span class="countup" data-target="2030">0</span> год</div>
+          <div class="kpi-label">вход в ОУ ВО в 1-ю волну с отсрочкой</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="orbit-wrap">
+        <div class="orbit-ring"></div>
+        <div class="orbit-ring-2"></div>
+        <div class="orbit-center">
+          <div style="font-size:11px; color:var(--emerald-bright); font-weight:700; letter-spacing:1px;">ЭКОСИСТЕМА</div>
+          <div style="font-size:16px; font-weight:800; margin-top:2px;">Большой Физтех</div>
+          <div style="font-size:11px; color:#94A3B8; margin-top:2px;">2026 - 2030+</div>
+        </div>
+        <div class="orbit-node n-top">1. Школа (8-9 кл.)</div>
+        <div class="orbit-node n-right">2. Колледж (СПО)</div>
+        <div class="orbit-node n-bottom">3. Свой ОУ ВО</div>
+        <div class="orbit-node n-left">4. Индустрия / ИИ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RISKS & SIRIUS (PLUS CARDS) -->
+<section class="sec-light" id="risks">
+  <div class="container reveal">
+    <div class="sec-tag">ПРАВОВОЙ АУДИТ · НАЖМИТЕ НА «+», ЧТОБЫ РАСКРЫТЬ ДЕТАЛИ</div>
+    <h2>Почему исходная схема без СПО и копия «Сириуса» не сработают</h2>
+    <p class="sec-sub">Разбор концепции заказчика от 04.12.2026 по редакции 273-ФЗ на 1 сентября 2026 года и ФЗ № 216-ФЗ</p>
+
+    <div class="grid-2">
+      <div class="card plus-card open" onclick="togglePlus(this)">
+        <div class="plus-header">
+          <div>
+            <div style="font-size:11px; font-weight:700; color:var(--teal);">01 · РИСК ПРИЁМА И ЕГЭ</div>
+            <h3 style="font-size:18px; margin-top:4px;">Жёсткие пороги 2026 года и кейс недоборов (НИУ ВШЭ)</h3>
+          </div>
+          <div class="plus-btn">+</div>
+        </div>
+        <div class="plus-body">
+          <p>После 11 класса приём в любое аккредитованное ОУ ВО (включая частное платное) идёт по конкурсу ЕГЭ. Нельзя добрать целый класс ниже опубликованного в марте проходного балла.</p>
+          <p style="margin-top:8px;"><strong>Факт 2026 года:</strong> госрегулирование платного приёма (лимиты по 40 направлениям, сокращение мест на 13-27%, запрет набора со средним баллом ниже 50-55) привело к жёсткой фиксации порогов даже на коммерции (ситуация с недоборами в НИУ ВШЭ и др. вузах). Диплом СПО снимает этот барьер</p>
+        </div>
+      </div>
+
+      <div class="card plus-card" onclick="togglePlus(this)">
+        <div class="plus-header">
+          <div>
+            <div style="font-size:11px; font-weight:700; color:var(--teal);">02 · ПОДУШКА БЕЗОПАСНОСТИ</div>
+            <h3 style="font-size:18px; margin-top:4px;">Что будет с учениками, которые не пойдут сразу в ОУ ВО</h3>
+          </div>
+          <div class="plus-btn">+</div>
+        </div>
+        <div class="plus-body">
+          <p>Не все 100% из 26 учеников могут захотеть или суметь сразу продолжить обучение в вашем университете. Без СПО подросток остаётся только с аттестатом и баллами ЕГЭ.</p>
+          <p style="margin-top:8px;">С дипломом СПО выпускник уже имеет реальную профессию, право работать по специальности и возможность вернуться к высшему образованию позже в любое удобное время</p>
+        </div>
+      </div>
+
+      <div class="card plus-card" onclick="togglePlus(this)">
+        <div class="plus-header">
+          <div>
+            <div style="font-size:11px; font-weight:700; color:var(--teal);">03 · ПОЧЕМУ НЕ «СИРИУС» (ФЗ № 216-ФЗ)</div>
+            <h3 style="font-size:18px; margin-top:4px;">Специальное разрешение УК вместо лицензии и диплома Минобра</h3>
+          </div>
+          <div class="plus-btn">+</div>
+        </div>
+        <div class="plus-body">
+          <p style="margin-bottom:8px;">Вместо стандартной лицензии НТУ «Сириус» работает по разрешению <strong>АО «УК ИНТЦ «Сириус»</strong> на базе <strong>ФЗ от 29.07.2017 № 216-ФЗ</strong>.</p>
+          <div class="quote">
+            «Согласно части 10.1 статьи 21 ФЗ № 216 обучающиеся Университета обладают всеми правами, предоставляемыми организациям, получившим соответствующие лицензии и государственную аккредитацию... Документы об образовании и (или) о квалификации, выдаваемые Университетом дают их обладателям права, аналогичные правам, предусмотренным для обладателей документов об образовании и (или) о квалификации установленного в соответствии с Федеральным законом от 29.12.2012 № 273-ФЗ образца»
+          </div>
+          <p style="margin-top:8px;">Лоббировать аналогичный закон для новой площадки - это горизонт за 2030 годом. И даже у «Сириуса» есть свой колледж</p>
+        </div>
+      </div>
+
+      <div class="card plus-card" onclick="togglePlus(this)">
+        <div class="plus-header">
+          <div>
+            <div style="font-size:11px; font-weight:700; color:var(--teal);">04 · ПОКУПКА ГОТОВОГО ОУ ВО</div>
+            <h3 style="font-size:18px; margin-top:4px;">Почему свой белый университет с нуля надёжнее покупки</h3>
+          </div>
+          <div class="plus-btn">+</div>
+        </div>
+        <div class="plus-body">
+          <p>Готовые лицензированные вузы на рынке несут высокие риски проверок каждые полгода и репутацию «лавочек по выдаче дипломов» (кейсы «Синергии», МТИ, неприятие выпускников работодателями).</p>
+          <p style="margin-top:8px;">Собственное АНО ВО с нуля даёт чистую историю перед Рособрнадзором, контроль программ и сильный бренд Рыбакова / Физтеха</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPO & STATS -->
+<section class="sec-dark" id="spo">
+  <div class="container reveal">
+    <div class="sec-tag">СТАТИСТИКА РФ · ПРОФЕССИОНАЛИТЕТ · ФГОС СПО</div>
+    <h2>СПО как ускоритель: тренды рынка и актуальные стандарты</h2>
+    <p class="sec-sub">Государственный фокус на СПО открывает быстрый доступ к специальностям ИИ, БПЛА и аддитивных технологий</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="font-size:17px; margin-bottom:14px;">Рост выбора СПО среди 9-классников РФ (Минпросвещения)</h3>
+        <div style="font-size:13px; color:#CBD5E1;">2018 год — доля выпускников 9 классов в СПО</div>
+        <div class="bar-track"><div class="bar-fill" data-width="48%" style="background:#64748B; color:#FFF;">48%</div></div>
+
+        <div style="font-size:13px; color:#CBD5E1;">2025-2026 гг. — доля выпускников 9 классов в СПО</div>
+        <div class="bar-track"><div class="bar-fill" data-width="63%">63%</div></div>
+
+        <div style="font-size:13px; color:#CBD5E1;">Доля технических специальностей на бюджете СПО</div>
+        <div class="bar-track"><div class="bar-fill" data-width="56%">56%+</div></div>
+
+        <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border-dark); display:grid; grid-template-columns:repeat(3,1fr); gap:10px; text-align:center;">
+          <div><div style="font-size:20px; font-weight:800; color:var(--emerald-bright);">601</div><div style="font-size:11px; color:#94A3B8;">кластер Профессионалитета</div></div>
+          <div><div style="font-size:20px; font-weight:800; color:var(--emerald-bright);">>1 700</div><div style="font-size:11px; color:#94A3B8;">колледжей-участников</div></div>
+          <div><div style="font-size:20px; font-weight:800; color:var(--emerald-bright);">4,9</div><div style="font-size:11px; color:#94A3B8;">чел/место конкурс 2026</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:17px; margin-bottom:12px;">Коды ФГОС СПО и акценты «Профессионалитета»</h3>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div style="background:rgba(255,255,255,0.05); padding:10px 14px; border-radius:10px; border-left:3px solid var(--emerald);">
+            <strong style="color:var(--emerald-bright);">09.02.13</strong> — Интеграция решений с применением технологий искусственного интеллекта
+          </div>
+          <div style="background:rgba(255,255,255,0.05); padding:10px 14px; border-radius:10px; border-left:3px solid var(--emerald);">
+            <strong style="color:var(--emerald-bright);">25.02.08</strong> — Эксплуатация беспилотных авиационных систем (БПЛА)
+          </div>
+          <div style="background:rgba(255,255,255,0.05); padding:10px 14px; border-radius:10px; border-left:3px solid var(--emerald);">
+            <strong style="color:var(--emerald-bright);">15.02.09</strong> — Аддитивные технологии (3D-производство и прототипирование)
+          </div>
+        </div>
+        <div class="card plus-card" style="margin-top:14px; padding:14px; background:rgba(16,185,129,0.08);" onclick="togglePlus(this)">
+          <div class="plus-header">
+            <strong style="font-size:13.5px; color:var(--emerald-bright);">Почему в «Профессионалитете» не каждый колледж и что он даёт?</strong>
+            <div class="plus-btn" style="width:24px; height:24px; min-width:24px; font-size:16px;">+</div>
+          </div>
+          <div class="plus-body">
+            <p style="font-size:12.5px;">Участвуют только победители конкурсного отбора Минпросвещения в кластере с предприятием-партнёром. Преимущества: гранты на лаборатории под ключ, сокращение сроков обучения на 30-40%, гарантированный найм</p>
+            <p style="font-size:12.5px; margin-top:6px;"><strong>Важно (273-ФЗ ред. 01.09.2026):</strong> приём в ОУ ВО без ЕГЭ возможен только по совпадению профиля СПО и ВО</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARMY DEFERRAL SIMULATOR -->
+<section class="sec-light" id="army">
+  <div class="container reveal">
+    <div class="sec-tag">ИНТЕРАКТИВНЫЙ СИМУЛЯТОР · 53-ФЗ СТ. 24 П. 2 ПП. «А»</div>
+    <h2>Как работает отсрочка от армии для 26 учеников</h2>
+    <p class="sec-sub">Переключите режим траектории, чтобы увидеть разницу в сроках и сохранении права на отсрочку в ОУ ВО</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="setSimMode('spo', this)">✓ С СПО (срочное лицензирование к 2028 г.)</button>
+      <button class="tab-btn" onclick="setSimMode('nospo', this)">⚠ Без СПО (исходная схема 10-11 кл.)</button>
+    </div>
+
+    <div class="card" style="background:var(--navy); color:#FFF;" id="simBox">
+      <div class="timeline-track" id="simTimeline"></div>
+      <div id="simConclusion" style="padding:14px 18px; border-radius:10px; background:rgba(16,185,129,0.16); border:1px solid var(--emerald); font-size:14px;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 SCENARIOS -->
+<section class="sec-dark" id="scenarios">
+  <div class="container reveal">
+    <div class="sec-tag">СТРАТЕГИЧЕСКИЙ ВЫБОР · 3 СЦЕНАРИЯ</div>
+    <h2>Сравнение сценариев развития проекта</h2>
+    <p class="sec-sub">Выберите сценарий для детального разбора или откройте сводную таблицу сравнения</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showScenario('all', this)">Сравнить все 3</button>
+      <button class="tab-btn" onclick="showScenario('s1', this)">Сценарий 1. Базовый</button>
+      <button class="tab-btn" onclick="showScenario('s2', this)">Сценарий 2. Сбалансированный</button>
+      <button class="tab-btn" onclick="showScenario('s3', this)">Сценарий 3. Целевой (Свой ОУ ВО)</button>
+    </div>
+
+    <div id="scAll" class="card sec-light" style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr><th>Сценарий</th><th>Механика</th><th>Плюсы</th><th>Минусы и риски</th><th>Сроки</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Базовый</strong><br><span class="badge b-amber">Без СПО и ОУ ВО</span></td>
+            <td>Школа 10-11 кл. + ДПО и сетевой договор с ОУ ВО-партнёром</td>
+            <td>Минимальные вложения на старте</td>
+            <td>Порог ЕГЭ (кейс ВШЭ 2026), нет страховки СПО, зависимость от партнёра</td>
+            <td>2026-2030 гг.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Сбалансированный</strong><br><span class="badge b-blue">Своё СПО + Сетевой ОУ ВО</span></td>
+            <td>Колледж СПО на базе школы (выпуск до 18 лет) -> ОУ ВО-партнёр без ЕГЭ</td>
+            <td>Быстрый старт СПО, подушка безопасности, отсрочка в ОУ ВО</td>
+            <td>Зависимость от квот и условий приёма партнёрского ОУ ВО</td>
+            <td>СПО: 2027-2028.<br>ОУ ВО: 2030</td>
+          </tr>
+          <tr>
+            <td><strong>3. Целевой</strong><br><span class="badge b-green">Своё СПО + Свой ОУ ВО</span></td>
+            <td>Своё СПО + создание АНО ВО (от 3 УГСН), внешний набор 2027-2029, аккредитация к 2030</td>
+            <td>Полная автономия, бренд, диплом гос. образца, гарантированная отсрочка</td>
+            <td>Макс. объём УМК, ежегодный внешний набор 2027-2029, требования к и.о. ректора</td>
+            <td>Набор ВО: сент. 2027.<br>Аккред.: 2029-2030</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="scDetail" class="card" style="display:none;"></div>
+  </div>
+</section>
+
+<!-- MTO & INTERACTIVE FLOORPLANS -->
+<section class="sec-light" id="mto">
+  <div class="container reveal">
+    <div class="sec-tag">АУДИТ МТО И ПОЭТАЖНЫХ ПЛАНОВ · НАЖМИТЕ НА «+» НА СХЕМЕ</div>
+    <h2>Интерактивная схема кампуса (16 495,7 м²) для СПО и ОУ ВО</h2>
+    <p class="sec-sub">Лазоревый проезд, д. 7 (мощность 550 мест школы + 240 мест ДОО). Нажимайте на точки «+» и этажи</p>
+
+    <div class="mto-layout">
+      <div class="blueprint-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <span style="font-size:12px; font-weight:700; color:#38BDF8; letter-spacing:1px;">ИНТЕРАКТИВНЫЙ ЧЕРТЁЖ-СХЕМА · КАМПУС 16 495,7 М²</span>
+          <button class="btn-primary" style="padding:6px 12px; font-size:12px;" onclick="openModal('explication')">Таблица экспликации +</button>
+        </div>
+
+        <!-- SVG Schematic Campus with Hotspots -->
+        <div style="position:relative; height:290px; border:1px dashed rgba(56,189,248,0.35); border-radius:10px; padding:12px;">
+          <svg viewBox="0 0 600 260" width="100%" height="100%">
+            <!-- Building outline -->
+            <rect x="20" y="20" width="560" height="220" rx="6" fill="rgba(15,37,55,0.65)" stroke="#38BDF8" stroke-width="2"/>
+            <!-- Zones -->
+            <rect x="35" y="35" width="170" height="90" fill="rgba(16,185,129,0.12)" stroke="#10B981" stroke-dasharray="4 3"/>
+            <text x="45" y="55" font-size="11" fill="#34D399" font-weight="700">УЧЕБНЫЕ КЛАССЫ</text>
+            <text x="45" y="72" font-size="9.5" fill="#CBD5E1">20+ каб. (50-63 м²)</text>
+            <text x="45" y="87" font-size="9.5" fill="#CBD5E1">Физика, химия, био</text>
+
+            <rect x="215" y="35" width="170" height="90" fill="rgba(56,189,248,0.12)" stroke="#38BDF8" stroke-dasharray="4 3"/>
+            <text x="225" y="55" font-size="11" fill="#38BDF8" font-weight="700">ЛАБОРАТОРИИ СПО/ВО</text>
+            <text x="225" y="72" font-size="9.5" fill="#CBD5E1">15+ каб. доп. обр. (~50 м²)</text>
+            <text x="225" y="87" font-size="9.5" fill="#CBD5E1">2 мастерские (77-78 м²)</text>
+
+            <rect x="395" y="35" width="170" height="90" fill="rgba(251,191,36,0.1)" stroke="#FBBF24" stroke-dasharray="4 3"/>
+            <text x="405" y="55" font-size="11" fill="#FBBF24" font-weight="700">АКТОВЫЙ ЗАЛ & БИБЛ.</text>
+            <text x="405" y="72" font-size="9.5" fill="#CBD5E1">Зал 370 мест (397,9 м²)</text>
+            <text x="405" y="87" font-size="9.5" fill="#CBD5E1">Читальный + медиатека</text>
+
+            <rect x="35" y="138" width="260" height="88" fill="rgba(16,185,129,0.08)" stroke="#10B981" stroke-dasharray="4 3"/>
+            <text x="45" y="158" font-size="11" fill="#34D399" font-weight="700">СПОРТКОМПЛЕКС И 2 БАССЕЙНА</text>
+            <text x="45" y="175" font-size="9.5" fill="#CBD5E1">Спортзал 650,7 м² + Зал единоборств 332,6 м²</text>
+            <text x="45" y="190" font-size="9.5" fill="#CBD5E1">Бассейн 25м (317,4 м²) + Универсальный 203,7 м²</text>
+
+            <rect x="305" y="138" width="260" height="88" fill="rgba(148,163,184,0.12)" stroke="#94A3B8" stroke-dasharray="4 3"/>
+            <text x="315" y="158" font-size="11" fill="#E2E8F0" font-weight="700">ПИТАНИЕ, МЕДБЛОК И МГН</text>
+            <text x="315" y="175" font-size="9.5" fill="#CBD5E1">Столовая 235,6 м² + пищеблок, медблок (4 каб.)</text>
+            <text x="315" y="190" font-size="9.5" fill="#CBD5E1">Лифты, санузлы МГН, зоны безопасности</text>
+          </svg>
+
+          <!-- Hotspots -->
+          <button class="hotspot active" style="top:16%; left:29%;" onclick="selectZone('classes', this)" title="Учебные классы">+</button>
+          <button class="hotspot" style="top:16%; left:59%;" onclick="selectZone('labs', this)" title="Лаборатории ИИ и БПЛА">+</button>
+          <button class="hotspot" style="top:16%; left:88%;" onclick="selectZone('hall', this)" title="Актовый зал и библиотека">+</button>
+          <button class="hotspot" style="top:64%; left:42%;" onclick="selectZone('sport', this)" title="Спорт и бассейны">+</button>
+          <button class="hotspot" style="top:64%; left:88%;" onclick="selectZone('med', this)" title="Питание, медблок, МГН">+</button>
+        </div>
+
+        <div id="zoneDetail" style="margin-top:14px; padding:14px; background:rgba(255,255,255,0.06); border-radius:10px; border-left:3px solid var(--emerald);">
+          <strong style="color:var(--emerald-bright);">Учебные классы и спецкабинеты:</strong> 20+ классов по 50-63 м², физика (87,7 м²), химия (87,8 м²), биология (87,7 м²) с лаборантскими. Закрывают требования ФГОС СПО и ОУ ВО к лекционным и практическим занятиям с запасом
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="position:relative; border-radius:12px; overflow:hidden; margin-bottom:14px; cursor:pointer; border:1px solid var(--border-light);" onclick="openPhotoModal()">
+          <img src="campus.jpg" alt="Кампус Школа-пансион Большого Физтеха" style="width:100%; height:175px; object-fit:cover; display:block; transition:transform 0.4s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+          <div style="position:absolute; bottom:10px; right:10px; background:rgba(15,37,55,0.85); color:#34D399; font-size:11.5px; font-weight:700; padding:5px 10px; border-radius:8px; border:1px solid #10B981;">Увеличить фото кампуса +</div>
+        </div>
+        <h3 style="font-size:18px; margin-bottom:14px;">Площади по этажам и вывод по МТО</h3>
+        <div style="font-size:13px;">Подвал — <strong>2 962,1 м²</strong></div>
+        <div class="bar-track"><div class="bar-fill" data-width="54%" style="background:#64748B; color:#FFF;">2 962</div></div>
+
+        <div style="font-size:13px;">1 этаж — <strong>3 145,4 м²</strong></div>
+        <div class="bar-track"><div class="bar-fill" data-width="57%">3 145</div></div>
+
+        <div style="font-size:13px;">2 этаж — <strong>5 490,6 м²</strong></div>
+        <div class="bar-track"><div class="bar-fill" data-width="100%">5 490</div></div>
+
+        <div style="font-size:13px;">3 этаж — <strong>4 897,6 м²</strong></div>
+        <div class="bar-track"><div class="bar-fill" data-width="89%">4 897</div></div>
+
+        <div style="margin-top:14px; padding:12px; background:#ECFDF5; border-radius:10px; border:1px solid #A7F3D0; font-size:13px; color:#065F46;">
+          <strong>Юридический вывод по ПП РФ № 1490:</strong> лицензирование СПО (на текущем ОАНО) и ОУ ВО (на отдельном АНО ВО) на этих площадях полностью возможно при закреплении кабинетов в справке о МТО и оформлении договора пользования для АНО ВО
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP & BUDGET -->
+<section class="sec-dark" id="roadmap">
+  <div class="container reveal">
+    <div class="sec-tag">ДОРОЖНАЯ КАРТА 2026-2030 И СЛЕДУЮЩИЕ ШАГИ</div>
+    <h2>Этапы запуска и регламентные сроки</h2>
+    <p class="sec-sub">По ПП РФ № 1490 (лицензия — 5 раб. дней) и ПП РФ № 797 (аккредитация — 20 раб. дней). Нажмите на этап «+»</p>
+
+    <div class="grid-3">
+      <div class="card plus-card open" onclick="togglePlus(this)">
+        <div class="plus-header">
+          <div>
+            <div style="color:var(--emerald-bright); font-weight:800; font-size:18px;">2027</div>
+            <div style="font-weight:700; font-size:15px;">Старт, лицензии, 1-й набор ВО</div>
+          </div>
+          <div class="plus-btn">+</div>
+        </div>
+        <div class="plus-body">
+          <p>• <strong>Январь 2027:</strong> выбор сценария, аудит лицензии школы и штата</p>
+          <p>• <strong>Февраль-март:</strong> регистрация АНО ВО (Минюст), УМК на 3 УГСН, гарантийные письма ППС и и.о. ректора</p>
+          <p>• <strong>Март 2027:</strong> старт приёмной кампании ВО</p>
+          <p>• <strong>Август-сентябрь 2027:</strong> получение лицензий СПО и ВО, зачисление пилотной группы ВО</p>
+        </div>
+      </div>
+
+      <div class="card plus-card open" onclick="togglePlus(this)">
+        <div class="plus-header">
+          <div>
+            <div style="color:var(--emerald-bright); font-weight:800; font-size:18px;">2028</div>
+            <div style="font-weight:700; font-size:15px;">Зачисление 26 учеников в СПО</div>
+          </div>
+          <div class="plus-btn">+</div>
+        </div>
+        <div class="plus-body">
+          <p>• <strong>Июнь 2028:</strong> выпуск 26 учеников из 9 класса школы</p>
+          <p>• <strong>Сентябрь 2028:</strong> зачисление на 1 курс СПО (программа 10-11 классов за 1 год в интенсивном режиме)</p>
+          <p>• <strong>Сентябрь 2028:</strong> 2-й внешний набор в ОУ ВО</p>
+        </div>
+      </div>
+
+      <div class="card plus-card open" onclick="togglePlus(this)">
+        <div class="plus-header">
+          <div>
+            <div style="color:var(--emerald-bright); font-weight:800; font-size:18px;">2029-2030</div>
+            <div style="font-weight:700; font-size:15px;">Аккредитация и переход в ОУ ВО</div>
+          </div>
+          <div class="plus-btn">+</div>
+        </div>
+        <div class="plus-body">
+          <p>• <strong>Март 2029:</strong> подача заявления на госаккредитацию ОУ ВО (на 3-м курсе первого набора)</p>
+          <p>• <strong>2030 год:</strong> получение бессрочной аккредитации ОУ ВО, выпуск учеников СПО до 18 лет и зачисление в 1-ю волну с отсрочкой</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:24px; background:rgba(16,185,129,0.1); border:1px solid var(--emerald);">
+      <h3 style="font-size:16px; color:var(--emerald-bright); margin-bottom:8px;">Что нужно от заказчика в январе 2027 для финализации сметы и старта:</h3>
+      <p style="font-size:13.5px; color:#E2E8F0;">1. Приложение к лицензии № Л035-01298-77/05393973 · 2. Справка по текущему штату и степеням · 3. Документы о праве пользования зданием на Лазоревом, д. 7 · 4. Выбор сценария (2 или 3)</p>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL PHOTO -->
+<div class="modal-overlay" id="photoModal" onclick="if(event.target===this) closePhotoModal()">
+  <div class="modal-card" style="max-width:960px; padding:18px;">
+    <button class="modal-close" onclick="closePhotoModal()">×</button>
+    <h3 style="color:var(--emerald-bright); font-size:17px; margin-bottom:10px;">Кампус «Школа-пансион Большого Физтеха» (пр-д Лазоревый, д. 7 · 16 495,7 м²)</h3>
+    <img src="campus.jpg" alt="Кампус Большого Физтеха" style="width:100%; border-radius:12px; display:block;">
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h3 style="color:var(--emerald-bright); font-size:20px; margin-bottom:12px;">Сводная экспликация здания (пр-д Лазоревый, д. 7)</h3>
+    <p style="font-size:13px; color:#CBD5E1; margin-bottom:14px;">По состоянию на 01.04.2026 · Дошкольное учреждение (240 мест) и школа (550 мест)</p>
+    <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:12px; font-size:13px;">
+      <div style="background:rgba(255,255,255,0.05); padding:12px; border-radius:10px;">
+        <strong style="color:#38BDF8;">Подвал (2 962,1 м²)</strong><br>Зал единоборств 332,6 м², зал бальных танцев 55,9 м², тех. помещения бассейнов, серверная, венткамеры, раздевалки
+      </div>
+      <div style="background:rgba(255,255,255,0.05); padding:12px; border-radius:10px;">
+        <strong style="color:#38BDF8;">1 этаж (3 145,4 м²)</strong><br>Спортивный зал 650,7 м² + балкон 126,1 м², учебные кабинеты (50-63 м²), кабинеты доп. образования, зимний сад, методический кабинет
+      </div>
+      <div style="background:rgba(255,255,255,0.05); padding:12px; border-radius:10px;">
+        <strong style="color:#38BDF8;">2 этаж (5 490,6 м²)</strong><br>Бассейн 25 м (317,4 м²) + детсад (72,2 м²), универсальный зал 203,7 м², столовая 235,6 м², медблок, мастерская 78,1 м², лаборантские, классы
+      </div>
+      <div style="background:rgba(255,255,255,0.05); padding:12px; border-radius:10px;">
+        <strong style="color:#38BDF8;">3 этаж (4 897,6 м²)</strong><br>Актовый зал 370 мест (397,9 м²), библиотека 186,5 м² + медиатека 55,5 м², физика/химия/биология (~88 м² + лаб.), мастерская 77,1 м², черчение/ИЗО 86,2 м²
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    document.getElementById('progressBar').style.width = pct + '%';
+  });
+
+  // Plus cards
+  function togglePlus(el) {
+    el.classList.toggle('open');
+  }
+
+  // Reveal + Bars + CountUp
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        entry.target.querySelectorAll('.bar-fill').forEach(b => {
+          b.style.width = b.dataset.width;
+        });
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // CountUp Hero
+  document.querySelectorAll('.countup').forEach(el => {
+    const target = +el.dataset.target;
+    let cur = 0;
+    const step = Math.max(1, Math.ceil(target / 40));
+    const timer = setInterval(() => {
+      cur += step;
+      if (cur >= target) { el.textContent = target; clearInterval(timer); }
+      else el.textContent = cur;
+    }, 28);
+  });
+
+  // Simulator
+  function setSimMode(mode, btn) {
+    document.querySelectorAll('#army .tab-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    const tl = document.getElementById('simTimeline');
+    const conc = document.getElementById('simConclusion');
+    if (mode === 'spo') {
+      tl.innerHTML = `
+        <div class="tl-step"><div class="tl-dot"></div><strong>2026-2027</strong><br><span style="font-size:12px;color:#CBD5E1;">8 класс (26 чел.)<br>Лицензирование СПО</span></div>
+        <div class="tl-step"><div class="tl-dot"></div><strong>2027-2028</strong><br><span style="font-size:12px;color:#CBD5E1;">9 класс + ОГЭ.<br>Зачисление в колледж</span></div>
+        <div class="tl-step highlight"><div class="tl-dot"></div><strong>2028-2029 (1 курс)</strong><br><span style="font-size:12px;color:#ECFDF5;">10-11 кл. за 1 год в СПО<br>(уплотнённый план)</span></div>
+        <div class="tl-step highlight"><div class="tl-dot"></div><strong>2029-2030 (2-3 курс)</strong><br><span style="font-size:12px;color:#ECFDF5;">Сокращение до 6 мес.<br>Диплом СПО до 18 лет</span></div>
+        <div class="tl-step highlight"><div class="tl-dot"></div><strong>2030 (ОУ ВО)</strong><br><span style="font-size:12px;color:#ECFDF5;">1-я волна без ЕГЭ.<br>Отсрочка сохранена!</span></div>`;
+      conc.style.background = 'rgba(16,185,129,0.16)';
+      conc.style.borderColor = '#10B981';
+      conc.innerHTML = '<strong>Результат:</strong> выпуск из СПО происходит до 18 лет (право на отсрочку не использовано). В 2030 году юноши поступают в ОУ ВО по профилю без ЕГЭ и впервые законно получают отсрочку от армии на весь срок вуза';
+    } else {
+      tl.innerHTML = `
+        <div class="tl-step"><div class="tl-dot"></div><strong>2026-2027</strong><br><span style="font-size:12px;color:#CBD5E1;">8 класс (26 чел.)</span></div>
+        <div class="tl-step"><div class="tl-dot"></div><strong>2027-2028</strong><br><span style="font-size:12px;color:#CBD5E1;">9 класс + ОГЭ</span></div>
+        <div class="tl-step"><div class="tl-dot"></div><strong>2028-2029</strong><br><span style="font-size:12px;color:#CBD5E1;">10 класс + ДПО</span></div>
+        <div class="tl-step danger"><div class="tl-dot"></div><strong>2029-2030</strong><br><span style="font-size:12px;color:#FECACA;">11 класс + ЕГЭ.<br>Нет страховки СПО</span></div>
+        <div class="tl-step danger"><div class="tl-dot"></div><strong>2030 (ОУ ВО)</strong><br><span style="font-size:12px;color:#FECACA;">Конкурс ЕГЭ.<br>Риск непрохождения</span></div>`;
+      conc.style.background = 'rgba(239,68,68,0.14)';
+      conc.style.borderColor = '#EF4444';
+      conc.innerHTML = '<strong>Риск:</strong> обязательный ЕГЭ и жёсткий проходной балл на платные места (пример ограничений 2026 г.). Если ученик не проходит по конкурсу или не идёт в ОУ ВО - у него нет профессии и диплома СПО';
+    }
+  }
+  setSimMode('spo');
+
+  // Scenarios
+  const scData = {
+    s1: { title: 'Сценарий 1. Базовый (Без СПО и без своего ОУ ВО)', text: 'Школа доучивает детей до 11 класса. Параллельно идут модули ДПО и сетевой договор с партнёрским ОУ ВО. Минимальные затраты, но сохраняются все риски ЕГЭ и зависимость от приёмной кампании партнёра.' },
+    s2: { title: 'Сценарий 2. Сбалансированный (Своё СПО + Сетевой ОУ ВО)', text: 'На базе действующего ОАНО лицензируем СПО к 2028 году. Дети проходят 10-11 кл. за 1 курс СПО, получают диплом до 18 лет и без ЕГЭ по профилю переходят в аккредитованный ОУ ВО-партнёр с сохранением отсрочки.' },
+    s3: { title: 'Сценарий 3. Целевой (Своё СПО + Свой ОУ ВО к 2030 году)', text: 'Оптимальная целевая модель: колледж страхует детей, а параллельно регистрируется АНО ВО (от 3 УГСН). В марте 2027 объявляется набор внешней пилотной группы (сентябрь 2027), в марте 2029 подаём на аккредитацию, к 2030 году дети заходят в свой аккредитованный университет.' }
+  };
+  function showScenario(key, btn) {
+    document.querySelectorAll('#scenarios .tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const allBox = document.getElementById('scAll');
+    const detBox = document.getElementById('scDetail');
+    if (key === 'all') {
+      allBox.style.display = 'block';
+      detBox.style.display = 'none';
+    } else {
+      allBox.style.display = 'none';
+      detBox.style.display = 'block';
+      detBox.innerHTML = `<h3 style="color:var(--emerald-bright); margin-bottom:10px;">${scData[key].title}</h3><p style="color:#E2E8F0; font-size:15px;">${scData[key].text}</p>`;
+    }
+  }
+
+  // Hotspots MTO
+  const zones = {
+    classes: '<strong style="color:var(--emerald-bright);">Учебные классы и спецкабинеты:</strong> 20+ классов по 50-63 м², физика (87,7 м²), химия (87,8 м²), биология (87,7 м²) с лаборантскими. Закрывают требования ФГОС СПО и ОУ ВО к лекционным и практическим занятиям с запасом',
+    labs: '<strong style="color:#38BDF8;">Лаборатории СПО и ОУ ВО (ИИ, БПЛА, 3D):</strong> 15+ кабинетов доп. образования по ~50 м² и 2 мастерские (77,1 и 78,1 м²) легко переоборудуются под профильные лаборатории 09.02.13, 25.02.08 и 15.02.09 без капитальной перестройки',
+    hall: '<strong style="color:#FBBF24;">Актовый зал и библиотека (ЭБС/ЭИОС):</strong> актовый зал на 370 мест (397,9 м²) подходит для поточных лекций ОУ ВО; читальный зал (186,5 м²), медиатека (55,5 м²) и серверная (21,1 м²) закрывают требования по библиотеке и ЭИОС',
+    sport: '<strong style="color:var(--emerald-bright);">Спорткомплекс и бассейны:</strong> спортзал 650,7 м² (с балконом 126,1 м²), зал единоборств 332,6 м², универсальный зал 203,7 м² и 2 бассейна (317,4 и 72,2 м²) — премиум-база для физкультуры школы, СПО и ОУ ВО',
+    med: '<strong style="color:#E2E8F0;">Питание, медблок и доступность МГН/ОВЗ:</strong> столовая 235,6 м² с полным пищеблоком, 4 медкабинета (врач, процедурная, прививочный, стоматолог), лифты и санузлы МГН на всех этажах — полное соответствие ст. 37, 41 273-ФЗ и ПП РФ № 1490'
+  };
+  function selectZone(k, btn) {
+    document.querySelectorAll('.hotspot').forEach(h => h.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('zoneDetail').innerHTML = zones[k];
+  }
+
+  function openModal(id) { document.getElementById('modal').classList.add('open'); }
+  function closeModal() { document.getElementById('modal').classList.remove('open'); }
+  function openPhotoModal() { document.getElementById('photoModal').classList.add('open'); }
+  function closePhotoModal() { document.getElementById('photoModal').classList.remove('open'); }
+</script>
+</body>
+</html>
