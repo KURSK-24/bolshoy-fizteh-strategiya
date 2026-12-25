@@ -346,6 +346,15 @@
   .b-soft-blue { background: #EFF6FF; color: #1E40AF; border: 1px dashed #93C5FD; box-shadow: none; font-weight: 600; }
   .b-soft-teal { background: #F0FDFA; color: #115E59; border: 1px dashed #5EEAD4; box-shadow: none; font-weight: 600; }
   .b-ms { background: #FFFFFF; color: #B91C1C; border: 2px solid #DC2626; box-shadow: none; font-weight: 800; font-size: 10.5px; }
+  .bf-links-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+    overflow: visible;
+  }
 
   /* Visual Hero Photo Full Width */
   .hero-photo-wrap {
@@ -909,7 +918,7 @@
         <tr><td>ЭИОС, ЭБС уровня ВО и дооснащение лабораторий ВО</td><td>CAPEX</td><td>Лицензионные базы + спец. оборудование по ФГОС ВО</td><td class="num-col">По спецификации МТО</td></tr>
         <tr><td>Содержание управленческого ядра ВО + ППС (2027-2029)</td><td>OPEX</td><td>И.о. ректора, проректор, метод. отдел, базовый ППС</td><td class="num-col">По штатному расписанию</td></tr>
         <tr><td>Маркетинг и ведение внешнего пилотного набора ВО</td><td>OPEX</td><td>Ежегодный набор в 2027, 2028, 2029 гг. (компенсируется платой за обучение)</td><td class="num-col">По бюджету приёмной кампании</td></tr>
-        <tr class="total-row"><td>ИТОГО запуск и сопровождение экосистемы</td><td>Итого</td><td>Ввод в эксплуатацию + сопровождение до аккредитации 2030 г.</td><td class="num-col">Утверждается с Татьяной и заказчиком</td></tr>
+        <tr class="total-row"><td>ИТОГО запуск и сопровождение экосистемы</td><td>Итого</td><td>Ввод в эксплуатацию + сопровождение до аккредитации 2030 г.</td><td class="num-col">Утверждается с Командой Татьяны Яблоновской и заказчиком</td></tr>
       </tbody>
     </table>
 
@@ -1071,11 +1080,12 @@
   </div>
 
   <div class="bf-gantt-box">
-    <div class="bf-gantt-grid">
+    <div class="bf-gantt-grid" id="bfGanttGrid">
+      <svg id="ganttLinks" class="bf-links-svg"></svg>
       <!-- HEADER -->
       <div class="bf-hd-corner">
         <b>Этапы и потоки проекта</b>
-        <span>Нажмите на любую полосу или кнопку для деталей</span>
+        <span>Взаимосвязанные периоды · нажмите для деталей</span>
       </div>
       <div class="bf-hd-yr" style="grid-column:2/6; grid-row:1;">2027 год</div>
       <div class="bf-hd-yr" style="grid-column:6/10; grid-row:1;">2028 год</div>
@@ -1103,7 +1113,7 @@
         <span class="bf-dot" style="background:#0F2537;"></span>
         <div class="bf-lbl-body">
           <div class="bf-lbl-title">1. Аудит и выбор архитектуры</div>
-          <div class="bf-lbl-sub">Янв 2027 · далее контроль TCO</div>
+          <div class="bf-lbl-sub">Янв 2027 (14-20 дней)</div>
           <button class="btn-more" onclick="openScenario('gs1')">Подробнее →</button>
         </div>
       </div>
@@ -1111,15 +1121,14 @@
       <div class="bf-cell yr-start" style="grid-column:6; grid-row:3;"></div><div class="bf-cell" style="grid-column:7; grid-row:3;"></div><div class="bf-cell" style="grid-column:8; grid-row:3;"></div><div class="bf-cell" style="grid-column:9; grid-row:3;"></div>
       <div class="bf-cell yr-start" style="grid-column:10; grid-row:3;"></div><div class="bf-cell" style="grid-column:11; grid-row:3;"></div><div class="bf-cell" style="grid-column:12; grid-row:3;"></div><div class="bf-cell" style="grid-column:13; grid-row:3;"></div>
       <div class="bf-cell yr-start" style="grid-column:14; grid-row:3;"></div><div class="bf-cell" style="grid-column:15; grid-row:3;"></div><div class="bf-cell" style="grid-column:16; grid-row:3;"></div>
-      <div class="bf-bar b-navy" style="grid-column:2/3; grid-row:3;" onclick="openScenario('gs1')">Янв · Старт</div>
-      <div class="bf-bar b-soft-navy" style="grid-column:3/17; grid-row:3;" onclick="openScenario('gs1')">Контроль вех, финмодели TCO и матрицы 26 учеников</div>
+      <div class="bf-bar b-navy" data-bar="s1" style="grid-column:2/3; grid-row:3;" onclick="openScenario('gs1')">Янв 27</div>
 
       <!-- ROW 2 (grid-row: 4) -->
       <div class="bf-lbl" style="grid-row:4;">
         <span class="bf-dot" style="background:#2563EB;"></span>
         <div class="bf-lbl-body">
           <div class="bf-lbl-title">2. Юр. база (АНО ВО) и УМК</div>
-          <div class="bf-lbl-sub">Минюст, ОКВЭД, ФГОС СПО и ВО</div>
+          <div class="bf-lbl-sub">Фев - Март 2027 (Минюст, ОКВЭД)</div>
           <button class="btn-more" onclick="openScenario('gs2')">Подробнее →</button>
         </div>
       </div>
@@ -1127,15 +1136,14 @@
       <div class="bf-cell yr-start" style="grid-column:6; grid-row:4;"></div><div class="bf-cell" style="grid-column:7; grid-row:4;"></div><div class="bf-cell" style="grid-column:8; grid-row:4;"></div><div class="bf-cell" style="grid-column:9; grid-row:4;"></div>
       <div class="bf-cell yr-start" style="grid-column:10; grid-row:4;"></div><div class="bf-cell" style="grid-column:11; grid-row:4;"></div><div class="bf-cell" style="grid-column:12; grid-row:4;"></div><div class="bf-cell" style="grid-column:13; grid-row:4;"></div>
       <div class="bf-cell yr-start" style="grid-column:14; grid-row:4;"></div><div class="bf-cell" style="grid-column:15; grid-row:4;"></div><div class="bf-cell" style="grid-column:16; grid-row:4;"></div>
-      <div class="bf-bar b-blue" style="grid-column:2/4; grid-row:4;" onclick="openScenario('gs2')">Фев - Март 2027 · Регистрация и УМК</div>
-      <div class="bf-bar b-soft-blue" style="grid-column:4/17; grid-row:4;" onclick="openScenario('gs2')">Актуализация УМК, перезачёты СПО-ВО и локальные акты</div>
+      <div class="bf-bar b-blue" data-bar="s2" style="grid-column:2/4; grid-row:4;" onclick="openScenario('gs2')">Фев - Март 2027 · АНО ВО и УМК</div>
 
       <!-- ROW 3 (grid-row: 5) -->
       <div class="bf-lbl" style="grid-row:5;">
         <span class="bf-dot" style="background:#DC2626;"></span>
         <div class="bf-lbl-body">
           <div class="bf-lbl-title">3. Приёмные кампании ОУ ВО</div>
-          <div class="bf-lbl-sub">Правила в марте · 1-3 потоки</div>
+          <div class="bf-lbl-sub">Правила в марте · 1-3 потоки + 2030</div>
           <button class="btn-more" onclick="openScenario('gs3')">Подробнее →</button>
         </div>
       </div>
@@ -1143,20 +1151,20 @@
       <div class="bf-cell yr-start" style="grid-column:6; grid-row:5;"></div><div class="bf-cell" style="grid-column:7; grid-row:5;"></div><div class="bf-cell" style="grid-column:8; grid-row:5;"></div><div class="bf-cell" style="grid-column:9; grid-row:5;"></div>
       <div class="bf-cell yr-start" style="grid-column:10; grid-row:5;"></div><div class="bf-cell" style="grid-column:11; grid-row:5;"></div><div class="bf-cell" style="grid-column:12; grid-row:5;"></div><div class="bf-cell" style="grid-column:13; grid-row:5;"></div>
       <div class="bf-cell yr-start" style="grid-column:14; grid-row:5;"></div><div class="bf-cell" style="grid-column:15; grid-row:5;"></div><div class="bf-cell" style="grid-column:16; grid-row:5;"></div>
-      <div class="bf-bar b-ms" style="grid-column:2/3; grid-row:5;" onclick="openScenario('gs3')">Март 27</div>
-      <div class="bf-bar b-red" style="grid-column:3/5; grid-row:5;" onclick="openScenario('gs3')">1-й пилот ВО</div>
-      <div class="bf-bar b-ms" style="grid-column:6/7; grid-row:5;" onclick="openScenario('gs3')">Март 28</div>
-      <div class="bf-bar b-red" style="grid-column:7/9; grid-row:5;" onclick="openScenario('gs3')">2-й ВО + СПО</div>
-      <div class="bf-bar b-ms" style="grid-column:10/11; grid-row:5;" onclick="openScenario('gs3')">Март 29</div>
-      <div class="bf-bar b-red" style="grid-column:11/13; grid-row:5;" onclick="openScenario('gs3')">3-й набор ВО</div>
-      <div class="bf-bar b-red" style="grid-column:14/17; grid-row:5;" onclick="openScenario('gs3')">26 чел. в ОУ ВО (без ЕГЭ)</div>
+      <div class="bf-bar b-ms" data-bar="s3a" style="grid-column:2/3; grid-row:5;" onclick="openScenario('gs3')">Март 27</div>
+      <div class="bf-bar b-red" data-bar="s3b" style="grid-column:3/5; grid-row:5;" onclick="openScenario('gs3')">1-й пилот ВО</div>
+      <div class="bf-bar b-ms" data-bar="s3c" style="grid-column:6/7; grid-row:5;" onclick="openScenario('gs3')">Март 28</div>
+      <div class="bf-bar b-red" data-bar="s3d" style="grid-column:7/9; grid-row:5;" onclick="openScenario('gs3')">2-й ВО + СПО</div>
+      <div class="bf-bar b-ms" data-bar="s3e" style="grid-column:10/11; grid-row:5;" onclick="openScenario('gs3')">Март 29</div>
+      <div class="bf-bar b-red" data-bar="s3f" style="grid-column:11/13; grid-row:5;" onclick="openScenario('gs3')">3-й набор ВО</div>
+      <div class="bf-bar b-red" data-bar="s3g" style="grid-column:14/17; grid-row:5;" onclick="openScenario('gs3')">26 чел. в ОУ ВО (без ЕГЭ)</div>
 
       <!-- ROW 4 (grid-row: 6) -->
       <div class="bf-lbl" style="grid-row:6;">
         <span class="bf-dot" style="background:#0D9488;"></span>
         <div class="bf-lbl-body">
           <div class="bf-lbl-title">4. Лицензирование и МТО</div>
-          <div class="bf-lbl-sub">СЭЗ, МЧС, ЕПГУ (5 раб. дн.)</div>
+          <div class="bf-lbl-sub">Апр - Авг 2027 · ЕПГУ (5 раб. дн.)</div>
           <button class="btn-more" onclick="openScenario('gs4')">Подробнее →</button>
         </div>
       </div>
@@ -1164,16 +1172,14 @@
       <div class="bf-cell yr-start" style="grid-column:6; grid-row:6;"></div><div class="bf-cell" style="grid-column:7; grid-row:6;"></div><div class="bf-cell" style="grid-column:8; grid-row:6;"></div><div class="bf-cell" style="grid-column:9; grid-row:6;"></div>
       <div class="bf-cell yr-start" style="grid-column:10; grid-row:6;"></div><div class="bf-cell" style="grid-column:11; grid-row:6;"></div><div class="bf-cell" style="grid-column:12; grid-row:6;"></div><div class="bf-cell" style="grid-column:13; grid-row:6;"></div>
       <div class="bf-cell yr-start" style="grid-column:14; grid-row:6;"></div><div class="bf-cell" style="grid-column:15; grid-row:6;"></div><div class="bf-cell" style="grid-column:16; grid-row:6;"></div>
-      <div class="bf-bar b-soft-teal" style="grid-column:2/3; grid-row:6;" onclick="openScenario('gs4')">СЭЗ / МЧС</div>
-      <div class="bf-bar b-teal" style="grid-column:3/5; grid-row:6;" onclick="openScenario('gs4')">Апр - Авг · Лицензии СПО + ВО</div>
-      <div class="bf-bar b-soft-teal" style="grid-column:5/17; grid-row:6;" onclick="openScenario('gs4')">Дооснащение лабораторий ВО, ЭБС/ЭИОС и поддержание реестров</div>
+      <div class="bf-bar b-teal" data-bar="s4" style="grid-column:3/5; grid-row:6;" onclick="openScenario('gs4')">Апр - Авг 2027 · Лицензии СПО + ОУ ВО</div>
 
       <!-- ROW 5 (grid-row: 7) -->
       <div class="bf-lbl" style="grid-row:7;">
         <span class="bf-dot" style="background:#0F2537;"></span>
         <div class="bf-lbl-body">
           <div class="bf-lbl-title">5. Учебный цикл (ВО + 26 чел. СПО)</div>
-          <div class="bf-lbl-sub">Непрерывное обучение потоков</div>
+          <div class="bf-lbl-sub">Сен 2027 - Июнь 2030 · 3 потока</div>
           <button class="btn-more" onclick="openScenario('gs5')">Подробнее →</button>
         </div>
       </div>
@@ -1181,18 +1187,16 @@
       <div class="bf-cell yr-start" style="grid-column:6; grid-row:7;"></div><div class="bf-cell" style="grid-column:7; grid-row:7;"></div><div class="bf-cell" style="grid-column:8; grid-row:7;"></div><div class="bf-cell" style="grid-column:9; grid-row:7;"></div>
       <div class="bf-cell yr-start" style="grid-column:10; grid-row:7;"></div><div class="bf-cell" style="grid-column:11; grid-row:7;"></div><div class="bf-cell" style="grid-column:12; grid-row:7;"></div><div class="bf-cell" style="grid-column:13; grid-row:7;"></div>
       <div class="bf-cell yr-start" style="grid-column:14; grid-row:7;"></div><div class="bf-cell" style="grid-column:15; grid-row:7;"></div><div class="bf-cell" style="grid-column:16; grid-row:7;"></div>
-      <div class="bf-bar b-soft-navy" style="grid-column:2/4; grid-row:7;" onclick="openScenario('gs5')">8-9 кл. + ППС</div>
-      <div class="bf-bar b-navy" style="grid-column:4/8; grid-row:7;" onclick="openScenario('gs5')">1-й пилот ВО (1 курс) + 9 кл.</div>
-      <div class="bf-bar b-teal" style="grid-column:8/12; grid-row:7;" onclick="openScenario('gs5')">26 чел. 1-й курс СПО + 2-й ВО</div>
-      <div class="bf-bar b-navy" style="grid-column:12/16; grid-row:7;" onclick="openScenario('gs5')">Выпуск СПО до 18 лет + 3-й ВО</div>
-      <div class="bf-bar b-green" style="grid-column:16/17; grid-row:7;" onclick="openScenario('gs5')">Вуз</div>
+      <div class="bf-bar b-navy" data-bar="s5a" style="grid-column:4/8; grid-row:7;" onclick="openScenario('gs5')">1-й пилот ВО (1 курс) + 9 кл.</div>
+      <div class="bf-bar b-teal" data-bar="s5b" style="grid-column:8/12; grid-row:7;" onclick="openScenario('gs5')">26 чел. 1-й курс СПО + 2-й ВО</div>
+      <div class="bf-bar b-navy" data-bar="s5c" style="grid-column:12/16; grid-row:7;" onclick="openScenario('gs5')">Выпуск СПО до 18 лет + 3-й ВО</div>
 
       <!-- ROW 6 (grid-row: 8) -->
       <div class="bf-lbl" style="grid-row:8;">
         <span class="bf-dot" style="background:#10B981;"></span>
         <div class="bf-lbl-body">
           <div class="bf-lbl-title">6. Госаккредитация и переход 2030</div>
-          <div class="bf-lbl-sub">ИС ГА (20 дн.) · 2-3 курс + отсрочка</div>
+          <div class="bf-lbl-sub">Март 2029 (20 дн.) · 2-3 курс + отсрочка</div>
           <button class="btn-more" onclick="openScenario('gs6')">Подробнее →</button>
         </div>
       </div>
@@ -1200,11 +1204,8 @@
       <div class="bf-cell yr-start" style="grid-column:6; grid-row:8;"></div><div class="bf-cell" style="grid-column:7; grid-row:8;"></div><div class="bf-cell" style="grid-column:8; grid-row:8;"></div><div class="bf-cell" style="grid-column:9; grid-row:8;"></div>
       <div class="bf-cell yr-start" style="grid-column:10; grid-row:8;"></div><div class="bf-cell" style="grid-column:11; grid-row:8;"></div><div class="bf-cell" style="grid-column:12; grid-row:8;"></div><div class="bf-cell" style="grid-column:13; grid-row:8;"></div>
       <div class="bf-cell yr-start" style="grid-column:14; grid-row:8;"></div><div class="bf-cell" style="grid-column:15; grid-row:8;"></div><div class="bf-cell" style="grid-column:16; grid-row:8;"></div>
-      <div class="bf-bar b-soft-teal" style="grid-column:2/8; grid-row:8;" onclick="openScenario('gs6')">Сбор доказательной базы и ФОС для ИС ГА</div>
-      <div class="bf-bar b-blue" style="grid-column:8/10; grid-row:8;" onclick="openScenario('gs6')">Самообсл.</div>
-      <div class="bf-bar b-green" style="grid-column:10/12; grid-row:8;" onclick="openScenario('gs6')">Март 29 · Аккредит.</div>
-      <div class="bf-bar b-soft-teal" style="grid-column:12/14; grid-row:8;" onclick="openScenario('gs6')">Перезачёты</div>
-      <div class="bf-bar b-green" style="grid-column:14/17; grid-row:8;" onclick="openScenario('gs6')">2-3 курс ОУ ВО + отсрочка ВС РФ</div>
+      <div class="bf-bar b-green" data-bar="s6a" style="grid-column:10/12; grid-row:8;" onclick="openScenario('gs6')">Март 2029 · ИС ГА (20 дн.)</div>
+      <div class="bf-bar b-green" data-bar="s6b" style="grid-column:14/17; grid-row:8;" onclick="openScenario('gs6')">Перевод 26 чел. в ОУ ВО + отсрочка</div>
 
       <!-- ROW 7 (grid-row: 9) - СКВОЗНОЕ СОПРОВОЖДЕНИЕ -->
       <div class="bf-lbl row-cont" style="grid-row:9;">
@@ -1219,7 +1220,7 @@
       <div class="bf-cell yr-start row-cont" style="grid-column:6; grid-row:9;"></div><div class="bf-cell row-cont" style="grid-column:7; grid-row:9;"></div><div class="bf-cell row-cont" style="grid-column:8; grid-row:9;"></div><div class="bf-cell row-cont" style="grid-column:9; grid-row:9;"></div>
       <div class="bf-cell yr-start row-cont" style="grid-column:10; grid-row:9;"></div><div class="bf-cell row-cont" style="grid-column:11; grid-row:9;"></div><div class="bf-cell row-cont" style="grid-column:12; grid-row:9;"></div><div class="bf-cell row-cont" style="grid-column:13; grid-row:9;"></div>
       <div class="bf-cell yr-start row-cont" style="grid-column:14; grid-row:9;"></div><div class="bf-cell row-cont" style="grid-column:15; grid-row:9;"></div><div class="bf-cell row-cont" style="grid-column:16; grid-row:9;"></div>
-      <div class="bf-bar b-gold" style="grid-column:2/17; grid-row:9;" onclick="openScenario('gs7')">Непрерывное методическое, юридическое и GR-сопровождение · КНД Рособрнадзора · Контроль отсрочек 53-ФЗ (от старта до выпуска 2030)</div>
+      <div class="bf-bar b-gold" data-bar="s7" style="grid-column:2/17; grid-row:9;" onclick="openScenario('gs7')">Непрерывное методическое, юридическое и GR-сопровождение · КНД Рособрнадзора · Контроль отсрочек 53-ФЗ (до выпуска 2030)</div>
     </div>
   </div>
 
@@ -1252,13 +1253,13 @@
         <td><strong>Блок А. Правовой инжиниринг</strong><br><code>CAPEX<sub>право</sub></code></td>
         <td>1) Аудит приложения к лицензии Л035-01298-77/05393973 и штата<br>2) Правки Устава ОАНО и добавление ОКВЭД 85.21<br>3) Регистрация АНО ВО в Минюсте РФ<br>4) Справки МТО, ЭИОС, ОВЗ, договоры пользования зданием<br>5) Подача пакетов через ЕПГУ на лицензии СПО и ВО</td>
         <td>Фиксированный пакет этапа + госпошлины + нотариат</td>
-        <td class="num-col">Команда Татьяны<br><em>(смета после аудита)</em></td>
+        <td class="num-col">Команда Татьяны Яблоновской<br><em>(смета после аудита)</em></td>
       </tr>
       <tr>
         <td><strong>Блок Б. Академико-методический</strong><br><code>CAPEX<sub>УМК</sub></code></td>
         <td>1) Учебные планы СПО (в т.ч. уплотнение до 18 лет: 10-11 кл. за 1 курс и сокращение срока до 6 мес.)<br>2) Полные УМК на N<sub>СПО</sub> (09.02.13, 25.02.08, 15.02.09, экономика)<br>3) Полные УМК на N<sub>УГСН</sub> ≥ 3 групп ОУ ВО<br>4) Матрица перезачётов дисциплин СПО → ОУ ВО</td>
         <td>(N<sub>СПО</sub> × C<sub>УМК-СПО</sub>) + (N<sub>УГСН</sub> × C<sub>УМК-ВО</sub>) + C<sub>матрица</sub></td>
-        <td class="num-col">Команда Татьяны + методисты<br><em>(за 1 комплект × кол-во)</em></td>
+        <td class="num-col">Команда Татьяны Яблоновской + методисты<br><em>(за 1 комплект × кол-во)</em></td>
       </tr>
       <tr>
         <td><strong>Блок В. Инфраструктура и ЭИОС</strong><br><code>CAPEX<sub>МТО</sub></code></td>
@@ -1276,7 +1277,7 @@
         <td><strong>Блок Д. Ввод и сопровождение</strong><br><code>OPEX<sub>сопр</sub></code></td>
         <td>1) Ввод объектов СПО и ОУ ВО в эксплуатацию<br>2) Сопровождение приёмных кампаний 2027-2029 гг.<br>3) Ежегодный правовой мониторинг и подготовка к госаккредитации в марте 2029 г.</td>
         <td>Ставка<sub>мес</sub> × T<sub>сопр (2027-2030)</sub> + премия за аккредитацию</td>
-        <td class="num-col">Команда Татьяны<br><em>(абонентский договор)</em></td>
+        <td class="num-col">Команда Татьяны Яблоновской<br><em>(абонентский договор)</em></td>
       </tr>
     </tbody>
   </table>
@@ -1287,7 +1288,7 @@
       <li>Копия приложения к действующей лицензии школы № Л035-01298-77/05393973 (перечень разрешённых программ).</li>
       <li>Справка по текущему штатному расписанию (педагоги, управленцы, наличие учёных степеней).</li>
       <li>Правоустанавливающие документы на здание (собственность/аренда) для привязки СПО и АНО ВО к площадям.</li>
-      <li>Утверждение целевого сценария (связка Сценария 2 + Сценария 3) и сметы сопровождения Татьяны в начале января 2027 года.</li>
+      <li>Утверждение целевого сценария (связка Сценария 2 + Сценария 3) и сметы сопровождения Команды Татьяны Яблоновской в начале января 2027 года.</li>
     </ol>
   </div>
 
@@ -1322,7 +1323,7 @@
       <li>Утверждение целевого сценария (связка Сценарий 2 + Сценарий 3) и сметы сопровождения (3 дня).</li>
     </ul>
     <div class="grid-2">
-      <div class="box-green" style="margin:0;"><strong>Ответственные:</strong> Заказчик + Экспертная команда Татьяны</div>
+      <div class="box-green" style="margin:0;"><strong>Ответственные:</strong> Заказчик + Экспертная команда Татьяны Яблоновской</div>
       <div class="box" style="margin:0;"><strong>Критерий завершения:</strong> подписанный протокол выбора сценария, утверждённая смета и перечень правок Устава/МТО.</div>
     </div>
   </div>
@@ -1340,7 +1341,7 @@
       <li>Разработка полных УМК на специальности СПО (включая уплотнённые планы до 18 лет) и на минимум 3 УГСН ОУ ВО, сбор гарантийных писем на ППС, ЭБС и решение о назначении и.о. ректора (30 дней).</li>
     </ul>
     <div class="grid-2">
-      <div class="box-green" style="margin:0;"><strong>Ответственные:</strong> Экспертная команда Татьяны + Юристы заказчика</div>
+      <div class="box-green" style="margin:0;"><strong>Ответственные:</strong> Экспертная команда Татьяны Яблоновской + Юристы заказчика</div>
       <div class="box" style="margin:0;"><strong>Критерий завершения:</strong> выписка ЕГРЮЛ на новое АНО ВО, обновлённый Устав ОАНО, готовые пакеты УМК и гарантийные письма.</div>
     </div>
   </div>
@@ -1376,7 +1377,7 @@
       <li>Рассмотрение заявления и внесение записи в реестр (нормативный срок - <strong>5 рабочих дней</strong> по ПП РФ № 1490).</li>
     </ul>
     <div class="grid-2">
-      <div class="box-green" style="margin:0;"><strong>Ответственные:</strong> Экспертная команда Татьяны</div>
+      <div class="box-green" style="margin:0;"><strong>Ответственные:</strong> Экспертная команда Татьяны Яблоновской</div>
       <div class="box" style="margin:0;"><strong>Критерий завершения:</strong> бессрочные записи в Едином реестре лицензий по СПО (ОАНО) и ОУ ВО (АНО ВО) до начала учебного года.</div>
     </div>
   </div>
@@ -1394,7 +1395,7 @@
       <li>Сентябрь 2029: 3-й внешний набор в ОУ ВО (пилотный поток 2027 года переходит на 3-й курс).</li>
     </ul>
     <div class="grid-2">
-      <div class="box-green" style="margin:0;"><strong>Ответственные:</strong> Заказчик + Сопровождение Татьяны</div>
+      <div class="box-green" style="margin:0;"><strong>Ответственные:</strong> Заказчик + Сопровождение Команды Татьяны Яблоновской</div>
       <div class="box" style="margin:0;"><strong>Критерий завершения:</strong> приказы о зачислении студентов, ведомости промежуточных аттестаций за 1-й и 2-й курсы.</div>
     </div>
   </div>
@@ -1412,7 +1413,7 @@
       <li>Лето - сентябрь 2030: выпуск 26 учеников с дипломом СПО до 18 лет, зачисление в 1-ю волну в свой аккредитованный ОУ ВО с оформлением отсрочки от ВС РФ и перезачётом дисциплин.</li>
     </ul>
     <div class="grid-2">
-      <div class="box-green" style="margin:0;"><strong>Ответственные:</strong> Экспертная команда Татьяны + Заказчик</div>
+      <div class="box-green" style="margin:0;"><strong>Ответственные:</strong> Экспертная команда Татьяны Яблоновской + Заказчик</div>
       <div class="box" style="margin:0;"><strong>Критерий завершения:</strong> бессрочная госаккредитация ОУ ВО в реестре, приказы о зачислении 26 выпускников с отсрочкой от ВС РФ.</div>
     </div>
   </div>
@@ -1431,7 +1432,7 @@
       <li>Подготовка кампуса и документации к профилактическим визитам и проверкам КНД Рособрнадзора.</li>
     </ul>
     <div class="grid-2">
-      <div class="box-green" style="margin:0;"><strong>Ответственные:</strong> Экспертная команда Татьяны (на абонентском / этапном сопровождении)</div>
+      <div class="box-green" style="margin:0;"><strong>Ответственные:</strong> Экспертная команда Татьяны Яблоновской (на абонентском / этапном сопровождении)</div>
       <div class="box" style="margin:0;"><strong>Критерий результата:</strong> ноль нарушений по линиям КНД, 100% соблюдение графика наборов 2027-2029 гг. и плановый перевод 26 выпускников в 2030 г.</div>
     </div>
   </div>
@@ -1489,12 +1490,12 @@
     1: {
       title: 'Этап 1. Аудит и выбор модели (Январь 2027, 14-20 дней)',
       body: '<strong>Состав работ:</strong> 1) Получение приложения к лицензии школы, штата и договоров на здание (5 дн.); 2) Правовой аудит Устава, ОКВЭД и МТО под СПО/ВО (7 дн.); 3) Выбор Сценария 2/3 и утверждение сметы (3 дн.).',
-      meta: '<strong>Ответственный:</strong> Заказчик + Экспертная команда Татьяны · <strong>Критерий завершения:</strong> подписанный протокол выбора сценария, утверждённая смета и перечень доработок Устава/МТО.'
+      meta: '<strong>Ответственный:</strong> Заказчик + Экспертная команда Татьяны Яблоновской · <strong>Критерий завершения:</strong> подписанный протокол выбора сценария, утверждённая смета и перечень доработок Устава/МТО.'
     },
     2: {
       title: 'Этап 2. Юридическая база (АНО ВО) и разработка УМК (Февраль - Март 2027, 30-45 дней)',
       body: '<strong>Состав работ:</strong> 1) Добавление ОКВЭД 85.21 и правки Устава ОАНО для СПО (14 дн.); 2) Регистрация АНО ВО в Минюсте РФ (19-30 дн.); 3) Разработка УМК СПО и 3 УГСН ВО, сбор гарантийных писем ППС и и.о. ректора (30 дн.).',
-      meta: '<strong>Ответственный:</strong> Экспертная команда Татьяны + Юристы заказчика · <strong>Критерий завершения:</strong> выписка ЕГРЮЛ на новое АНО ВО, обновлённый Устав ОАНО, готовые пакеты УМК.'
+      meta: '<strong>Ответственный:</strong> Экспертная команда Татьяны Яблоновской + Юристы заказчика · <strong>Критерий завершения:</strong> выписка ЕГРЮЛ на новое АНО ВО, обновлённый Устав ОАНО, готовые пакеты УМК.'
     },
     3: {
       title: 'Этап 3. Старт приёмной кампании ОУ ВО (Март - Август 2027)',
@@ -1504,17 +1505,17 @@
     4: {
       title: 'Этап 4. Лицензирование СПО и ОУ ВО (Апрель - Август 2027)',
       body: '<strong>Состав работ:</strong> 1) Оформление справок МТО, ЭИОС, ОВЗ и договора пользования зданием на АНО ВО (20 дн.); 2) Подача через ЕПГУ в Департамент г. Москвы (СПО, Приказ № 1012) и Рособрнадзор (ВО, Приказ № 1029); 3) Получение лицензий (5 раб. дней по ПП РФ № 1490).',
-      meta: '<strong>Ответственный:</strong> Экспертная команда Татьяны · <strong>Критерий завершения:</strong> записи в Едином реестре лицензий по СПО (ОАНО) и ОУ ВО (АНО ВО) до начала учебного года.'
+      meta: '<strong>Ответственный:</strong> Экспертная команда Татьяны Яблоновской · <strong>Критерий завершения:</strong> записи в Едином реестре лицензий по СПО (ОАНО) и ОУ ВО (АНО ВО) до начала учебного года.'
     },
     5: {
       title: 'Этап 5. Наборы ОУ ВО и зачисление 26 учеников в СПО (Сентябрь 2027 - 2029 гг.)',
       body: '<strong>Состав работ:</strong> 1) Зачисление 1-го пилотного пула ВО (сентябрь 2027); 2) Зачисление 26 учеников в СПО после 9 класса (лето/сентябрь 2028) с уплотнением 10-11 кл. за 1 курс; 3) Ежегодные донаборы ВО (сентябрь 2028, сентябрь 2029).',
-      meta: '<strong>Ответственный:</strong> Заказчик + Сопровождение Татьяны · <strong>Критерий завершения:</strong> приказы о зачислении студентов, ведомости промежуточных аттестаций за 1-й и 2-й курсы.'
+      meta: '<strong>Ответственный:</strong> Заказчик + Сопровождение Команды Татьяны Яблоновской · <strong>Критерий завершения:</strong> приказы о зачислении студентов, ведомости промежуточных аттестаций за 1-й и 2-й курсы.'
     },
     6: {
       title: 'Этап 6. Госаккредитация ОУ ВО и переход 26 выпускников (Март 2029 - 2030 г.)',
       body: '<strong>Состав работ:</strong> 1) Подача заявления на госаккредитацию ВО в ИС ГА (март 2029, на 3-м курсе пилота); 2) Рассмотрение и получение бессрочной аккредитации (20 раб. дней по ПП РФ № 797); 3) Выпуск 26 чел. из СПО до 18 лет и приём в ОУ ВО в 1-ю волну (2030 г.).',
-      meta: '<strong>Ответственный:</strong> Экспертная команда Татьяны + Заказчик · <strong>Критерий завершения:</strong> бессрочная госаккредитация ОУ ВО в реестре, приказы о зачислении 26 выпускников с отсрочкой от ВС.'
+      meta: '<strong>Ответственный:</strong> Экспертная команда Татьяны Яблоновской + Заказчик · <strong>Критерий завершения:</strong> бессрочная госаккредитация ОУ ВО в реестре, приказы о зачислении 26 выпускников с отсрочкой от ВС.'
     }
   };
   function showGanttStage(num) {
@@ -1523,6 +1524,48 @@
     document.getElementById('gdBody').innerHTML = d.body;
     document.getElementById('gdMeta').innerHTML = d.meta;
   }
+
+  function drawGanttLinks() {
+    const grid = document.getElementById('bfGanttGrid');
+    const svg = document.getElementById('ganttLinks');
+    if (!grid || !svg) return;
+    const gr = grid.getBoundingClientRect();
+    const links = [
+      ['s1', 's2', '#0F2537'],
+      ['s2', 's3a', '#2563EB'],
+      ['s2', 's4', '#2563EB'],
+      ['s4', 's5a', '#0D9488'],
+      ['s5b', 's6a', '#0F2537'],
+      ['s6a', 's6b', '#10B981'],
+      ['s3g', 's6b', '#DC2626']
+    ];
+    let paths = '<defs><marker id="gArr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#475569"/></marker></defs>';
+    links.forEach(([fromId, toId, col]) => {
+      const a = grid.querySelector('[data-bar="' + fromId + '"]');
+      const b = grid.querySelector('[data-bar="' + toId + '"]');
+      if (!a || !b) return;
+      const ra = a.getBoundingClientRect();
+      const rb = b.getBoundingClientRect();
+      const x1 = ra.right - gr.left - 6;
+      const y1 = ra.bottom - gr.top;
+      const x2 = rb.left - gr.left;
+      const y2 = rb.top - gr.top + rb.height / 2;
+      let d;
+      if (x2 >= x1 + 6) {
+        const midX = x1 + 8;
+        d = `M ${x1} ${y1} L ${x1} ${y2} L ${x2 - 3} ${y2}`;
+      } else {
+        const dropY = y1 + 8;
+        const leftX = Math.max(290, x2 - 10);
+        d = `M ${x1} ${y1} L ${x1} ${dropY} L ${leftX} ${dropY} L ${leftX} ${y2} L ${x2 - 3} ${y2}`;
+      }
+      paths += `<path d="${d}" fill="none" stroke="${col}" stroke-width="1.8" stroke-opacity="0.75" marker-end="url(#gArr)"/>`;
+    });
+    svg.innerHTML = paths;
+  }
+  window.addEventListener('DOMContentLoaded', drawGanttLinks);
+  window.addEventListener('load', drawGanttLinks);
+  window.addEventListener('resize', drawGanttLinks);
 </script>
 </body>
 </html>
