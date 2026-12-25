@@ -78,9 +78,38 @@
   }
 
   @media (max-width: 768px) {
-    .doc-wrap { margin: 12px 8px 20px 8px; gap: 14px; }
-    .page { padding: 20px 16px; }
-    .grid-2, .grid-3, .grid-4, .traj-grid { grid-template-columns: 1fr !important; }
+    html, body { overflow-x: hidden; max-width: 100%; font-size: 14px; }
+    .web-nav { padding: 8px 12px; gap: 6px; }
+    .web-nav-brand { font-size: 11px; letter-spacing: 1px; }
+    .web-nav-links { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+    .nav-link, .btn-print { white-space: nowrap; flex-shrink: 0; font-size: 11.5px; padding: 5px 9px; }
+    .doc-wrap { margin: 10px 6px 24px 6px; gap: 14px; max-width: calc(100% - 12px); }
+    .page { padding: 18px 14px; border-radius: 6px; overflow-x: hidden; max-width: 100%; scroll-margin-top: 96px; }
+    .grid-2, .grid-3, .grid-4, .traj-grid, .fact-strip { grid-template-columns: 1fr !important; gap: 10px; }
+    .kpi-row { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .kpi { padding: 10px; }
+    .kpi-val { font-size: 17px; }
+    h1 { font-size: 20px; }
+    h2 { font-size: 17.5px; }
+    h3 { font-size: 15px; }
+    .hdr { flex-wrap: wrap; gap: 4px; font-size: 10px; letter-spacing: 0.6px; }
+    .hero-photo-wrap img { max-height: 210px; }
+    .hero-photo-cap { flex-direction: column; gap: 3px; font-size: 11px; }
+    table, .excel-table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 12px; }
+    th, td { padding: 7px 8px; font-size: 12px; }
+    .num-col { white-space: normal; text-align: left; }
+    .bar-lbl { flex-wrap: wrap; gap: 4px; font-size: 12.5px; }
+    .bf-gantt-grid { grid-template-columns: 165px repeat(15, 102px); min-width: 1695px; }
+    .bf-hd-corner, .bf-lbl { padding: 8px; }
+    .bf-lbl-title { font-size: 11.5px; }
+    .bf-lbl-sub { font-size: 10px; }
+    .bf-bar.b-gold { font-size: 11.5px; padding: 0 12px; }
+    .scenario-drawer { padding: 10px 6px; }
+    .scenario-drawer-card { padding: 16px 14px; max-height: 92vh; border-radius: 6px; }
+    .scenario-drawer-card h2 { font-size: 17px; }
+    ul, ol { margin-left: 16px; }
+    p, li, div { overflow-wrap: break-word; }
+    img { max-width: 100%; height: auto; }
   }
   @media print {
     body { background: #FFFFFF; font-size: 10.2pt; }
