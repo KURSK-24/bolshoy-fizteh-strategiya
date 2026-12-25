@@ -224,12 +224,27 @@
     border: 1px solid #CBD5E1;
     border-radius: 8px;
     box-shadow: 0 6px 20px rgba(15, 26, 38, 0.08);
-    margin: 10px 0 18px 0;
+    margin: 8px 0 18px 0;
+    scrollbar-width: thin;
+    scrollbar-color: #2563EB #E2E8F0;
+  }
+  .bf-gantt-box::-webkit-scrollbar { height: 10px; }
+  .bf-gantt-box::-webkit-scrollbar-track { background: #E2E8F0; border-radius: 0 0 8px 8px; }
+  .bf-gantt-box::-webkit-scrollbar-thumb { background: #2563EB; border-radius: 6px; border: 2px solid #E2E8F0; }
+  .bf-gantt-box::-webkit-scrollbar-thumb:hover { background: #1D4ED8; }
+  .bf-gantt-hint {
+    font-size: 12px;
+    color: #2563EB;
+    font-weight: 700;
+    margin: 6px 0 4px 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
   }
   .bf-gantt-grid {
     display: grid;
-    grid-template-columns: 285px repeat(15, minmax(41px, 1fr));
-    min-width: 900px;
+    grid-template-columns: 290px repeat(15, minmax(112px, 1fr));
+    min-width: 1970px;
     font-size: 11.5px;
     position: relative;
   }
@@ -329,11 +344,15 @@
     justify-content: center;
     text-align: center;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
     cursor: pointer;
     box-shadow: 0 2px 6px rgba(15, 26, 38, 0.14);
     transition: transform 0.15s, filter 0.15s;
+  }
+  @media print {
+    .bf-gantt-hint { display: none !important; }
+    .bf-gantt-box { overflow: visible !important; box-shadow: none !important; }
+    .bf-gantt-grid { min-width: 0 !important; grid-template-columns: 185px repeat(15, minmax(0, 1fr)) !important; }
+    .bf-bar { white-space: normal !important; height: auto !important; min-height: 24px; padding: 3px 4px !important; font-size: 7.5pt !important; line-height: 1.15 !important; }
   }
   .bf-bar:hover { transform: translateY(-1px); filter: brightness(1.07); }
   .b-navy { background: linear-gradient(90deg, #0F2537, #1E3A5F); }
@@ -1079,6 +1098,7 @@
     <span><i style="background:#D97706;"></i>Сквозное сопровождение (Блок Д)</span>
   </div>
 
+  <div class="bf-gantt-hint">↔ Двигайте синий ползунок под таблицей вправо-влево, чтобы просмотреть весь календарь (2027-2030 гг.) целиком</div>
   <div class="bf-gantt-box">
     <div class="bf-gantt-grid" id="bfGanttGrid">
       <svg id="ganttLinks" class="bf-links-svg"></svg>
@@ -1121,7 +1141,7 @@
       <div class="bf-cell yr-start" style="grid-column:6; grid-row:3;"></div><div class="bf-cell" style="grid-column:7; grid-row:3;"></div><div class="bf-cell" style="grid-column:8; grid-row:3;"></div><div class="bf-cell" style="grid-column:9; grid-row:3;"></div>
       <div class="bf-cell yr-start" style="grid-column:10; grid-row:3;"></div><div class="bf-cell" style="grid-column:11; grid-row:3;"></div><div class="bf-cell" style="grid-column:12; grid-row:3;"></div><div class="bf-cell" style="grid-column:13; grid-row:3;"></div>
       <div class="bf-cell yr-start" style="grid-column:14; grid-row:3;"></div><div class="bf-cell" style="grid-column:15; grid-row:3;"></div><div class="bf-cell" style="grid-column:16; grid-row:3;"></div>
-      <div class="bf-bar b-navy" data-bar="s1" style="grid-column:2/3; grid-row:3;" onclick="openScenario('gs1')">Янв 27</div>
+      <div class="bf-bar b-navy" data-bar="s1" style="grid-column:2/3; grid-row:3;" onclick="openScenario('gs1')">Янв 27 · Старт</div>
 
       <!-- ROW 2 (grid-row: 4) -->
       <div class="bf-lbl" style="grid-row:4;">
@@ -1151,13 +1171,13 @@
       <div class="bf-cell yr-start" style="grid-column:6; grid-row:5;"></div><div class="bf-cell" style="grid-column:7; grid-row:5;"></div><div class="bf-cell" style="grid-column:8; grid-row:5;"></div><div class="bf-cell" style="grid-column:9; grid-row:5;"></div>
       <div class="bf-cell yr-start" style="grid-column:10; grid-row:5;"></div><div class="bf-cell" style="grid-column:11; grid-row:5;"></div><div class="bf-cell" style="grid-column:12; grid-row:5;"></div><div class="bf-cell" style="grid-column:13; grid-row:5;"></div>
       <div class="bf-cell yr-start" style="grid-column:14; grid-row:5;"></div><div class="bf-cell" style="grid-column:15; grid-row:5;"></div><div class="bf-cell" style="grid-column:16; grid-row:5;"></div>
-      <div class="bf-bar b-ms" data-bar="s3a" style="grid-column:2/3; grid-row:5;" onclick="openScenario('gs3')">Март 27</div>
-      <div class="bf-bar b-red" data-bar="s3b" style="grid-column:3/5; grid-row:5;" onclick="openScenario('gs3')">1-й пилот ВО</div>
-      <div class="bf-bar b-ms" data-bar="s3c" style="grid-column:6/7; grid-row:5;" onclick="openScenario('gs3')">Март 28</div>
-      <div class="bf-bar b-red" data-bar="s3d" style="grid-column:7/9; grid-row:5;" onclick="openScenario('gs3')">2-й ВО + СПО</div>
-      <div class="bf-bar b-ms" data-bar="s3e" style="grid-column:10/11; grid-row:5;" onclick="openScenario('gs3')">Март 29</div>
-      <div class="bf-bar b-red" data-bar="s3f" style="grid-column:11/13; grid-row:5;" onclick="openScenario('gs3')">3-й набор ВО</div>
-      <div class="bf-bar b-red" data-bar="s3g" style="grid-column:14/17; grid-row:5;" onclick="openScenario('gs3')">26 чел. в ОУ ВО (без ЕГЭ)</div>
+      <div class="bf-bar b-ms" data-bar="s3a" style="grid-column:2/3; grid-row:5;" onclick="openScenario('gs3')">Март 27 · Правила</div>
+      <div class="bf-bar b-red" data-bar="s3b" style="grid-column:3/5; grid-row:5;" onclick="openScenario('gs3')">Апр - Авг · 1-й пилот ВО</div>
+      <div class="bf-bar b-ms" data-bar="s3c" style="grid-column:6/7; grid-row:5;" onclick="openScenario('gs3')">Март 28 · Правила</div>
+      <div class="bf-bar b-red" data-bar="s3d" style="grid-column:7/9; grid-row:5;" onclick="openScenario('gs3')">Апр - Авг · 2-й ВО + СПО</div>
+      <div class="bf-bar b-ms" data-bar="s3e" style="grid-column:10/11; grid-row:5;" onclick="openScenario('gs3')">Март 29 · Правила</div>
+      <div class="bf-bar b-red" data-bar="s3f" style="grid-column:11/13; grid-row:5;" onclick="openScenario('gs3')">Апр - Авг · 3-й набор ВО</div>
+      <div class="bf-bar b-red" data-bar="s3g" style="grid-column:14/17; grid-row:5;" onclick="openScenario('gs3')">Приём 26 чел. в ОУ ВО (без ЕГЭ)</div>
 
       <!-- ROW 4 (grid-row: 6) -->
       <div class="bf-lbl" style="grid-row:6;">
@@ -1172,7 +1192,7 @@
       <div class="bf-cell yr-start" style="grid-column:6; grid-row:6;"></div><div class="bf-cell" style="grid-column:7; grid-row:6;"></div><div class="bf-cell" style="grid-column:8; grid-row:6;"></div><div class="bf-cell" style="grid-column:9; grid-row:6;"></div>
       <div class="bf-cell yr-start" style="grid-column:10; grid-row:6;"></div><div class="bf-cell" style="grid-column:11; grid-row:6;"></div><div class="bf-cell" style="grid-column:12; grid-row:6;"></div><div class="bf-cell" style="grid-column:13; grid-row:6;"></div>
       <div class="bf-cell yr-start" style="grid-column:14; grid-row:6;"></div><div class="bf-cell" style="grid-column:15; grid-row:6;"></div><div class="bf-cell" style="grid-column:16; grid-row:6;"></div>
-      <div class="bf-bar b-teal" data-bar="s4" style="grid-column:3/5; grid-row:6;" onclick="openScenario('gs4')">Апр - Авг 2027 · Лицензии СПО + ОУ ВО</div>
+      <div class="bf-bar b-teal" data-bar="s4" style="grid-column:3/5; grid-row:6;" onclick="openScenario('gs4')">Апр - Авг 27 · Лицензии СПО + ВО</div>
 
       <!-- ROW 5 (grid-row: 7) -->
       <div class="bf-lbl" style="grid-row:7;">
@@ -1187,9 +1207,9 @@
       <div class="bf-cell yr-start" style="grid-column:6; grid-row:7;"></div><div class="bf-cell" style="grid-column:7; grid-row:7;"></div><div class="bf-cell" style="grid-column:8; grid-row:7;"></div><div class="bf-cell" style="grid-column:9; grid-row:7;"></div>
       <div class="bf-cell yr-start" style="grid-column:10; grid-row:7;"></div><div class="bf-cell" style="grid-column:11; grid-row:7;"></div><div class="bf-cell" style="grid-column:12; grid-row:7;"></div><div class="bf-cell" style="grid-column:13; grid-row:7;"></div>
       <div class="bf-cell yr-start" style="grid-column:14; grid-row:7;"></div><div class="bf-cell" style="grid-column:15; grid-row:7;"></div><div class="bf-cell" style="grid-column:16; grid-row:7;"></div>
-      <div class="bf-bar b-navy" data-bar="s5a" style="grid-column:4/8; grid-row:7;" onclick="openScenario('gs5')">1-й пилот ВО (1 курс) + 9 кл.</div>
-      <div class="bf-bar b-teal" data-bar="s5b" style="grid-column:8/12; grid-row:7;" onclick="openScenario('gs5')">26 чел. 1-й курс СПО + 2-й ВО</div>
-      <div class="bf-bar b-navy" data-bar="s5c" style="grid-column:12/16; grid-row:7;" onclick="openScenario('gs5')">Выпуск СПО до 18 лет + 3-й ВО</div>
+      <div class="bf-bar b-navy" data-bar="s5a" style="grid-column:4/8; grid-row:7;" onclick="openScenario('gs5')">Сен 27 - Июнь 28 · 1-й пилот ВО (1 курс) + 9 кл.</div>
+      <div class="bf-bar b-teal" data-bar="s5b" style="grid-column:8/12; grid-row:7;" onclick="openScenario('gs5')">Сен 28 - Июнь 29 · 26 чел. 1-й курс СПО + 2-й ВО</div>
+      <div class="bf-bar b-navy" data-bar="s5c" style="grid-column:12/16; grid-row:7;" onclick="openScenario('gs5')">Сен 29 - Июнь 30 · Выпуск СПО до 18 лет + 3-й ВО</div>
 
       <!-- ROW 6 (grid-row: 8) -->
       <div class="bf-lbl" style="grid-row:8;">
@@ -1204,8 +1224,8 @@
       <div class="bf-cell yr-start" style="grid-column:6; grid-row:8;"></div><div class="bf-cell" style="grid-column:7; grid-row:8;"></div><div class="bf-cell" style="grid-column:8; grid-row:8;"></div><div class="bf-cell" style="grid-column:9; grid-row:8;"></div>
       <div class="bf-cell yr-start" style="grid-column:10; grid-row:8;"></div><div class="bf-cell" style="grid-column:11; grid-row:8;"></div><div class="bf-cell" style="grid-column:12; grid-row:8;"></div><div class="bf-cell" style="grid-column:13; grid-row:8;"></div>
       <div class="bf-cell yr-start" style="grid-column:14; grid-row:8;"></div><div class="bf-cell" style="grid-column:15; grid-row:8;"></div><div class="bf-cell" style="grid-column:16; grid-row:8;"></div>
-      <div class="bf-bar b-green" data-bar="s6a" style="grid-column:10/12; grid-row:8;" onclick="openScenario('gs6')">Март 2029 · ИС ГА (20 дн.)</div>
-      <div class="bf-bar b-green" data-bar="s6b" style="grid-column:14/17; grid-row:8;" onclick="openScenario('gs6')">Перевод 26 чел. в ОУ ВО + отсрочка</div>
+      <div class="bf-bar b-green" data-bar="s6a" style="grid-column:10/12; grid-row:8;" onclick="openScenario('gs6')">Март 29 · ИС ГА (20 дн.)</div>
+      <div class="bf-bar b-green" data-bar="s6b" style="grid-column:14/17; grid-row:8;" onclick="openScenario('gs6')">Перевод 26 чел. в ОУ ВО + отсрочка ВС РФ</div>
 
       <!-- ROW 7 (grid-row: 9) - СКВОЗНОЕ СОПРОВОЖДЕНИЕ -->
       <div class="bf-lbl row-cont" style="grid-row:9;">
@@ -1220,7 +1240,7 @@
       <div class="bf-cell yr-start row-cont" style="grid-column:6; grid-row:9;"></div><div class="bf-cell row-cont" style="grid-column:7; grid-row:9;"></div><div class="bf-cell row-cont" style="grid-column:8; grid-row:9;"></div><div class="bf-cell row-cont" style="grid-column:9; grid-row:9;"></div>
       <div class="bf-cell yr-start row-cont" style="grid-column:10; grid-row:9;"></div><div class="bf-cell row-cont" style="grid-column:11; grid-row:9;"></div><div class="bf-cell row-cont" style="grid-column:12; grid-row:9;"></div><div class="bf-cell row-cont" style="grid-column:13; grid-row:9;"></div>
       <div class="bf-cell yr-start row-cont" style="grid-column:14; grid-row:9;"></div><div class="bf-cell row-cont" style="grid-column:15; grid-row:9;"></div><div class="bf-cell row-cont" style="grid-column:16; grid-row:9;"></div>
-      <div class="bf-bar b-gold" data-bar="s7" style="grid-column:2/17; grid-row:9;" onclick="openScenario('gs7')">Непрерывное методическое, юридическое и GR-сопровождение · КНД Рособрнадзора · Контроль отсрочек 53-ФЗ (до выпуска 2030)</div>
+      <div class="bf-bar b-gold" data-bar="s7" style="grid-column:2/17; grid-row:9;" onclick="openScenario('gs7')">Непрерывное методическое, юридическое и GR-сопровождение (Команда Татьяны Яблоновской) · КНД Рособрнадзора · Контроль отсрочек 53-ФЗ (2027 - 2030 гг.)</div>
     </div>
   </div>
 
