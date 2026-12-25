@@ -443,17 +443,18 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: var(--navy);
+    background: var(--red);
     color: #FFFFFF;
     border: none;
-    padding: 8px 16px;
+    padding: 9px 18px;
     border-radius: 5px;
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 700;
     cursor: pointer;
-    margin-bottom: 16px;
+    margin-bottom: 18px;
+    transition: background 0.15s;
   }
-  .btn-back:hover { background: #1E3A5F; }
+  .btn-back:hover { background: #B91C1C; }
 
   /* Large Document & Blueprint Cards */
   .doc-thumb {
@@ -796,7 +797,7 @@
 <!-- ВЫДВИЖНЫЕ ДОСЬЕ СЦЕНАРИЕВ (В ВЕБЕ ОТКРЫВАЮТСЯ ПО КНОПКЕ "ПОДРОБНЕЕ", ПРИ ПЕЧАТИ В PDF ВЫВОДЯТСЯ ПОСЛЕДОВАТЕЛЬНО) -->
 <div class="scenario-drawer" id="sc1" onclick="if(event.target===this) closeScenario('sc1')">
   <div class="scenario-drawer-card">
-    <button class="btn-back" onclick="closeScenario('sc1')">← Вернуться к проектному обоснованию</button>
+    <button class="btn-back" onclick="closeScenario('sc1')">← Вернуться к программе</button>
     <h2>Досье Сценария 1. Базовый (Школа 10-11 кл. + ДПО + Сетевой ОУ ВО)</h2>
     <p><strong>Логика и дано:</strong> текущее ОАНО остаётся только школой. В 10-11 классах (2028-2030 гг.) часть вузовских дисциплин даётся через ДПО/ДО по сетевому договору с ОУ ВО-партнёром. В 2030 году выпускники сдают ЕГЭ и поступают на 1 курс партнёра с попыткой перезачёта.</p>
     <p><strong>Законодательная база:</strong> ст. 15 ФЗ № 273-ФЗ (сетевая форма), ст. 34 (ИУП и зачёт), ст. 70 (обязательный ЕГЭ после 11 кл.), пп. «а» п. 2 ст. 24 ФЗ № 53-ФЗ (отсрочка только после зачисления на очное аккредитованное ВО).</p>
@@ -834,7 +835,7 @@
 
 <div class="scenario-drawer" id="sc2" onclick="if(event.target===this) closeScenario('sc2')">
   <div class="scenario-drawer-card">
-    <button class="btn-back" onclick="closeScenario('sc2')">← Вернуться к проектному обоснованию</button>
+    <button class="btn-back" onclick="closeScenario('sc2')">← Вернуться к программе</button>
     <h2>Досье Сценария 2. Сбалансированный (Школа + Своё СПО + Сетевой ОУ ВО)</h2>
     <p><strong>Логика и дано:</strong> на базе действующего ОАНО (и текущих площадей 16 495,7 м²) в 2027-2028 гг. лицензируется колледж (СПО: 09.02.13 ИИ, 25.02.08 БПЛА, 15.02.09 3D, экономика). После 9 класса (2028 г.) 26 учеников переходят в СПО, за 1-й курс закрывают 10-11 кл., выпускаются с дипломом до 18 лет и в 2030 г. без ЕГЭ по профилю переходят в ОУ ВО-партнёр.</p>
     <p><strong>Законодательная база:</strong> ПП РФ № 1490 и Приказ № 1012 (лицензия СПО за 5 раб. дней), ФЗ № 273-ФЗ в ред. ФЗ № 85-ФЗ (без ЕГЭ строго по профилю СПО), ст. 24 ФЗ № 53-ФЗ (отсрочка сохраняется при выпуске из СПО до 18 лет).</p>
@@ -874,7 +875,7 @@
 
 <div class="scenario-drawer" id="sc3" onclick="if(event.target===this) closeScenario('sc3')">
   <div class="scenario-drawer-card">
-    <button class="btn-back" onclick="closeScenario('sc3')">← Вернуться к проектному обоснованию</button>
+    <button class="btn-back" onclick="closeScenario('sc3')">← Вернуться к программе</button>
     <h2>Досье Сценария 3. Целевой (Школа + Своё СПО + Свой ОУ ВО к 2030 г.)</h2>
     <p><strong>Логика и дано:</strong> строится замкнутая экосистема «Большой Физтех». 26 учеников проходят через своё СПО (2028-2030 гг.). Параллельно в январе-марте 2027 г. регистрируется АНО ВО (от 3 УГСН), в марте 2027 г. объявляется приём внешней пилотной группы (10-15+ взрослых/заочников), в сентябре 2027 г. они выходят на 1 курс, в марте 2029 г. подаётся заявление на аккредитацию, и в 2030 г. собственный аккредитованный университет принимает выпускников СПО.</p>
     <p><strong>Законодательная база:</strong> ст. 23 ФЗ № 273-ФЗ (статус «Университет»), ПП РФ № 1490 и Приказ № 1029 (лицензия ВО в Рособрнадзоре за 5 раб. дней), ПП РФ № 797 и Приказ № 1287 (аккредитация за 20 раб. дней), ст. 24 ФЗ № 53-ФЗ (отсрочка в ОУ ВО).</p>
@@ -1059,54 +1060,47 @@
         </tr>
       </thead>
       <tbody>
-        <tr onclick="showGanttStage(1)">
-          <td>1. Аудит и выбор модели <span style="color:#0D9488;">+</span></td>
-          <td><div class="gantt-bar gb-navy">Янв 2027</div></td>
+        <tr>
+          <td>1. Аудит и выбор модели<br><button class="btn-more" onclick="openScenario('gs1')">Подробнее →</button></td>
+          <td><div class="gantt-bar gb-navy" onclick="openScenario('gs1')">Янв 2027</div></td>
           <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
         </tr>
-        <tr onclick="showGanttStage(2)">
-          <td>2. Юр. база (АНО ВО) и УМК <span style="color:#0D9488;">+</span></td>
-          <td colspan="2"><div class="gantt-bar gb-blue">Фев - Март 2027</div></td>
+        <tr>
+          <td>2. Юр. база (АНО ВО) и УМК<br><button class="btn-more" onclick="openScenario('gs2')">Подробнее →</button></td>
+          <td colspan="2"><div class="gantt-bar gb-blue" onclick="openScenario('gs2')">Фев - Март 2027</div></td>
           <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
         </tr>
-        <tr onclick="showGanttStage(3)">
-          <td>3. Старт приёма ОУ ВО <span style="color:#0D9488;">+</span></td>
-          <td><div class="gantt-bar gb-red">Март</div></td>
-          <td colspan="2"><div class="gantt-bar gb-red">Приёмная кампания</div></td>
+        <tr>
+          <td>3. Старт приёма ОУ ВО<br><button class="btn-more" onclick="openScenario('gs3')">Подробнее →</button></td>
+          <td><div class="gantt-bar gb-red" onclick="openScenario('gs3')">Март</div></td>
+          <td colspan="2"><div class="gantt-bar gb-red" onclick="openScenario('gs3')">Приёмная кампания</div></td>
           <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
         </tr>
-        <tr onclick="showGanttStage(4)">
-          <td>4. Лицензии СПО и ОУ ВО <span style="color:#0D9488;">+</span></td>
+        <tr>
+          <td>4. Лицензии СПО и ОУ ВО<br><button class="btn-more" onclick="openScenario('gs4')">Подробнее →</button></td>
           <td></td>
-          <td colspan="2"><div class="gantt-bar gb-teal">Апр - Авг 2027 (5 раб. дн.)</div></td>
+          <td colspan="2"><div class="gantt-bar gb-teal" onclick="openScenario('gs4')">Апр - Авг 2027 (5 раб. дн.)</div></td>
           <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
         </tr>
-        <tr onclick="showGanttStage(5)">
-          <td>5. Наборы ВО + СПО 26 чел. <span style="color:#0D9488;">+</span></td>
+        <tr>
+          <td>5. Наборы ВО + СПО 26 чел.<br><button class="btn-more" onclick="openScenario('gs5')">Подробнее →</button></td>
           <td></td><td></td>
-          <td colspan="2"><div class="gantt-bar gb-navy">1-й пилот ВО</div></td>
+          <td colspan="2"><div class="gantt-bar gb-navy" onclick="openScenario('gs5')">1-й пилот ВО</div></td>
           <td></td><td></td>
-          <td colspan="2"><div class="gantt-bar gb-teal">26 чел. в СПО + 2-й ВО</div></td>
+          <td colspan="2"><div class="gantt-bar gb-teal" onclick="openScenario('gs5')">26 чел. в СПО + 2-й ВО</div></td>
           <td></td><td></td>
-          <td colspan="2"><div class="gantt-bar gb-navy">3-й набор ВО</div></td>
+          <td colspan="2"><div class="gantt-bar gb-navy" onclick="openScenario('gs5')">3-й набор ВО</div></td>
           <td></td><td></td><td></td>
         </tr>
-        <tr onclick="showGanttStage(6)">
-          <td>6. Аккредитация и 2030 г. <span style="color:#0D9488;">+</span></td>
+        <tr>
+          <td>6. Аккредитация и 2030 г.<br><button class="btn-more" onclick="openScenario('gs6')">Подробнее →</button></td>
           <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-          <td colspan="2"><div class="gantt-bar gb-blue">Март 2029 (20 дн.)</div></td>
+          <td colspan="2"><div class="gantt-bar gb-blue" onclick="openScenario('gs6')">Март 2029 (20 дн.)</div></td>
           <td></td><td></td>
-          <td colspan="3"><div class="gantt-bar gb-green">Переход 26 чел. в ОУ ВО</div></td>
+          <td colspan="3"><div class="gantt-bar gb-green" onclick="openScenario('gs6')">Переход 26 чел. в ОУ ВО</div></td>
         </tr>
       </tbody>
     </table>
-  </div>
-
-  <!-- Интерактивная карточка описания выбранного этапа -->
-  <div class="gantt-detail-box" id="ganttDetailBox">
-    <h4 id="gdTitle">Этап 1. Аудит и выбор модели (Январь 2027, 14-20 дней)</h4>
-    <p id="gdBody" style="margin-bottom:6px;"><strong>Состав работ:</strong> 1) Получение приложения к лицензии школы, штата и договоров на здание (5 дн.); 2) Правовой аудит Устава, ОКВЭД и МТО под СПО/ВО (7 дн.); 3) Выбор Сценария 2/3 и утверждение сметы (3 дн.).</p>
-    <p id="gdMeta" style="margin-bottom:0; color:#94A3B8;"><strong>Ответственный:</strong> Заказчик + Экспертная команда Татьяны · <strong>Критерий завершения:</strong> подписанный протокол выбора сценария, утверждённая смета и перечень доработок Устава/МТО.</p>
   </div>
 
   <h3>9.1. Проектное планирование бюджета и сметная структура (для внедрения и сопровождения)</h3>
@@ -1136,6 +1130,115 @@
   </div>
 </div>
 
+</div>
+
+<!-- ДОСЬЕ 6 ЭТАПОВ ГАНТА -->
+<div class="scenario-drawer" id="gs1" onclick="if(event.target===this) closeScenario('gs1')">
+  <div class="scenario-drawer-card">
+    <button class="btn-back" onclick="closeScenario('gs1')">← Вернуться к программе</button>
+    <h2>Этап 1. Аудит и выбор модели (Январь 2027, 14-20 дней)</h2>
+    <div class="box"><p style="margin:0;"><strong>Зачем и почему этот этап:</strong> без сверки приложения к действующей лицензии школы, штата и прав на здание невозможно корректно выбрать сценарий (2 или 3) и зафиксировать точную смету. Промедление на этом этапе сдвигает старт приёмной кампании марта 2027 года.</p></div>
+    <h3>Состав работ и сроки внутри периода:</h3>
+    <ul>
+      <li>Передача заказчиком приложения к лицензии № Л035-01298-77/05393973, справки по штату и договоров на здание (до 5 дней).</li>
+      <li>Правовой аудит Устава (п. 2.3), ОКВЭД и экспликации МТО под требования СПО и ОУ ВО (7 дней).</li>
+      <li>Утверждение целевого сценария (связка Сценарий 2 + Сценарий 3) и сметы сопровождения (3 дня).</li>
+    </ul>
+    <div class="grid-2">
+      <div class="box-green" style="margin:0;"><strong>Ответственные:</strong> Заказчик + Экспертная команда Татьяны</div>
+      <div class="box" style="margin:0;"><strong>Критерий завершения:</strong> подписанный протокол выбора сценария, утверждённая смета и перечень правок Устава/МТО.</div>
+    </div>
+  </div>
+</div>
+
+<div class="scenario-drawer" id="gs2" onclick="if(event.target===this) closeScenario('gs2')">
+  <div class="scenario-drawer-card">
+    <button class="btn-back" onclick="closeScenario('gs2')">← Вернуться к программе</button>
+    <h2>Этап 2. Юридическая база (АНО ВО) и разработка УМК (Февраль - Март 2027, 30-45 дней)</h2>
+    <div class="box"><p style="margin:0;"><strong>Зачем и почему этот этап:</strong> для собственного университета требуется отдельное юрлицо (АНО ВО), регистрируемое через Минюст, а для колледжа - добавление ОКВЭД 85.21 в действующее ОАНО. Параллельно готовятся учебно-методические комплексы (УМК), без которых невозможна подача на лицензирование.</p></div>
+    <h3>Состав работ и сроки внутри периода:</h3>
+    <ul>
+      <li>Внесение ОКВЭД 85.21 и корректировка формулировок Устава ОАНО для СПО (14 дней).</li>
+      <li>Подготовка учредительных документов и регистрация нового АНО ВО в Минюсте РФ (19-30 дней).</li>
+      <li>Разработка полных УМК на специальности СПО (включая уплотнённые планы до 18 лет) и на минимум 3 УГСН ОУ ВО, сбор гарантийных писем на ППС, ЭБС и решение о назначении и.о. ректора (30 дней).</li>
+    </ul>
+    <div class="grid-2">
+      <div class="box-green" style="margin:0;"><strong>Ответственные:</strong> Экспертная команда Татьяны + Юристы заказчика</div>
+      <div class="box" style="margin:0;"><strong>Критерий завершения:</strong> выписка ЕГРЮЛ на новое АНО ВО, обновлённый Устав ОАНО, готовые пакеты УМК и гарантийные письма.</div>
+    </div>
+  </div>
+</div>
+
+<div class="scenario-drawer" id="gs3" onclick="if(event.target===this) closeScenario('gs3')">
+  <div class="scenario-drawer-card">
+    <button class="btn-back" onclick="closeScenario('gs3')">← Вернуться к программе</button>
+    <h2>Этап 3. Старт приёмной кампании ОУ ВО (Март - Август 2027)</h2>
+    <div class="box"><p style="margin:0;"><strong>Зачем и почему этот этап:</strong> критическая точка Сценария 3. Чтобы к 2030 году университет получил госаккредитацию, к 2029 году на 3-м курсе должен учиться живой контингент студентов. Объявлять приём пилотной группы (взрослых, заочников, выпускников сторонних СПО) необходимо в марте 2027 года.</p></div>
+    <h3>Состав работ (3 шага приёмной кампании):</h3>
+    <ul>
+      <li>Шаг 1: Утверждение правил приёма, квот и состава приёмной комиссии (7 дней).</li>
+      <li>Шаг 2: Размещение информации на официальном сайте и публикация перечня направлений (5 дней).</li>
+      <li>Шаг 3: Запуск маркетинга и приёма заявок от внешнего пилотного пула (апрель - август 2027).</li>
+    </ul>
+    <div class="grid-2">
+      <div class="box-green" style="margin:0;"><strong>Ответственные:</strong> Заказчик + Методический блок</div>
+      <div class="box" style="margin:0;"><strong>Критерий завершения:</strong> опубликованные правила приёма на сайте, работающая приёмная комиссия и сформированный пул абитуриентов.</div>
+    </div>
+  </div>
+</div>
+
+<div class="scenario-drawer" id="gs4" onclick="if(event.target===this) closeScenario('gs4')">
+  <div class="scenario-drawer-card">
+    <button class="btn-back" onclick="closeScenario('gs4')">← Вернуться к программе</button>
+    <h2>Этап 4. Лицензирование СПО и ОУ ВО (Апрель - Август 2027)</h2>
+    <div class="box"><p style="margin:0;"><strong>Зачем и почему этот этап:</strong> без внесения записей в Единый реестр лицензий невозможно зачислить студентов в сентябре 2027 (ВО) и летом 2028 (СПО). Лицензия оформляется в электронной реестровой модели по Постановлению Правительства РФ № 1490.</p></div>
+    <h3>Состав работ и сроки внутри периода:</h3>
+    <ul>
+      <li>Оформление договора пользования зданием на АНО ВО, раздельных справок о МТО (с закреплением кабинетов), ЭИОС и условий для ОВЗ (20 дней).</li>
+      <li>Подача заявлений через ЕПГУ: по СПО - в Департамент образования и науки г. Москвы (Приказ № 1012), по ОУ ВО - в Рособрнадзор (Приказ № 1029).</li>
+      <li>Рассмотрение заявления и внесение записи в реестр (нормативный срок - <strong>5 рабочих дней</strong> по ПП РФ № 1490).</li>
+    </ul>
+    <div class="grid-2">
+      <div class="box-green" style="margin:0;"><strong>Ответственные:</strong> Экспертная команда Татьяны</div>
+      <div class="box" style="margin:0;"><strong>Критерий завершения:</strong> бессрочные записи в Едином реестре лицензий по СПО (ОАНО) и ОУ ВО (АНО ВО) до начала учебного года.</div>
+    </div>
+  </div>
+</div>
+
+<div class="scenario-drawer" id="gs5" onclick="if(event.target===this) closeScenario('gs5')">
+  <div class="scenario-drawer-card">
+    <button class="btn-back" onclick="closeScenario('gs5')">← Вернуться к программе</button>
+    <h2>Этап 5. Наборы ОУ ВО и зачисление 26 учеников в СПО (Сентябрь 2027 - 2029 гг.)</h2>
+    <div class="box"><p style="margin:0;"><strong>Зачем и почему этот этап:</strong> формируется непрерывная преемственность поколений (ежегодный приём в ОУ ВО для аккредитации) и выполняется перевод текущих 26 учеников в СПО сразу после 9-го класса, чтобы они закрыли 10-11 кл. за 1-й курс и выпустились до 18 лет.</p></div>
+    <h3>Состав работ и ключевые даты:</h3>
+    <ul>
+      <li>Сентябрь 2027: зачисление 1-го внешнего пилотного набора ОУ ВО (1-й курс).</li>
+      <li>Июнь - сентябрь 2028: выпуск 26 учеников из 9 класса школы и их зачисление на 1-й курс СПО + 2-й внешний набор в ОУ ВО.</li>
+      <li>Сентябрь 2029: 3-й внешний набор в ОУ ВО (пилотный поток 2027 года переходит на 3-й курс).</li>
+    </ul>
+    <div class="grid-2">
+      <div class="box-green" style="margin:0;"><strong>Ответственные:</strong> Заказчик + Сопровождение Татьяны</div>
+      <div class="box" style="margin:0;"><strong>Критерий завершения:</strong> приказы о зачислении студентов, ведомости промежуточных аттестаций за 1-й и 2-й курсы.</div>
+    </div>
+  </div>
+</div>
+
+<div class="scenario-drawer" id="gs6" onclick="if(event.target===this) closeScenario('gs6')">
+  <div class="scenario-drawer-card">
+    <button class="btn-back" onclick="closeScenario('gs6')">← Вернуться к программе</button>
+    <h2>Этап 6. Госаккредитация ОУ ВО и переход 26 выпускников (Март 2029 - 2030 г.)</h2>
+    <div class="box"><p style="margin:0;"><strong>Зачем и почему этот этап:</strong> только государственная аккредитация даёт право выдавать диплом гос. образца и предоставлять юношам отсрочку от армии (ст. 24 ФЗ № 53-ФЗ). Заявление подаётся после Нового года (март 2029), когда 1-й набор учится на 3-м курсе.</p></div>
+    <h3>Состав работ и сроки внутри периода:</h3>
+    <ul>
+      <li>Подготовка отчёта самообследования и подача заявления на госаккредитацию в ИС ГА (март 2029).</li>
+      <li>Рассмотрение заявления Рособрнадзором и получение бессрочной аккредитации (<strong>20 рабочих дней</strong> по ПП РФ № 797 и Приказу № 1287).</li>
+      <li>Лето - сентябрь 2030: выпуск 26 учеников с дипломом СПО до 18 лет, зачисление в 1-ю волну в свой аккредитованный ОУ ВО с оформлением отсрочки от ВС РФ и перезачётом дисциплин.</li>
+    </ul>
+    <div class="grid-2">
+      <div class="box-green" style="margin:0;"><strong>Ответственные:</strong> Экспертная команда Татьяны + Заказчик</div>
+      <div class="box" style="margin:0;"><strong>Критерий завершения:</strong> бессрочная госаккредитация ОУ ВО в реестре, приказы о зачислении 26 выпускников с отсрочкой от ВС РФ.</div>
+    </div>
+  </div>
 </div>
 
 <!-- MODAL -->
