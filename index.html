@@ -3,978 +3,623 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Большой Физтех — Концепция и дорожная карта 2026-2030</title>
+<title>Большой Физтех — Стратегическое и правовое обоснование проекта (2026-2030)</title>
 <style>
   @page {
-    size: 338.67mm 190.5mm;
-    margin: 0;
+    size: A4 portrait;
+    margin: 12mm 14mm 14mm 14mm;
   }
   :root {
-    --bg-dark: #0F1A26;
-    --bg-dark-card: #162434;
-    --bg-light: #F4F7FA;
-    --navy: #0F2537;
+    --navy: #0F1A26;
+    --navy-2: #162434;
     --emerald: #10B981;
     --teal: #0D9488;
-    --text-dark: #0F1E2E;
-    --text-muted: #64748B;
-    --border-light: #DCE3EB;
-    --border-dark: rgba(148, 163, 184, 0.2);
+    --bg: #F4F7FA;
+    --text: #1E293B;
+    --muted: #475569;
+    --border: #CBD5E1;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
-    background: #091018;
-    color: var(--text-dark);
+    background: #E2E8F0;
+    color: var(--text);
+    line-height: 1.55;
+    font-size: 14.5px;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
-  /* Web Navigation Bar (hidden in print) */
+  /* Web Navigation */
   .web-nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 1000;
-    background: rgba(15, 26, 38, 0.94);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(15, 26, 38, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(148,163,184,0.2);
     padding: 10px 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
   }
-  .web-nav-left {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    color: #10B981;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
+  .web-nav-brand {
+    color: #10B981; font-weight: 800; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;
   }
-  .web-nav-controls {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
+  .web-nav-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .nav-link {
+    color: #CBD5E1; text-decoration: none; font-size: 12px; font-weight: 600;
+    padding: 5px 10px; border-radius: 5px; background: rgba(255,255,255,0.06);
+    transition: all 0.15s;
   }
-  .nav-btn {
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.18);
-    color: #F8FAFC;
-    padding: 6px 12px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.15s, border-color 0.15s;
-    text-decoration: none;
-  }
-  .nav-btn:hover { background: rgba(16,185,129,0.2); border-color: #10B981; }
-  .nav-btn.primary { background: #10B981; color: #0F1A26; border-color: #10B981; }
-  .slide-select {
-    background: #162434;
-    color: #F8FAFC;
-    border: 1px solid rgba(255,255,255,0.2);
-    padding: 6px 10px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 600;
-  }
-  .deck {
-    padding-top: 56px;
-    padding-bottom: 32px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
+  .nav-link:hover { background: rgba(16,185,129,0.2); color: #34D399; }
+  .btn-print {
+    background: #10B981; color: #0F1A26; border: none; padding: 6px 14px;
+    border-radius: 5px; font-size: 12px; font-weight: 700; cursor: pointer;
   }
 
-  /* Slide container 16:9 */
-  .slide {
-    width: 338.67mm;
-    height: 190.5mm;
-    padding: 12mm 16mm 10mm 16mm;
-    position: relative;
-    overflow: hidden;
+  .doc-wrap {
+    max-width: 980px;
+    margin: 68px auto 40px auto;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    box-shadow: 0 18px 48px rgba(0,0,0,0.45);
+    gap: 24px;
+  }
+  .page {
+    background: #FFFFFF;
+    border-radius: 6px;
+    box-shadow: 0 8px 30px rgba(15, 26, 38, 0.12);
+    padding: 36px 44px;
     page-break-after: always;
   }
-  .slide:last-child { page-break-after: auto; }
+  .page:last-child { page-break-after: auto; }
+  .page.cover {
+    background: linear-gradient(155deg, #0F1A26 0%, #16293D 100%);
+    color: #F8FAFC;
+  }
 
-  @media screen and (max-width: 1320px) {
-    .slide {
-      width: 96vw;
-      height: auto;
-      min-height: 54vw;
-      padding: 24px 28px;
-    }
+  @media (max-width: 768px) {
+    .doc-wrap { margin: 60px 8px 20px 8px; gap: 14px; }
+    .page { padding: 22px 18px; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr !important; }
   }
   @media print {
+    body { background: #FFFFFF; font-size: 10.5pt; }
     .web-nav { display: none !important; }
-    .deck { padding: 0; gap: 0; }
-    .slide { box-shadow: none; width: 338.67mm; height: 190.5mm; }
+    .doc-wrap { margin: 0; max-width: 100%; gap: 0; }
+    .page { box-shadow: none; border-radius: 0; padding: 0; margin-bottom: 0; }
+    .page.cover { padding: 14mm; min-height: 265mm; }
   }
 
-  .dark { background: #0F1A26; color: #F8FAFC; }
-  .light { background: #F4F7FA; color: #0F1E2E; }
+  .hdr {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 2px solid var(--navy); padding-bottom: 8px; margin-bottom: 20px;
+    font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--navy);
+  }
+  .cover .hdr { border-bottom-color: rgba(16,185,129,0.4); color: #10B981; }
+  .hdr .sec-num { color: var(--teal); }
+  .cover .hdr .sec-num { color: #94A3B8; }
 
-  .topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.28);
-    padding-bottom: 2.8mm;
-    font-size: 9pt;
-    letter-spacing: 1.8px;
-    text-transform: uppercase;
-    font-weight: 700;
-  }
-  .dark .topbar { color: #10B981; }
-  .light .topbar { color: #0F2537; }
-  .topbar .right { color: #64748B; font-weight: 600; letter-spacing: 1.4px; }
-  .dark .topbar .right { color: #94A3B8; }
+  h1 { font-size: 28px; font-weight: 800; line-height: 1.2; margin-bottom: 10px; }
+  h2 { font-size: 21px; font-weight: 800; color: var(--navy); line-height: 1.25; margin-bottom: 8px; }
+  h3 { font-size: 16px; font-weight: 700; color: var(--navy); margin-top: 18px; margin-bottom: 8px; }
+  .lead { font-size: 15px; color: var(--teal); font-weight: 600; margin-bottom: 18px; }
+  .cover .lead { color: #34D399; font-weight: 500; }
 
-  .footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-top: 1px solid rgba(148, 163, 184, 0.24);
-    padding-top: 2.5mm;
-    font-size: 8.5pt;
-    color: #64748B;
-  }
-  .dark .footer { color: #94A3B8; }
+  p { margin-bottom: 11px; text-align: left; }
+  ul, ol { margin: 8px 0 14px 20px; }
+  li { margin-bottom: 6px; }
 
-  h1 {
-    font-size: 24pt;
-    font-weight: 700;
-    line-height: 1.15;
-    margin-top: 2.5mm;
-    margin-bottom: 1.5mm;
-  }
-  .subtitle {
-    font-size: 12pt;
-    font-weight: 400;
-    margin-bottom: 3mm;
-  }
-  .dark .subtitle { color: #10B981; }
-  .light .subtitle { color: #0D9488; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 14px 0; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 14px 0; }
+  .grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
 
-  .content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 3.5mm;
+  .box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--teal);
+    border-radius: 4px;
+    padding: 14px 16px;
+    margin: 12px 0;
   }
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5mm; }
-  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4mm; }
-  .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 3.5mm; }
-  .grid-1-2 { display: grid; grid-template-columns: 1fr 1.45fr; gap: 4.5mm; }
-  .grid-2-1 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 4.5mm; }
-
-  .card {
-    border-radius: 2mm;
-    padding: 4mm 4.5mm;
-  }
-  .dark .card {
-    background: #162434;
-    border: 1px solid rgba(148, 163, 184, 0.18);
-  }
-  .light .card {
-    background: #FFFFFF;
-    border: 1px solid #DCE3EB;
-  }
-  .card-accent { border-left: 3.5px solid #10B981 !important; }
-  .card-title {
-    font-size: 11pt;
-    font-weight: 700;
-    margin-bottom: 1.8mm;
-    display: flex;
-    align-items: center;
-    gap: 2mm;
-  }
-  .num { color: #10B981; font-weight: 800; font-size: 11.5pt; }
-  .light .num { color: #0D9488; }
-
-  p, li { font-size: 9.4pt; line-height: 1.36; }
-  .dark p, .dark li { color: #CBD5E1; }
-  .light p, .light li { color: #334155; }
-  ul { padding-left: 4.2mm; }
-  li { margin-bottom: 1.2mm; }
-
-  .kpi-box {
-    background: #162434;
-    border: 1px solid rgba(16, 185, 129, 0.35);
-    border-radius: 2mm;
-    padding: 3.5mm 4mm;
-  }
-  .light .kpi-box {
-    background: #FFFFFF;
-    border: 1px solid #DCE3EB;
-    border-top: 3px solid #0D9488;
-  }
-  .kpi-val { font-size: 17pt; font-weight: 800; color: #10B981; line-height: 1.1; }
-  .light .kpi-val { color: #0F2537; }
-  .kpi-lbl { font-size: 8.3pt; margin-top: 1mm; color: #94A3B8; }
-  .light .kpi-lbl { color: #475569; }
-
-  .banner {
-    background: #10B981;
-    color: #0F1A26;
-    border-radius: 1.5mm;
-    padding: 2.8mm 4.5mm;
-    font-size: 9.6pt;
-    font-weight: 700;
-  }
-  .banner-dark {
-    background: #0F2537;
+  .box-dark {
+    background: var(--navy);
     color: #F8FAFC;
-    border-radius: 1.5mm;
-    padding: 2.8mm 4.5mm;
-    font-size: 9.5pt;
-    font-weight: 600;
+    border-radius: 4px;
+    padding: 14px 18px;
+    margin: 14px 0;
+  }
+  .box-dark p, .box-dark li { color: #E2E8F0; }
+  .box-warn {
+    background: #FFFBEB;
+    border: 1px solid #FCD34D;
+    border-left: 4px solid #D97706;
+    border-radius: 4px;
+    padding: 14px 16px;
+    margin: 12px 0;
   }
   .quote {
-    background: rgba(16, 185, 129, 0.08);
-    border-left: 3px solid #10B981;
-    padding: 2.8mm 3.8mm;
-    font-size: 8.6pt;
+    background: #F1F5F9;
+    border-left: 4px solid var(--navy);
+    padding: 12px 16px;
     font-style: italic;
-    line-height: 1.35;
-    color: #E2E8F0;
+    font-size: 13.5px;
+    margin: 12px 0;
+    color: #0F1E2E;
   }
 
-  table { width: 100%; border-collapse: collapse; font-size: 8.6pt; }
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0; }
+  @media (max-width: 768px) { .kpi-row { grid-template-columns: 1fr 1fr; } }
+  .kpi {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(16,185,129,0.4);
+    border-radius: 6px;
+    padding: 12px 14px;
+  }
+  .kpi-val { font-size: 20px; font-weight: 800; color: #10B981; }
+  .kpi-lbl { font-size: 12px; color: #CBD5E1; margin-top: 3px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13px; }
   th {
-    background: #0F2537;
-    color: #FFFFFF;
-    text-align: left;
-    padding: 2.2mm 2.8mm;
-    font-weight: 600;
+    background: var(--navy); color: #FFFFFF; text-align: left;
+    padding: 9px 11px; font-weight: 600; border: 1px solid var(--navy);
   }
   td {
-    padding: 2mm 2.8mm;
-    border-bottom: 1px solid #DCE3EB;
-    vertical-align: top;
-    line-height: 1.3;
+    padding: 9px 11px; border: 1px solid var(--border); vertical-align: top;
   }
-  .light tr:nth-child(even) td { background: #F8FAFC; }
-  .dark th { background: #0B141E; color: #10B981; border-bottom: 1px solid #10B981; }
-  .dark td { border-bottom: 1px solid rgba(148,163,184,0.15); color: #E2E8F0; }
+  tr:nth-child(even) td { background: #F8FAFC; }
 
   .badge {
-    display: inline-block;
-    padding: 0.5mm 1.8mm;
-    border-radius: 1mm;
-    font-size: 7.8pt;
-    font-weight: 700;
+    display: inline-block; padding: 2px 8px; border-radius: 4px;
+    font-size: 11px; font-weight: 700;
   }
   .b-green { background: #D1FAE5; color: #065F46; }
   .b-amber { background: #FEF3C7; color: #92400E; }
-  .b-red { background: #FEE2E2; color: #991B1B; }
   .b-blue { background: #DBEAFE; color: #1E40AF; }
 
-  /* Subtle bar growth animation */
-  .bar-track { background: rgba(148,163,184,0.2); height: 5.2mm; border-radius: 1mm; overflow: hidden; margin: 1mm 0 2mm 0; }
-  .bar-fill { height: 100%; background: #0D9488; border-radius: 1mm; transition: width 0.9s ease; }
+  .doc-thumb {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px;
+    background: #FFFFFF;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .doc-thumb:hover { border-color: var(--teal); }
+  .doc-thumb img {
+    width: 100%; height: 190px; object-fit: contain;
+    background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 4px;
+  }
+  .doc-caption { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .doc-caption strong { color: var(--navy); display: block; font-size: 13px; }
 
-  /* Modal for photo zoom */
+  .bar-row { margin-bottom: 10px; }
+  .bar-lbl { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+  .bar-track { background: #E2E8F0; height: 16px; border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--teal); }
+
+  /* Modal */
   .modal-overlay {
     position: fixed; inset: 0; background: rgba(9,16,24,0.88);
-    z-index: 2000; display: none; align-items: center; justify-content: center; padding: 24px;
+    z-index: 2000; display: none; align-items: center; justify-content: center; padding: 20px;
   }
   .modal-overlay.open { display: flex; }
   .modal-box {
     background: #0F1A26; border: 1px solid #10B981; border-radius: 8px;
-    max-width: 960px; width: 100%; padding: 18px; position: relative;
+    max-width: 1040px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 18px; position: relative;
   }
   .modal-close {
     position: absolute; top: 12px; right: 12px; background: #162434;
     border: 1px solid rgba(255,255,255,0.25); color: #FFF;
-    width: 30px; height: 30px; border-radius: 4px; cursor: pointer; font-size: 18px;
+    width: 32px; height: 32px; border-radius: 4px; cursor: pointer; font-size: 18px;
   }
 </style>
 </head>
 <body>
 
 <div class="web-nav">
-  <div class="web-nav-left">БОЛЬШОЙ ФИЗТЕХ · ЭКСПЕРТНОЕ ПРЕДЛОЖЕНИЕ (14 СЛАЙДОВ)</div>
-  <div class="web-nav-controls">
-    <select class="slide-select" id="slideSelect" onchange="jumpToSlide(this.value)">
-      <option value="s1">01. Паспорт проекта и запрос</option>
-      <option value="s2">02. Аудит исходной схемы 04.12.2026</option>
-      <option value="s3">03. Правовой разбор модели «Сириус»</option>
-      <option value="s4">04. Покупка готового ОУ ВО vs с нуля</option>
-      <option value="s5">05. Статистика СПО РФ и Профессионалитет</option>
-      <option value="s6">06. Коды ФГОС СПО и статус Университет</option>
-      <option value="s7">07. Механика отсрочки (53-ФЗ) и 26 учеников</option>
-      <option value="s8">08. Сводная матрица 3 сценариев</option>
-      <option value="s9">09. Детальный разбор сценариев 1, 2 и 3</option>
-      <option value="s10">10. Юридический аудит и регламенты</option>
-      <option value="s11">11. Аудит МТО здания (16 495,7 м²)</option>
-      <option value="s12">12. Поэтажное зонирование кампуса</option>
-      <option value="s13">13. Дорожная карта 2026-2030 (Гант)</option>
-      <option value="s14">14. Расчётная модель бюджета и старт</option>
-    </select>
-    <button class="nav-btn" onclick="prevSlide()">← Назад</button>
-    <button class="nav-btn" onclick="nextSlide()">Вперёд →</button>
-    <button class="nav-btn primary" onclick="window.print()">Печать / PDF</button>
+  <div class="web-nav-brand">БОЛЬШОЙ ФИЗТЕХ · ПРОЕКТНОЕ ОБОСНОВАНИЕ (2026-2030)</div>
+  <div class="web-nav-links">
+    <a class="nav-link" href="#sec1">1. Паспорт</a>
+    <a class="nav-link" href="#sec2">2. Аудит</a>
+    <a class="nav-link" href="#sec3">3. Сириус и покупка</a>
+    <a class="nav-link" href="#sec4">4. СПО и ФГОС</a>
+    <a class="nav-link" href="#sec5">5. Отсрочка</a>
+    <a class="nav-link" href="#sec6">6. 3 сценария</a>
+    <a class="nav-link" href="#sec7">7. Законы и лицензия</a>
+    <a class="nav-link" href="#sec8">8. МТО и чертежи</a>
+    <a class="nav-link" href="#sec9">9. Дорожная карта и бюджет</a>
+    <button class="btn-print" onclick="window.print()">Печать / Скачать PDF</button>
   </div>
 </div>
 
-<div class="deck">
+<div class="doc-wrap">
 
-<!-- СЛАЙД 1 -->
-<div class="slide dark" id="s1">
-  <div class="topbar"><span>БОЛЬШОЙ ФИЗТЕХ</span><span class="right">ПАСПОРТ ПРОЕКТА И ЦЕЛИ</span></div>
-  <div class="content">
-    <div class="grid-2-1" style="align-items:center;">
-      <div>
-        <h1>Непрерывная образовательная траектория:<br>Школа - Колледж (СПО) - ОУ ВО</h1>
-        <div class="subtitle">Экспертное предложение, правовая модель, аудит МТО и дорожная карта на 2026-2030 гг</div>
-        <div class="grid-2" style="margin-top:4mm;">
-          <div class="kpi-box"><div class="kpi-val">26 учеников</div><div class="kpi-label">текущий 8-й класс (2026/27 уч. год)</div></div>
-          <div class="kpi-box"><div class="kpi-val">25-30 лет</div><div class="kpi-label">стратегический горизонт экосистемы</div></div>
-          <div class="kpi-box"><div class="kpi-val">16 495,7 м²</div><div class="kpi-label">здание на пр-де Лазоревом, д. 7</div></div>
-          <div class="kpi-box"><div class="kpi-val">2030 год</div><div class="kpi-label">выход первого набора в ОУ ВО с отсрочкой</div></div>
-        </div>
-      </div>
-      <div class="card" style="padding:2.5mm; cursor:pointer;" onclick="openPhotoModal()">
-        <img src="campus.jpg" alt="Кампус Большой Физтех" style="width:100%; height:62mm; object-fit:cover; border-radius:1.5mm; display:block;">
-        <div style="margin-top:2mm; display:flex; justify-content:space-between; font-size:8.2pt; color:#94A3B8;">
-          <span>Москва, СВАО, пр-д Лазоревый, д. 7</span>
-          <span style="color:#10B981; font-weight:700;">Увеличить фото +</span>
-        </div>
-      </div>
+<!-- СТРАНИЦА 1: ОБЛОЖКА И РАЗДЕЛ 1 -->
+<div class="page cover" id="sec1">
+  <div class="hdr"><span>БОЛЬШОЙ ФИЗТЕХ · ЭКСПЕРТНОЕ ЗАКЛЮЧЕНИЕ</span><span class="sec-num">ДЕКАБРЬ 2026</span></div>
+
+  <h1>Создание непрерывной образовательной траектории «Школа - Колледж (СПО) - Университет (ОУ ВО)»</h1>
+  <div class="lead">Правовое, организационное и инфраструктурное обоснование проекта на 2026-2030 гг. (с горизонтом 25-30 лет)</div>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="kpi-val">26 учеников</div><div class="kpi-lbl">текущий 8-й класс (2026/27 уч. год)</div></div>
+    <div class="kpi"><div class="kpi-val">25-30 лет</div><div class="kpi-lbl">стратегический горизонт экосистемы</div></div>
+    <div class="kpi"><div class="kpi-val">16 495,7 м²</div><div class="kpi-lbl">кампус на пр-де Лазоревом, д. 7</div></div>
+    <div class="kpi"><div class="kpi-val">2030 год</div><div class="kpi-lbl">выход набора в ОУ ВО с отсрочкой</div></div>
+  </div>
+
+  <div class="grid-2" style="align-items:center; margin-top:16px;">
+    <div>
+      <h3 style="color:#10B981; margin-top:0;">1.1. Суть запроса и исходная задача</h3>
+      <p style="color:#E2E8F0;">Заказчики (Дмитрий Боровиков и Игорь Рыбаков) развивают образовательную экосистему, в которой уже запущена частная школа-пансион с 8 по 11 класс (ОАНО «Школа-пансион Большого Физтеха»). Ключевая задача - выстроить бесшовную траекторию перехода нынешних восьмиклассников к высшему образованию к 2030 году: синхронизировать учебные программы, исключить излишнюю гонку за баллами ЕГЭ и олимпиадами, обеспечить перезачёт дисциплин и гарантировать юношам законную отсрочку от призыва в Вооружённые силы РФ.</p>
+      <h3 style="color:#10B981;">1.2. Рамка и методика оценки</h3>
+      <p style="color:#E2E8F0;">Проект рассматривается одновременно как коммерческий и как меценатский (без спекулятивных расчётов рентабельности). Все выводы в настоящем документе опираются на действующее законодательство РФ (в редакции на 1 сентября 2026 года), регламенты Рособрнадзора, официальную статистику Минпросвещения РФ, а также на реальные учредительные и технические документы школы. Технический вопрос кандидатской диссертации руководителя вынесен за рамки данного документа.</p>
     </div>
-    <div class="grid-2">
-      <div class="card card-accent">
-        <div class="card-title"><span class="num">01</span> Запрос заказчика (Д. Боровиков, И. Рыбаков)</div>
-        <p>Соединить частную школу-пансион с высшим образованием, исключить лишнюю гонку за баллами ЕГЭ и олимпиадами, обеспечить перезачёт дисциплин и сохранить отсрочку от армии при поступлении в ОУ ВО</p>
-      </div>
-      <div class="card card-accent">
-        <div class="card-title"><span class="num">02</span> Рамка оценки (коммерческая + меценатская)</div>
-        <p>Модель оценивается без завышенной рентабельности, с упором на юридическую реализуемость в действующем праве (273-ФЗ на 01.09.2026) и реалистичную стоимость запуска. Вопрос кандидатской диссертации вынесен за скобки</p>
+    <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(16,185,129,0.4); border-radius:6px; padding:10px; cursor:pointer;" onclick="openDocModal('campus.jpg', 'Кампус ОАНО «Школа-пансион Большого Физтеха» (пр-д Лазоревый, д. 7)')">
+      <img src="campus.jpg" alt="Кампус Большой Физтех" style="width:100%; height:175px; object-fit:cover; border-radius:4px; display:block;">
+      <div style="display:flex; justify-content:space-between; font-size:12px; color:#94A3B8; margin-top:8px;">
+        <span>Москва, СВАО, пр-д Лазоревый, д. 7 (550 мест школы + 240 ДОО)</span>
+        <span style="color:#10B981; font-weight:700;">Увеличить +</span>
       </div>
     </div>
   </div>
-  <div class="footer"><span>КОНЦЕПЦИЯ И ДОРОЖНАЯ КАРТА / ДЕКАБРЬ 2026</span><span>01 / 14</span></div>
 </div>
 
-<!-- СЛАЙД 2 -->
-<div class="slide light" id="s2">
-  <div class="topbar"><span>БОЛЬШОЙ ФИЗТЕХ</span><span class="right">АУДИТ ИСХОДНОЙ КОНЦЕПЦИИ (04.12.2026)</span></div>
-  <div>
-    <h1>Критический аудит схемы «Школа -> ОУ ВО без СПО»</h1>
-    <div class="subtitle">Почему прямая стыковка 11 класса с университетом создаёт риски приёма и потери контингента</div>
+<!-- СТРАНИЦА 2: РАЗДЕЛ 2 И РАЗДЕЛ 3 -->
+<div class="page" id="sec2">
+  <div class="hdr"><span>РАЗДЕЛ 2. АУДИТ ИСХОДНОЙ МОДЕЛИ · РАЗДЕЛ 3. «СИРИУС» И ПОКУПКА ВУЗА</span><span class="sec-num">СТР. 2</span></div>
+
+  <h2>2. Критический аудит исходной схемы «Школа -> ОУ ВО без СПО»</h2>
+  <p class="lead">Почему прямая стыковка 11-го класса с университетом (без колледжа) создаёт непреодолимые юридические риски</p>
+
+  <p>В концепции заказчика от 04.12.2026 предложено отказаться от ступени среднего профессионального образования (СПО) и вести учеников напрямую: 10-11 классы (с параллельными модулями ДПО) -> приём в свой университет по ЕГЭ -> перезачёт дисциплин и ускорение. Детальная правовая проверка выявляет три системных уязвимости такой модели:</p>
+
+  <div class="box">
+    <p><strong>1. Невозможность обойти ЕГЭ и запрет на добор ниже проходного балла.</strong> Согласно Федеральному закону № 273-ФЗ «Об образовании в Российской Федерации» (ред. на 01.09.2026), до получения аттестата о среднем общем образовании школьники не могут быть зачислены в ОУ ВО. Приём после 11 класса осуществляется строго на конкурсной основе по результатам ЕГЭ. Вуз обязан заранее (весной) опубликовать минимальные и проходные баллы: зачислить абитуриентов с баллами ниже установленного порога нельзя даже на платные места.</p>
+    <p style="margin-bottom:0;"><strong>Факт 2026 года (госрегулирование платного приёма):</strong> с 2026 года Минобрнауки РФ ввело жёсткие лимиты коммерческих мест по 40 направлениям (общее сокращение по стране на 13-27%) и запретило открывать платный набор, если средний балл зачисленных опускается ниже 50-55. Даже ведущие университеты (пример - ситуация с недоборами на отдельные программы в НИУ ВШЭ и др. вузах в 2026 году) жёстко связаны правилами заключения договоров и не могут просто «взять за деньги» весь выпускной класс без высоких баллов ЕГЭ.</p>
   </div>
-  <div class="content">
-    <div class="grid-3">
-      <div class="card card-accent">
-        <div class="card-title"><span class="num">01</span> Барьер ЕГЭ и запрет добора</div>
-        <p>До получения аттестата школьники не могут быть зачислены в ОУ ВО. Приём после 11 класса идёт строго по результатам ЕГЭ и конкурсу.</p>
-        <p style="margin-top:2mm;">Опубликованный весной проходной балл фиксируется правилами приёма: университет не вправе зачислять абитуриентов ниже установленного порога даже на платные места</p>
-      </div>
-      <div class="card card-accent">
-        <div class="card-title"><span class="num">02</span> Госрегулирование платного приёма 2026 г.</div>
-        <p>С 2026 года действуют жёсткие лимиты коммерческих мест по 40 направлениям (сокращение по стране на 13-27%) и запрет на платный набор при среднем балле ЕГЭ ниже 50-55.</p>
-        <p style="margin-top:2mm; font-weight:600; color:#0F2537;">Кейс 2026 года: даже в ведущих вузах (ситуация с недоборами на ряде программ в НИУ ВШЭ и др. ОУ ВО) вузы ограничены жёсткими порогами заключения договоров</p>
-      </div>
-      <div class="card card-accent">
-        <div class="card-title"><span class="num">03</span> Отсутствие страховки для части класса</div>
-        <p>Не все 100% из 26 учеников пойдут в один и тот же университет. Без ступени СПО выпускник, не пошедший в ОУ ВО, остаётся только с аттестатом школы и результатами ЕГЭ.</p>
-        <p style="margin-top:2mm;">Диплом СПО даёт профессию, право работать по специальности и возможность поступить в ОУ ВО позже без сдачи ЕГЭ</p>
-      </div>
-    </div>
-    <div class="banner-dark">
-      Вывод аудита: включение ступени СПО (колледжа) после 9 класса решает проблему ЕГЭ, даёт профессиональную страховку и при выпуске до 18 лет сохраняет отсрочку для ОУ ВО
-    </div>
+
+  <div class="box">
+    <p style="margin-bottom:0;"><strong>2. Отсутствие «подушки безопасности» для части учеников.</strong> Из 26 текущих восьмиклассников объективно не все 100% могут выбрать технические или управленческие программы вашего университета в 2030 году. Если ребёнок учится только по схеме «школа -> ОУ ВО» и не поступает к вам (или берёт перерыв), он выходит во взрослую жизнь исключительно с аттестатом и баллами ЕГЭ. Наличие ступени СПО меняет ситуацию коренным образом: выпускник получает государственный диплом о профессии, право работать по специальности и возможность поступить в любое профильное ОУ ВО позже без пересдачи ЕГЭ.</p>
   </div>
-  <div class="footer"><span>Источники: 273-ФЗ (ред. на 01.09.2026), Порядок приёма в ОУ ВО, данные Минобрнауки РФ 2026 г</span><span>02 / 14</span></div>
+
+  <h2 id="sec3" style="margin-top:22px;">3. Почему нельзя скопировать модель «Сириуса» и нельзя покупать готовый вуз</h2>
+  <p>На этапе поиска решений заказчиком рассматривались два альтернативных пути: воспроизведение экспериментальной модели НТУ «Сириус» (прямая интеграция школы, колледжа и вуза без стандартной лицензии) либо покупка уже действующего на рынке лицензированного частного вуза. Оба пути несут неприемлемые риски:</p>
+
+  <div class="quote">
+    <strong>Правовое основание «Сириуса» (ФЗ от 29.07.2017 № 216-ФЗ, ч. 10.1 ст. 21):</strong> вместо лицензии Рособрнадзора Научно-технологический университет «Сириус» работает на основании специального разрешения, выданного <strong>АО «Управляющая компания инновационного научно-технологического центра «Сириус»</strong>. Во всех федеральных нормативных актах сделаны прямые оговорки-исключения «кроме Сириуса».<br><br>
+    Дословная норма закона: <em>«Согласно части 10.1 статьи 21 ФЗ № 216 обучающиеся Университета обладают всеми правами, предоставляемыми организациям, получившим соответствующие лицензии и государственную аккредитацию на осуществление образовательной деятельности в соответствии с законодательством Российской Федерации, обучающимся таких организаций. Документы об образовании и (или) о квалификации, выдаваемые Университетом дают их обладателям права, аналогичные правам, предусмотренным для обладателей документов об образовании и (или) о квалификации установленного в соответствии с Федеральным законом от 29.12.2012 № 273-ФЗ «Об образовании в Российской Федерации» образца».</em>
+  </div>
+
+  <p>Попытка пробить аналогичное специальное разрешение на уровне федерального закона для новой частной площадки затянется минимум до 2030 года и позже - нынешний 8-й класс этого не застанет. Более того, даже при наличии спецзакона сам «Сириус» имеет собственный колледж как необходимую промежуточную ступень.</p>
+
+  <div class="box-warn">
+    <p style="margin-bottom:0;"><strong>Почему покупка готового лицензированного ОУ ВО - тупик:</strong> продающиеся на рынке вузы несут скрытый шлейф надзорных нарушений (внеплановые проверки каждые 6 месяцев) и тяжёлые репутационные риски «лавочек по выдаче дипломов» (показательные примеры - проверки, уголовные дела и неприятие выпускников работодателями в кейсах МТИ и «Синергии»). Для проекта с горизонтом 25-30 лет под брендом Физтеха и И. Рыбакова единственно верная стратегия - создание собственного «белого» АНО ВО с нуля.</p>
+  </div>
 </div>
 
-<!-- СЛАЙД 3 -->
-<div class="slide dark" id="s3">
-  <div class="topbar"><span>БОЛЬШОЙ ФИЗТЕХ</span><span class="right">ПРАВОВОЙ РАЗБОР МОДЕЛИ «СИРИУС»</span></div>
-  <div>
-    <h1>Почему нельзя скопировать модель «Сириуса»</h1>
-    <div class="subtitle">Специальный федеральный закон № 216-ФЗ вместо стандартной образовательной лицензии</div>
-  </div>
-  <div class="content">
-    <div class="grid-1-2">
-      <div class="card">
-        <div class="card-title"><span class="num">01</span> Особый правовой режим ИНТЦ</div>
-        <ul>
-          <li>Регулируется отдельным <strong>Федеральным законом от 29.07.2017 № 216-ФЗ</strong> «Об инновационных научно-технологических центрах...»</li>
-          <li>Вместо лицензии Рособрнадзора НТУ «Сириус» действует на основании <strong>специального разрешения</strong>, выданного <strong>АО «Управляющая компания ИНТЦ «Сириус»</strong></li>
-          <li>Во всех федеральных подзаконных актах присутствуют прямые оговорки-исключения «кроме Сириуса»</li>
-          <li>Даже при таком статусе у «Сириуса» функционирует собственный колледж как необходимая ступень</li>
-        </ul>
+<!-- СТРАНИЦА 3: РАЗДЕЛ 4 (СПО, СТАТИСТИКА, ФГОС) -->
+<div class="page" id="sec4">
+  <div class="hdr"><span>РАЗДЕЛ 4. РОЛЬ СПО, СТАТИСТИКА РФ И СТАТУС «УНИВЕРСИТЕТ»</span><span class="sec-num">СТР. 3</span></div>
+
+  <h2>4. Стратегическая роль СПО и федерального проекта «Профессионалитет»</h2>
+  <p class="lead">Почему колледж - это не «лишнее звено», а законный лифт в ОУ ВО без ЕГЭ и доступ к стандартам ИИ и БПЛА</p>
+
+  <p>Вопреки устаревшему стереотипу, система среднего профессионального образования (СПО) в России за последние 8 лет стала главным каналом подготовки технологических кадров. По официальным данным Минпросвещения РФ, доля выпускников 9-х классов, выбирающих колледжи вместо 10-го класса, выросла с <strong>48% в 2018 году до 63% (62,5%) в 2025-2026 гг.</strong> Ежегодный приём в СПО составляет 1,3 млн человек, а общий контингент приблизился к 4 млн студентов. Более 56% всех бюджетных мест сосредоточено именно на технических специальностях.</p>
+
+  <div class="grid-2">
+    <div class="box" style="margin:0;">
+      <h3 style="margin-top:0;">Динамика и масштаб СПО в РФ (2026 г.)</h3>
+      <div class="bar-row">
+        <div class="bar-lbl"><span>Доля 9-классников в СПО (2018 г.)</span><span>48%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:48%; background:#64748B;"></div></div>
       </div>
-      <div class="card">
-        <div class="card-title"><span class="num">02</span> Норма ч. 10.1 ст. 21 ФЗ № 216-ФЗ (приравнивание прав)</div>
-        <div class="quote" style="margin-bottom:3mm;">
-          «Согласно части 10.1 статьи 21 ФЗ № 216 обучающиеся Университета обладают всеми правами, предоставляемыми организациям, получившим соответствующие лицензии и государственную аккредитацию на осуществление образовательной деятельности в соответствии с законодательством Российской Федерации, обучающимся таких организаций. Документы об образовании и (или) о квалификации, выдаваемые Университетом дают их обладателям права, аналогичные правам, предусмотренным для обладателей документов об образовании и (или) о квалификации установленного в соответствии с Федеральным законом от 29.12.2012 № 273-ФЗ «Об образовании в Российской Федерации» образца»
-        </div>
-        <p><strong>Оценка риска для «Большого Физтеха»:</strong> попытка провести аналогичное спецрешение для новой частной площадки затянется на годы (за горизонт 2030 года), и текущий 8-й класс не сможет им воспользоваться</p>
+      <div class="bar-row">
+        <div class="bar-lbl"><span>Доля 9-классников в СПО (2025-2026 гг.)</span><span>63%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:63%; background:#10B981;"></div></div>
       </div>
+      <div class="bar-row">
+        <div class="bar-lbl"><span>Технические направления в структуре СПО</span><span>56%+</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:56%; background:#0F2537;"></div></div>
+      </div>
+      <p style="font-size:12.5px; color:#475569; margin-top:8px; margin-bottom:0;">К концу 2026 г. в ФП «Профессионалитет» работает <strong>601 кластер</strong> в 86 регионах (&gt;1 700 колледжей, &gt;3 000 работодателей), средний конкурс - 4,9 чел./место.</p>
     </div>
-    <div class="banner">
-      Решение: идти по предсказуемой процедуре лицензирования и аккредитации СПО и ОУ ВО в рамках 273-ФЗ и ПП РФ № 1490, не закладывая проект в ожидание спецзакона
+
+    <div class="box" style="margin:0;">
+      <h3 style="margin-top:0;">Акценты по ФП «Профессионалитет»</h3>
+      <p style="font-size:13.5px;">В программе участвует <strong>не каждый колледж</strong>, а только образовательные организации, прошедшие конкурсный отбор Минпросвещения РФ в составе отраслевого кластера совместно с индустриальным партнёром-работодателем.</p>
+      <p style="font-size:13.5px; margin-bottom:0;"><strong>Преимущества участников:</strong> получение целевых грантов на оснащение лабораторий «под ключ», право на интенсивные программы со <strong>сокращением сроков обучения на 30-40%</strong>, прямое участие бизнеса в управлении и гарантированное трудоустройство выпускников.</p>
     </div>
   </div>
-  <div class="footer"><span>Источник: Федеральный закон от 29.07.2017 № 216-ФЗ (ст. 21, ч. 10.1)</span><span>03 / 14</span></div>
+
+  <h3>4.1. Актуальные коды ФГОС СПО и правило строгой профильности</h3>
+  <p>Для высокотехнологичной повестки «Большого Физтеха» в системе СПО уже утверждены действующие ФГОС (в то время как в системе высшего образования многие из этих направлений ещё находятся на стадии экспериментов):</p>
+
+  <table>
+    <thead>
+      <tr><th>Код ФГОС СПО</th><th>Наименование действующей специальности</th><th>Целевой профиль в связке с ОУ ВО</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>09.02.13</strong></td><td>Интеграция решений с применением технологий искусственного интеллекта</td><td>Искусственный интеллект, IT и анализ данных</td></tr>
+      <tr><td><strong>25.02.08</strong></td><td>Эксплуатация беспилотных авиационных систем</td><td>Беспилотные и автономные системы</td></tr>
+      <tr><td><strong>15.02.09</strong></td><td>Аддитивные технологии</td><td>Промышленное 3D-прототипирование и инженерия</td></tr>
+      <tr><td><strong>38.02.01 / 06</strong></td><td>Экономика и бухучёт / Операционная деятельность в логистике</td><td>Менеджмент, экономика и управление</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box-warn">
+    <p style="margin-bottom:0;"><strong>Критическое ограничение (273-ФЗ в ред. ФЗ № 85-ФЗ от 21.04.2025, актуальной на 01.09.2026):</strong> поступление выпускника СПО в ОУ ВО без ЕГЭ (по внутренним испытаниям) допускается <strong>исключительно при соответствии профиля</strong> полученного СПО и выбранного направления высшего образования. Если раньше выпускник менеджмента мог поступить в вуз на IT или биоинженерию без ЕГЭ, то теперь айтишник поступает строго по IT, экономист - по экономике. Поэтому линейку специальностей колледжа и университета необходимо проектировать единой сквозной сеткой.</p>
+  </div>
+
+  <h3>4.2. Требования к статусу и названию «Университет» (ст. 23 ФЗ № 273-ФЗ)</h3>
+  <p>Действующая редакция 273-ФЗ (отменённый Типовой классификатор вузов не применяется) <strong>не устанавливает жёсткого числового порога</strong> по количеству укрупнённых групп специальностей и направлений подготовки (УГСН). Закон определяет <strong>университет</strong> как ОО ВО, осуществляющую образовательную деятельность по программам высшего образования разных уровней и научную деятельность по широкому спектру направлений. В то же время на практике, чтобы исключить претензии при лицензировании и не заниматься многолетним долицензированием по одной специальности, на старте собственного АНО ВО рекомендуется заявлять <strong>минимум 3 УГСН</strong> (из 58 действующих по Приказу Минобрнауки № 1061): техническую/ИИ, экономическую и управленческую.</p>
 </div>
 
-<!-- СЛАЙД 4 -->
-<div class="slide light" id="s4">
-  <div class="topbar"><span>БОЛЬШОЙ ФИЗТЕХ</span><span class="right">СОЗДАНИЕ ОУ ВО С НУЛЯ VS ПОКУПКА ГОТОВОГО</span></div>
-  <div>
-    <h1>Почему создание собственного ОУ ВО надёжнее покупки готового</h1>
-    <div class="subtitle">Сравнение юридических, надзорных и репутационных рисков</div>
-  </div>
-  <div class="content">
-    <div class="card">
-      <table>
-        <thead>
-          <tr><th style="width:24%;">Критерий оценки</th><th style="width:38%;">Покупка готового лицензированного ОУ ВО</th><th style="width:38%;">Создание собственного белого АНО ВО с нуля</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>Надзорная нагрузка</strong></td><td>Регулярные внеплановые проверки каждые 6 месяцев, скрытые предписания и риски приостановки лицензии</td><td>Чистая история, плановый аккредитационный мониторинг без «наследственных» нарушений</td></tr>
-          <tr><td><strong>Репутация на рынке</strong></td><td>Шлейф «лавочек по выдаче дипломов» (кейсы проверок и отторжения выпускников работодателями в МТИ, «Синергии» и др.)</td><td>Соответствие бренду Физтеха и экосистемы И. Рыбакова, доверие индустриальных партнёров</td></tr>
-          <tr><td><strong>Учебные планы и ППС</strong></td><td>Чужие устаревшие программы, необходимость полной переделки УМК и смены состава ППС</td><td>Сразу проектируются авторские программы под ИИ, БПЛА, аддитивные технологии и менеджмент</td></tr>
-          <tr><td><strong>Финансовые и юр. риски</strong></td><td>Скрытые долги, трудовые споры, риск недействительности ранее выданных документов</td><td>Прозрачный бюджет, чистая структура владения (АНО ВО) через Минюст РФ</td></tr>
-        </tbody>
-      </table>
+<!-- СТРАНИЦА 4: РАЗДЕЛ 5 (ОТСРОЧКА ОТ АРМИИ - КРУПНО И ЧЁТКО) -->
+<div class="page" id="sec5">
+  <div class="hdr"><span>РАЗДЕЛ 5. МЕХАНИКА ОТСРОЧКИ ОТ АРМИИ И ТРАЕКТОРИЯ 26 УЧЕНИКОВ</span><span class="sec-num">СТР. 4</span></div>
+
+  <h2>5. Как сохранить отсрочку от армии для юношей (ст. 24 ФЗ № 53-ФЗ)</h2>
+  <p class="lead">Пошаговый расчёт прохождения школы, уплотнённого СПО и поступления в ОУ ВО для текущего 8-го класса</p>
+
+  <p>Главное опасение заказчика относительно колледжа заключалось в том, что отсрочка от армии предоставляется гражданину <strong>только один раз</strong> (подпункт «а» пункта 2 статьи 24 Федерального закона от 28.03.1998 № 53-ФЗ «О воинской обязанности и военной службе»). Если юноша достигает 18 лет во время обучения в колледже и официально оформляет отсрочку по СПО, право на вторую отсрочку в университете у него сгорает.</p>
+
+  <p><strong>Законное решение состоит из двух элементов:</strong> ранний вход в СПО сразу после 9-го класса и уплотнение учебного плана СПО, чтобы выпуск состоялся <strong>до достижения 18 лет</strong>. До 18 лет гражданин призыву не подлежит, призывную комиссию не проходит и <strong>правом на отсрочку не пользуется</strong>. Следовательно, поступив в ОУ ВО с дипломом СПО, юноша реализует свою единственную отсрочку впервые - уже в университете.</p>
+
+  <!-- Крупная, хорошо читаемая диаграмма траектории -->
+  <div style="margin:18px 0; background:#0F1A26; border-radius:6px; padding:18px;">
+    <div style="color:#10B981; font-size:13px; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:12px;">
+      Траектория 26 текущих восьмиклассников при срочном лицензировании СПО к 2028 году
     </div>
-    <div class="banner-dark">
-      Стратегический вывод: для 25-30-летнего проекта репутационные потери несовместимы с покупкой проблемного актива. Свой белый ОУ ВО запускается за 2027-2030 гг. параллельно со школой и СПО
+    <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:10px;">
+      <div style="background:#162434; border:1px solid #475569; border-radius:4px; padding:12px;">
+        <div style="color:#94A3B8; font-size:12px; font-weight:700;">ШАГ 1 · 2026-2027</div>
+        <div style="color:#FFFFFF; font-size:15px; font-weight:800; margin:4px 0;">8-й класс</div>
+        <div style="color:#CBD5E1; font-size:12.5px; line-height:1.35;">Текущий контингент 26 чел. (13-14 лет). Подготовка и лицензирование СПО.</div>
+      </div>
+      <div style="background:#162434; border:1px solid #475569; border-radius:4px; padding:12px;">
+        <div style="color:#94A3B8; font-size:12px; font-weight:700;">ШАГ 2 · 2027-2028</div>
+        <div style="color:#FFFFFF; font-size:15px; font-weight:800; margin:4px 0;">9-й класс + ОГЭ</div>
+        <div style="color:#CBD5E1; font-size:12.5px; line-height:1.35;">После 2027/28 уч. года ребята зачисляются в контингент колледжа на базу 9 кл.</div>
+      </div>
+      <div style="background:#064E3B; border:1.5px solid #10B981; border-radius:4px; padding:12px;">
+        <div style="color:#34D399; font-size:12px; font-weight:700;">ШАГ 3 · 2028-2029</div>
+        <div style="color:#FFFFFF; font-size:15px; font-weight:800; margin:4px 0;">1-2 курс СПО</div>
+        <div style="color:#ECFDF5; font-size:12.5px; line-height:1.35;">За 1-й курс СПО проходят программу 10-11 классов школы + профильные модули.</div>
+      </div>
+      <div style="background:#064E3B; border:1.5px solid #10B981; border-radius:4px; padding:12px;">
+        <div style="color:#34D399; font-size:12px; font-weight:700;">ШАГ 4 · 2029-2030</div>
+        <div style="color:#FFFFFF; font-size:15px; font-weight:800; margin:4px 0;">2-3 курс СПО</div>
+        <div style="color:#ECFDF5; font-size:12.5px; line-height:1.35;">Уплотнённый план (сокращение до 6 мес.). Получение диплома СПО до 18 лет.</div>
+      </div>
+      <div style="background:#10B981; border-radius:4px; padding:12px;">
+        <div style="color:#0F1A26; font-size:12px; font-weight:800;">ШАГ 5 · 2030 ГОД</div>
+        <div style="color:#0F1A26; font-size:15px; font-weight:800; margin:4px 0;">Приём в ОУ ВО</div>
+        <div style="color:#0F1A26; font-size:12.5px; font-weight:600; line-height:1.35;">Первая волна без ЕГЭ по профилю. Оформление отсрочки от ВС РФ в вузе.</div>
+      </div>
     </div>
   </div>
-  <div class="footer"><span>Экспертная оценка на базе надзорной практики Рособрнадзора</span><span>04 / 14</span></div>
+
+  <div class="grid-2">
+    <div class="box" style="margin:0;">
+      <h3 style="margin-top:0;">Механика сокращения сроков СПО</h3>
+      <p style="font-size:13.5px; margin-bottom:0;">По специальностям СПО, где нормативный срок обучения на базе 9 классов составляет <strong>3 года 10 месяцев</strong>, образовательное учреждение вправе официально сократить срок обучения <strong>не более чем на полгода (6 месяцев)</strong> с обоснованием интенсивности учебного плана (до 3 лет 4 месяцев). По специальностям со сроком 2 года 10 месяцев - аналогично до 2 лет 4 месяцев (2 года 5 месяцев).</p>
+    </div>
+    <div class="box" style="margin:0;">
+      <h3 style="margin-top:0;">Полная свобода выбора ОУ ВО</h3>
+      <p style="font-size:13.5px; margin-bottom:0;">Не достигнув призывного возраста, выпускники СПО зачисляются в ОУ ВО в первую волну. При этом право на отсрочку сохраняется независимо от того, поступают ли ребята в ваш собственный аккредитованный университет, по сетевому договору или вообще в стороннее ОУ ВО.</p>
+    </div>
+  </div>
 </div>
 
-<!-- СЛАЙД 5 -->
-<div class="slide dark" id="s5">
-  <div class="topbar"><span>БОЛЬШОЙ ФИЗТЕХ</span><span class="right">СТАТИСТИКА РФ И ФП «ПРОФЕССИОНАЛИТЕТ»</span></div>
-  <div>
-    <h1>Роль СПО в России: статистика Минпросвещения и «Профессионалитет»</h1>
-    <div class="subtitle">Объективный сдвиг спроса в пользу колледжей и преимущества кластерной модели</div>
+<!-- СТРАНИЦА 5: РАЗДЕЛ 6 (ТРИ СЦЕНАРИЯ) -->
+<div class="page" id="sec6">
+  <div class="hdr"><span>РАЗДЕЛ 6. СРАВНИТЕЛЬНЫЙ АНАЛИЗ ТРЁХ СЦЕНАРИЕВ РАЗВИТИЯ</span><span class="sec-num">СТР. 5</span></div>
+
+  <h2>6. Три сценария реализации проекта (с СПО и без СПО, со своим и партнёрским ОУ ВО)</h2>
+  <p class="lead">Экспертная оценка траекторий с плюсами, минусами, сроками и рисками для принятия решения в январе 2027 года</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%;">Сценарий</th>
+        <th style="width:28%;">Как работает модель</th>
+        <th style="width:20%;">Преимущества</th>
+        <th style="width:20%;">Риски и ограничения</th>
+        <th style="width:14%;">Сроки</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Сценарий 1.<br>Базовый</strong><br><span class="badge b-amber">Без СПО / Без своего ОУ ВО</span></td>
+        <td>Школа доучивает учеников до 11 класса включительно. Синхронизация с вузом идёт через доп. образование (ДПО/ДО) и сетевой договор с ОУ ВО-партнёром. Поступление по ЕГЭ и олимпиадам.</td>
+        <td>Минимальные стартовые затраты. Не требуется получать лицензии на СПО и ВО.</td>
+        <td>Жёсткий порог ЕГЭ и лимиты 2026 г. Нет страховки в виде профессии для тех, кто не пойдёт в вуз. Полная зависимость от приёмной политики партнёра.</td>
+        <td>2026-2030 гг.<br><strong>Минимальный бюджет</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Сценарий 2.<br>Сбалансированный</strong><br><span class="badge b-blue">Своё СПО + Сетевой ОУ ВО</span></td>
+        <td>На базе существующего ОАНО срочно лицензируем СПО к 2028 г. 26 учеников после 9 класса зачисляются в колледж, осваивают 10-11 кл. на 1 курсе, получают диплом до 18 лет и без ЕГЭ по профилю переходят в ОУ ВО-партнёр с перезачётом дисциплин.</td>
+        <td>Быстрое лицензирование СПО на базе школы. Страховка профессией для каждого ребёнка. Сохранение отсрочки от армии для вуза. Умеренный бюджет.</td>
+        <td>На уровне высшего образования сохраняется зависимость от ОУ ВО-партнёра, его квот и правил сетевого взаимодействия.</td>
+        <td>Лицензия СПО: 2027-2028.<br>Переход: 2030.<br><strong>Средний бюджет</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Сценарий 3.<br>Целевой</strong><br><span class="badge b-green">Своё СПО + Свой ОУ ВО к 2030 г.</span></td>
+        <td>Ученики проходят через свой колледж (СПО). Параллельно создаётся своё АНО ВО (от 3 УГСН). Чтобы к 2030 г. университет имел госаккредитацию, в сентябре 2027 г. набирается внешний пилотный пул (взрослые/заочники), в марте 2029 г. подача на аккредитацию, к 2030 г. вуз готов принять своих выпускников.</td>
+        <td>Полная автономность экосистемы, свой бренд и диплом гос. образца, управление учебными планами, гарантированная отсрочка и перезачёт.</td>
+        <td>Максимальный объём УМК и документов, необходимость ежегодного внешнего набора в 2027-2029 гг., требования к и.о. ректора и остепенённости ППС.</td>
+        <td>Набор ВО: сент. 2027.<br>Аккредитация: 2029-2030.<br><strong>Полный бюджет</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="box-dark">
+    <h3 style="color:#10B981; margin-top:0;">Итоговая рекомендация по выбору сценария</h3>
+    <p style="margin-bottom:0;">Сценарий 2 и Сценарий 3 не исключают, а усиливают друг друга. Оптимальный маршрут: <strong>немедленно запустить лицензирование СПО (Сценарий 2)</strong>, чтобы гарантированно застраховать текущих 26 восьмиклассников к лету 2028 года, и <strong>параллельно в январе-марте 2027 года принять решение по запуску АНО ВО (Сценарий 3)</strong> с объявлением пилотного набора взрослых/заочников в марте 2027 года.</p>
   </div>
-  <div class="content">
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-title"><span class="num">01</span> Динамика выбора СПО в РФ (2018-2026 гг.)</div>
-        <svg viewBox="0 0 470 190" width="100%" height="150">
-          <text x="10" y="16" font-size="10" font-weight="700" fill="#E2E8F0">9-классники в СПО (%)</text>
-          <rect x="25" y="90" width="52" height="72" rx="3" fill="#64748B"/>
-          <text x="51" y="83" font-size="11" font-weight="700" text-anchor="middle" fill="#CBD5E1">48%</text>
-          <text x="51" y="178" font-size="10" text-anchor="middle" fill="#94A3B8">2018 г.</text>
-
-          <rect x="105" y="65" width="52" height="97" rx="3" fill="#10B981"/>
-          <text x="131" y="58" font-size="11" font-weight="700" text-anchor="middle" fill="#10B981">63%</text>
-          <text x="131" y="178" font-size="10" text-anchor="middle" fill="#F8FAFC">2025-2026</text>
-
-          <line x1="195" y1="10" x2="195" y2="185" stroke="rgba(148,163,184,0.25)" stroke-width="1"/>
-
-          <text x="212" y="16" font-size="10" font-weight="700" fill="#E2E8F0">Масштаб СПО в РФ (2026 г.)</text>
-          <rect x="212" y="30" width="248" height="33" rx="4" fill="rgba(16,185,129,0.14)" stroke="#10B981"/>
-          <text x="224" y="51" font-size="12.5" font-weight="800" fill="#10B981">~4,0 млн</text>
-          <text x="305" y="51" font-size="9.5" fill="#E2E8F0">студентов СПО в РФ</text>
-
-          <rect x="212" y="71" width="248" height="33" rx="4" fill="rgba(255,255,255,0.06)" stroke="rgba(148,163,184,0.25)"/>
-          <text x="224" y="92" font-size="12.5" font-weight="800" fill="#F8FAFC">1,3 млн</text>
-          <text x="305" y="92" font-size="9.5" fill="#CBD5E1">первокурсников в год</text>
-
-          <rect x="212" y="112" width="248" height="33" rx="4" fill="rgba(255,255,255,0.06)" stroke="rgba(148,163,184,0.25)"/>
-          <text x="224" y="133" font-size="12.5" font-weight="800" fill="#F8FAFC">&gt;56%</text>
-          <text x="305" y="133" font-size="9.5" fill="#CBD5E1">бюджетных мест - технические</text>
-
-          <text x="212" y="170" font-size="9" fill="#94A3B8">Средний конкурс в «Профессионалитете» - 4,9 чел./место</text>
-        </svg>
-      </div>
-      <div class="card">
-        <div class="card-title"><span class="num">02</span> Акценты по ФП «Профессионалитет»</div>
-        <p style="margin-bottom:2.5mm;">В федеральном проекте участвует <strong>не каждый колледж</strong>, а только победители конкурсного отбора Минпросвещения РФ, вошедшие в отраслевой кластер с индустриальными партнёрами (к концу 2026 г.: <strong>601 кластер</strong>, &gt;1 700 колледжей, &gt;3 000 работодателей в 86 регионах).</p>
-        <p style="font-weight:700; color:#10B981; margin-bottom:1.5mm;">Преимущества для ОУ СПО - участников программы:</p>
-        <ul>
-          <li>Федеральные гранты и софинансирование на создание современных лабораторий и мастерских «под ключ»</li>
-          <li>Интенсивные учебные планы со <strong>сокращением сроков обучения на 30-40%</strong> за счёт исключения лишней теории</li>
-          <li>Участие бизнеса в разработке программ и гарантированное трудоустройство выпускников</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-  <div class="footer"><span>Источники: Минпросвещения РФ (2025-2026 гг.), Правительство РФ</span><span>05 / 14</span></div>
 </div>
 
-<!-- СЛАЙД 6 -->
-<div class="slide light" id="s6">
-  <div class="topbar"><span>БОЛЬШОЙ ФИЗТЕХ</span><span class="right">НАПРАВЛЕНИЯ ПОДГОТОВКИ И СТАТУС «УНИВЕРСИТЕТ»</span></div>
-  <div>
-    <h1>Актуальные коды ФГОС СПО, профильность и статус «Университет»</h1>
-    <div class="subtitle">Синхронизация специальностей колледжа и университета по нормам 273-ФЗ (ред. на 01.09.2026)</div>
-  </div>
-  <div class="content">
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-title"><span class="num">01</span> Целевые специальности СПО (актуальные ФГОС)</div>
-        <table>
-          <thead><tr><th>Код ФГОС</th><th>Наименование специальности СПО</th><th>Профиль</th></tr></thead>
-          <tbody>
-            <tr><td><strong>09.02.13</strong></td><td>Интеграция решений с применением технологий искусственного интеллекта</td><td>Искусственный интеллект</td></tr>
-            <tr><td><strong>25.02.08</strong></td><td>Эксплуатация беспилотных авиационных систем</td><td>БПЛА / автономные системы</td></tr>
-            <tr><td><strong>15.02.09</strong></td><td>Аддитивные технологии</td><td>Промышленное 3D</td></tr>
-            <tr><td><strong>38.02.01 / 06</strong></td><td>Экономика и бухгалтерский учёт / Операционная деятельность в логистике</td><td>Управление и экономика</td></tr>
-          </tbody>
-        </table>
-        <div style="margin-top:3mm; padding:2.5mm 3mm; background:#FEF3C7; border-left:3px solid #D97706;">
-          <p style="font-size:8.6pt; color:#78350F;"><strong>Правило профильности (273-ФЗ в ред. ФЗ № 85-ФЗ от 21.04.2025):</strong> поступление после СПО в ОУ ВО без ЕГЭ (по внутренним испытаниям) возможно <strong>только при совпадении профиля</strong>. Айтишник идёт строго на IT, экономист - на экономику</p>
-        </div>
-      </div>
+<!-- СТРАНИЦА 6: РАЗДЕЛ 7 (ЮРИДИЧЕСКИЙ АУДИТ И РЕГЛАМЕНТЫ + ДОКУМЕНТЫ) -->
+<div class="page" id="sec7">
+  <div class="hdr"><span>РАЗДЕЛ 7. ЮРИДИЧЕСКИЙ АУДИТ И РЕГЛАМЕНТЫ РОСОБРНАДЗОРА</span><span class="sec-num">СТР. 6</span></div>
 
-      <div class="card">
-        <div class="card-title"><span class="num">02</span> Требования к названию «Университет» (ст. 23 ФЗ № 273-ФЗ)</div>
-        <ul>
-          <li>Действующая редакция 273-ФЗ (отменённый Типовой классификатор не применяется) <strong>не устанавливает жёсткого числового порога</strong> по количеству укрупнённых групп специальностей (УГСН)</li>
-          <li>Закон определяет <strong>Университет</strong> как ОО ВО, ведущую образовательную деятельность по программам ВО разных уровней и <strong>научную деятельность по широкому спектру направлений</strong></li>
-          <li><strong>Практическая рекомендация:</strong> чтобы избежать доборов и долицензирования в будущем, на старте АНО ВО целесообразно заявлять <strong>минимум 3 УГСН</strong> (из 58 действующих по Приказу Минобрнауки № 1061): технические/ИИ, экономика, менеджмент/управление</li>
-        </ul>
+  <h2>7. Аудит учредительных документов заказчика и регламенты лицензирования</h2>
+  <p class="lead">Анализ выписки ЕГРЮЛ, Устава, лицензии № Л035-01298-77/05393973 и Постановлений Правительства РФ № 1490 и № 797</p>
+
+  <p><strong>1. Текущая юридическая база заказчика:</strong> зарегистрирована <strong>ОАНО «Школа-пансион Большого Физтеха»</strong> (ОГРН 1267700083177, ИНН 7716258839, дата регистрации 11.03.2026). Учредители - АНО «Сила сообществ» и Фонд «Физтех 2050». Организация имеет действующую лицензию № Л035-01298-77/05393973 от 23.06.2026, выданную Департаментом образования и науки г. Москвы. В Уставе (п. 2.3) уже закреплены дошкольное, начальное/основное/среднее общее образование, ДПО и профессиональное обучение.</p>
+
+  <p><strong>2. Что требуется для лицензирования СПО и создания ОУ ВО:</strong></p>
+  <ul>
+    <li><strong>Для СПО (на текущем ОАНО):</strong> организационно-правовая форма позволяет добавить уровень СПО к существующему юрлицу. Необходимо внести дополнительный код ОКВЭД <strong>85.21</strong> («Образование профессиональное среднее»), проверить/при необходимости дополнить формулировки Устава и подать заявление на внесение изменений в реестр лицензий в Департамент образования и науки г. Москвы (Административный регламент утв. <strong>Приказом Рособрнадзора № 1012 от 22.09.2022</strong>).</li>
+    <li><strong>Для ОУ ВО (новое АНО ВО):</strong> регистрируется отдельное юридическое лицо (АНО ВО) через Минюст РФ. Лицензирование высшего образования осуществляет непосредственно <strong>Рособрнадзор</strong> (Административный регламент утв. <strong>Приказом Рособрнадзора № 1029 от 27.09.2022</strong>).</li>
+    <li><strong>Актуальные сроки по Положению о лицензировании (ПП РФ № 1490 от 18.09.2020, продлено ПП РФ № 52 от 27.01.2026 до 01.09.2032):</strong> лицензия бессрочная, действует реестровая модель. Нормативный срок принятия решения - <strong>не более 5 рабочих дней</strong> с момента подачи полного пакета электронных справок (МТО, ЭИОС, ОВЗ) через портал Госуслуг.</li>
+    <li><strong>Аккредитация и кадры (ПП РФ № 797 от 19.05.2023, Приказ Рособрнадзора № 1287):</strong> госаккредитация также бессрочная, срок рассмотрения заявления в ИС ГА - <strong>до 20 рабочих дней</strong>. Подаваться на аккредитацию ОУ ВО можно при наличии контингента на 3-м курсе первого набора (март 2029 г.). Для старта лицензирования ОУ ВО достаточно назначения и.о. ректора решением совета учредителей и <strong>гарантийных писем</strong> по составу ППС и подключению ЭБС.</li>
+  </ul>
+
+  <div class="grid-2">
+    <div class="doc-thumb" onclick="openDocModal('docs/ustav_p3.png', 'Устав ОАНО «Школа-пансион Большого Физтеха» (утв. 02.03.2026), стр. 3')">
+      <img src="docs/ustav_p3.png" alt="Устав стр. 3">
+      <div class="doc-caption">
+        <strong>Документ-основание 1: Устав ОАНО (стр. 3, п. 2.3)</strong>
+        Закрепляет право на общеобразовательные программы, ДПО и проф. обучение. Нажмите для увеличения +
+      </div>
+    </div>
+    <div class="doc-thumb" onclick="openDocModal('docs/licenziya_p9.png', 'Выписка из ЕГРЮЛ — сведения о лицензии № Л035-01298-77/05393973 от 23.06.2026')">
+      <img src="docs/licenziya_p9.png" alt="Лицензия стр. 9">
+      <div class="doc-caption">
+        <strong>Документ-основание 2: Выписка ЕГРЮЛ / Лицензия</strong>
+        Подтверждает действующую лицензию школы (23.06.2026) и базовую готовность площадки. Нажмите для увеличения +
       </div>
     </div>
   </div>
-  <div class="footer"><span>Источники: ФЗ № 273-ФЗ (ст. 23, ст. 70, ред. 01.09.2026), ФЗ № 85-ФЗ от 21.04.2025, Приказ Минобрнауки № 1061</span><span>06 / 14</span></div>
 </div>
 
-<!-- СЛАЙД 7 -->
-<div class="slide dark" id="s7">
-  <div class="topbar"><span>БОЛЬШОЙ ФИЗТЕХ</span><span class="right">МЕХАНИКА ОТСРОЧКИ (53-ФЗ) И ТРАЕКТОРИЯ 26 УЧЕНИКОВ</span></div>
-  <div>
-    <h1>Как сохранить отсрочку от армии для 26 учеников через СПО</h1>
-    <div class="subtitle">Уплотнение учебного плана СПО до 18-летия и поступление в ОУ ВО в первую волну зачисления</div>
-  </div>
-  <div class="content">
-    <div class="card">
-      <svg viewBox="0 0 960 175" width="100%" height="145">
-        <line x1="30" y1="72" x2="930" y2="72" stroke="#334155" stroke-width="3"/>
-        <rect x="20" y="22" width="150" height="40" rx="4" fill="#162434" stroke="#475569"/>
-        <text x="95" y="39" font-size="10.5" font-weight="700" fill="#F8FAFC" text-anchor="middle">2026-2027</text>
-        <text x="95" y="54" font-size="9.5" fill="#94A3B8" text-anchor="middle">8 класс (26 чел.)</text>
-        <circle cx="95" cy="72" r="6" fill="#10B981"/>
+<!-- СТРАНИЦА 7: РАЗДЕЛ 8 (МТО, ЭКСПЛИКАЦИЯ, ЧЕРТЕЖИ) -->
+<div class="page" id="sec8">
+  <div class="hdr"><span>РАЗДЕЛ 8. АУДИТ МТО И ПОЭТАЖНЫХ ПЛАНОВ ЗДАНИЯ (16 495,7 М²)</span><span class="sec-num">СТР. 7</span></div>
 
-        <rect x="185" y="22" width="165" height="40" rx="4" fill="#162434" stroke="#475569"/>
-        <text x="267" y="39" font-size="10.5" font-weight="700" fill="#F8FAFC" text-anchor="middle">2027-2028</text>
-        <text x="267" y="54" font-size="9.5" fill="#94A3B8" text-anchor="middle">9 класс + Лицензия СПО</text>
-        <circle cx="267" cy="72" r="6" fill="#10B981"/>
+  <h2>8. Возможность лицензирования СПО и ОУ ВО на площадях Лазоревого проезда, д. 7</h2>
+  <p class="lead">Сопоставление реальной экспликации от 01.04.2026 с требованиями МТО по ФГОС СПО, ФГОС ВО и ПП РФ № 1490</p>
 
-        <rect x="365" y="16" width="185" height="46" rx="4" fill="#064E3B" stroke="#10B981"/>
-        <text x="457" y="35" font-size="10.5" font-weight="700" fill="#34D399" text-anchor="middle">2028-2029 (СПО)</text>
-        <text x="457" y="51" font-size="9.2" fill="#ECFDF5" text-anchor="middle">10-11 кл. за 1 курс (интенсив)</text>
-        <circle cx="457" cy="72" r="6" fill="#34D399"/>
+  <p>Согласно поэтажным планам и экспликации по состоянию на 01.04.2026, здание рассчитано на <strong>550 мест школы и 240 мест ДОУ</strong>, а общая площадь помещений составляет <strong>16 495,7 м²</strong> (+ 57,5 м² лоджий и балконов). Подробный разбор состава помещений доказывает, что кампус обладает значительным резервом для одновременного лицензирования школы, колледжа (СПО) и университета (АНО ВО):</p>
 
-        <rect x="565" y="16" width="185" height="46" rx="4" fill="#064E3B" stroke="#10B981"/>
-        <text x="657" y="35" font-size="10.5" font-weight="700" fill="#34D399" text-anchor="middle">2029-2030 (2-3 курс СПО)</text>
-        <text x="657" y="51" font-size="9.2" fill="#ECFDF5" text-anchor="middle">Сокращение до 6 мес. -> до 18 л.</text>
-        <circle cx="657" cy="72" r="6" fill="#34D399"/>
+  <table>
+    <thead>
+      <tr><th>Обязательный блок МТО (ПП № 1490 и ФГОС)</th><th>Фактическое наличие по экспликации</th><th>Оценка пригодности</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Учебные аудитории и спецклассы</strong></td><td>20+ учебных кабинетов (50-63 м²), профильные кабинеты физики (87,7 м²), химии (87,8 м²), биологии (87,7 м²) с лаборантскими</td><td><span class="badge b-green">Полное соответствие</span></td></tr>
+      <tr><td><strong>Лаборатории и мастерские СПО/ВО</strong></td><td>Более 15 кабинетов доп. образования (~50 м² каждый), 2 мастерские (77,1 и 78,1 м²), кабинет черчения и ИЗО (86,2 м²)</td><td><span class="badge b-green">База под ИИ, БПЛА, 3D</span></td></tr>
+      <tr><td><strong>Поточные аудитории (ОУ ВО)</strong></td><td>Актовый зал на 370 мест (397,9 м²), универсальный зал (203,7 м²)</td><td><span class="badge b-green">Закрыто с запасом</span></td></tr>
+      <tr><td><strong>Библиотека, ЭБС и ЭИОС</strong></td><td>Читальный зал (186,5 м²), медиатека (55,5 м²), книгохранилище (15,6 м²), серверная здания (21,1 м²)</td><td><span class="badge b-green">Готово (+ договор ЭБС)</span></td></tr>
+      <tr><td><strong>Спорт, питание, медблок, МГН</strong></td><td>Спортзал (650,7 м² + балкон 126,1 м²), зал единоборств (332,6 м²), 2 бассейна (317,4 и 72,2 м²), столовая (235,6 м²), 4 медкабинета, лифты и санузлы МГН на всех этажах</td><td><span class="badge b-green">Премиум-уровень (ст. 37, 41)</span></td></tr>
+    </tbody>
+  </table>
 
-        <rect x="765" y="16" width="175" height="46" rx="4" fill="#10B981"/>
-        <text x="852" y="35" font-size="10.5" font-weight="800" fill="#0F1A26" text-anchor="middle">2030 (ОУ ВО)</text>
-        <text x="852" y="51" font-size="9.2" fill="#0F1A26" font-weight="700" text-anchor="middle">1-я волна + Отсрочка ВС</text>
-        <circle cx="852" cy="72" r="7" fill="#FFFFFF"/>
-
-        <rect x="20" y="96" width="445" height="68" rx="4" fill="#162434" stroke="rgba(148,163,184,0.2)"/>
-        <text x="34" y="116" font-size="10" font-weight="700" fill="#10B981">Правило сокращения сроков в СПО</text>
-        <text x="34" y="134" font-size="9.2" fill="#CBD5E1">После 2027-2028 уч. года 26 девятиклассников зачисляются в колледж.</text>
-        <text x="34" y="150" font-size="9.2" fill="#CBD5E1">Срок 3 г. 10 мес. ОУ вправе сократить до 6 мес. (3 г. 4 мес.; 2 г. 10 м. -> 2 г. 4 м.)</text>
-
-        <rect x="485" y="96" width="455" height="68" rx="4" fill="rgba(16,185,129,0.12)" stroke="#10B981"/>
-        <text x="500" y="116" font-size="10" font-weight="700" fill="#10B981">Механика отсрочки по ст. 24 ФЗ № 53-ФЗ</text>
-        <text x="500" y="134" font-size="9.2" fill="#ECFDF5">До 18 лет призыв не осуществляется, право на отсрочку в СПО не тратится.</text>
-        <text x="500" y="150" font-size="9.2" fill="#ECFDF5">В 1-ю волну 2030 г. юноши зачисляются в любое аккредитованное ОУ ВО с отсрочкой</text>
-      </svg>
+  <div class="grid-2" style="align-items:center;">
+    <div>
+      <h3 style="margin-top:0;">Распределение площадей по этажам</h3>
+      <div class="bar-row"><div class="bar-lbl"><span>Подвал (спорт, инвентарь, серверная, тех. блок)</span><span>2 962,1 м²</span></div><div class="bar-track"><div class="bar-fill" style="width:54%; background:#64748B;"></div></div></div>
+      <div class="bar-row"><div class="bar-lbl"><span>1-й этаж (спортзал 650,7 м², классы, каб. доп. обр.)</span><span>3 145,4 м²</span></div><div class="bar-track"><div class="bar-fill" style="width:57%; background:#0D9488;"></div></div></div>
+      <div class="bar-row"><div class="bar-lbl"><span>2-й этаж (2 бассейна, столовая, медблок, классы)</span><span>5 490,6 м²</span></div><div class="bar-track"><div class="bar-fill" style="width:100%; background:#10B981;"></div></div></div>
+      <div class="bar-row"><div class="bar-lbl"><span>3-й этаж (актовый зал 370 мест, библиотека, лаб.)</span><span>4 897,6 м²</span></div><div class="bar-track"><div class="bar-fill" style="width:89%; background:#0F2537;"></div></div></div>
     </div>
-    <div class="banner">
-      Принципиальное преимущество: выпускник СПО до 18 лет сохраняет право на отсрочку независимо от того, поступает он в ваш собственный университет, по сетевой форме или в стороннее ОУ ВО
+    <div class="doc-thumb" onclick="openDocModal('docs/eksplikaciya_itog.png', 'Экспликация помещений (стр. 12) — итого 16 495,7 м²')">
+      <img src="docs/eksplikaciya_itog.png" alt="Экспликация итог" style="height:145px;">
+      <div class="doc-caption"><strong>Документ-основание 3: Экспликация от 01.04.2026</strong>Итого по помещениям 16 495,7 м² (+ 57,5 м²). Увеличить +</div>
     </div>
   </div>
-  <div class="footer"><span>Правовое основание: пп. «а» п. 2 ст. 24 Федерального закона от 28.03.1998 № 53-ФЗ</span><span>07 / 14</span></div>
+
+  <h3>8.1. Реальные поэтажные чертежи объекта (нажмите на любой план для увеличения)</h3>
+  <div class="grid-4">
+    <div class="doc-thumb" onclick="openDocModal('docs/plan_podval.png', 'Поэтажный план: Подвальный этаж (2 962,1 м²)')">
+      <img src="docs/plan_podval.png" alt="Чертёж подвала" style="height:130px;">
+      <div class="doc-caption"><strong>Подвал (2 962,1 м²)</strong>Зал единоборств 332,6 м², зал танцев, серверная 21,1 м²</div>
+    </div>
+    <div class="doc-thumb" onclick="openDocModal('docs/plan_1et.png', 'Поэтажный план: 1-й этаж (3 145,4 м²)')">
+      <img src="docs/plan_1et.png" alt="Чертёж 1 этажа" style="height:130px;">
+      <div class="doc-caption"><strong>1-й этаж (3 145,4 м²)</strong>Спортзал 650,7 м², 8+ каб. доп. обр. (~50 м²) -> классы СПО</div>
+    </div>
+    <div class="doc-thumb" onclick="openDocModal('docs/plan_2et.png', 'Поэтажный план: 2-й этаж (5 490,6 м²)')">
+      <img src="docs/plan_2et.png" alt="Чертёж 2 этажа" style="height:130px;">
+      <div class="doc-caption"><strong>2-й этаж (5 490,6 м²)</strong>Бассейны, столовая 235,6 м², медблок, мастерская 78,1 м²</div>
+    </div>
+    <div class="doc-thumb" onclick="openDocModal('docs/plan_3et.png', 'Поэтажный план: 3-й этаж (4 897,6 м²)')">
+      <img src="docs/plan_3et.png" alt="Чертёж 3 этажа" style="height:130px;">
+      <div class="doc-caption"><strong>3-й этаж (4 897,6 м²)</strong>Актовый зал 370 мест, библиотека 186,5 м², физика/химия/био</div>
+    </div>
+  </div>
+  <p style="font-size:13px; color:#475569; margin-top:6px;"><strong>Юридическое условие совмещения:</strong> при подаче документов на лицензирование СПО и АНО ВО необходимо закрепить конкретные номера кабинетов в справках о МТО (с разведением расписания или выделением отдельных помещений) и оформить договор аренды / безвозмездного пользования на АНО ВО.</p>
 </div>
 
-<!-- СЛАЙД 8 -->
-<div class="slide light" id="s8">
-  <div class="topbar"><span>БОЛЬШОЙ ФИЗТЕХ</span><span class="right">СВОДНАЯ МАТРИЦА 3 СЦЕНАРИЕВ</span></div>
-  <div>
-    <h1>Три стратегических сценария развития проекта (2026-2030 гг.)</h1>
-    <div class="subtitle">Сравнение траекторий с СПО и без СПО, с партнёрским и собственным ОУ ВО</div>
-  </div>
-  <div class="content">
-    <table>
-      <thead>
-        <tr><th style="width:19%;">Сценарий</th><th style="width:27%;">Механика траектории</th><th style="width:18%;">Ключевые плюсы</th><th style="width:20%;">Минусы и риски</th><th style="width:16%;">Сроки и бюджет</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Сценарий 1. Базовый</strong><br><span class="badge b-amber">Без СПО / Без ОУ ВО</span></td>
-          <td>Школа доучивает до 11 класса включительно. Синхронизация через ДПО и сетевой договор с ОУ ВО-партнёром. Поступление по ЕГЭ и олимпиадам</td>
-          <td>Минимальные стартовые затраты. Нет лицензирования СПО и ОУ ВО</td>
-          <td>Риск проходного балла ЕГЭ (2026 г.), нет страховки СПО, зависимость от квот и правил приёма партнёра</td>
-          <td>2026-2030 гг.<br><strong>Минимальный</strong></td>
-        </tr>
-        <tr>
-          <td><strong>Сценарий 2. Сбалансированный</strong><br><span class="badge b-blue">Своё СПО + Сетевое ОУ ВО</span></td>
-          <td>Срочно лицензируем СПО на базе школы (к 2028 г.). 26 учеников проходят 10-11 кл. за 1 курс СПО, получают диплом до 18 лет и без ЕГЭ по профилю идут в ОУ ВО-партнёр</td>
-          <td>Быстрый запуск СПО, подушка безопасности, сохранение отсрочки, умеренный бюджет</td>
-          <td>На уровне высшего образования сохраняется зависимость от ОУ ВО-партнёра и условий сетевого договора</td>
-          <td>СПО: 2027-2028.<br>ОУ ВО: 2030.<br><strong>Средний</strong></td>
-        </tr>
-        <tr>
-          <td><strong>Сценарий 3. Целевой</strong><br><span class="badge b-green">Своё СПО + Свой ОУ ВО</span></td>
-          <td>Ученики проходят через своё СПО. Параллельно создаётся АНО ВО (от 3 УГСН). В 2027-2029 набирается внешний пул (взрослые/заочники), в 2029 аккредитация, к 2030 свой вуз готов</td>
-          <td>Полная автономия, собственный бренд и диплом гос. образца, управление планами, отсрочка</td>
-          <td>Макс. объём УМК и документов, ежегодный внешний набор 2027-2029, требования к и.о. ректора и ППС</td>
-          <td>Набор ВО: сент. 2027.<br>Аккр.: 2029-2030.<br><strong>Полный</strong></td>
-        </tr>
-      </tbody>
-    </table>
-    <div class="banner-dark">
-      Экспертная рекомендация: утвердить Сценарий 2 как надёжный первый этап к 2028 году с одновременным запуском подготовки Сценария 3 (собственное АНО ВО к 2030 году)
-    </div>
-  </div>
-  <div class="footer"><span>Решение по целевому сценарию принимается в январе 2027 года</span><span>08 / 14</span></div>
-</div>
+<!-- СТРАНИЦА 8: РАЗДЕЛ 9 (ДОРОЖНАЯ КАРТА, БЮДЖЕТ И ПЕРВЫЕ 90 ДНЕЙ) -->
+<div class="page" id="sec9">
+  <div class="hdr"><span>РАЗДЕЛ 9. ДОРОЖНАЯ КАРТА (2026-2030), БЮДЖЕТ И ПЛАН ДЕЙСТВИЙ</span><span class="sec-num">СТР. 8</span></div>
 
-<!-- СЛАЙД 9 -->
-<div class="slide dark" id="s9">
-  <div class="topbar"><span>БОЛЬШОЙ ФИЗТЕХ</span><span class="right">ДЕТАЛЬНЫЕ ПАРАМЕТРЫ СЦЕНАРИЕВ 1, 2 И 3</span></div>
-  <div>
-    <h1>Условия реализации и критические точки каждого сценария</h1>
-    <div class="subtitle">Что требуется от команды заказчика и какие ограничения необходимо закрыть на старте</div>
-  </div>
-  <div class="content">
-    <div class="grid-3">
-      <div class="card card-accent">
-        <div class="card-title"><span class="num">01</span> Базовый (Школа + Партнёр)</div>
-        <ul>
-          <li><strong>Юрлицо:</strong> остаётся текущее ОАНО «Школа-пансион Большого Физтеха»</li>
-          <li><strong>Интеграция:</strong> дополнительные общеобразовательные программы (ДПО/ДО) + сетевой договор с профильным ОУ ВО</li>
-          <li><strong>Уязвимость:</strong> в 2030 году выпускники 11 класса сдают ЕГЭ на общих основаниях; партнёр вправе отказать в ускорении без достаточного набора баллов</li>
-        </ul>
-      </div>
-      <div class="card card-accent">
-        <div class="card-title"><span class="num">02</span> Сбалансированный (Своё СПО + Партнёр)</div>
-        <ul>
-          <li><strong>Юрлицо:</strong> то же ОАНО (добавляем ОКВЭД 85.21 и добираем лицензию СПО в Департаменте г. Москвы)</li>
-          <li><strong>Критическая дата:</strong> лицензия СПО должна быть получена до лета 2028 года для зачисления 26 девятиклассников</li>
-          <li><strong>Результат:</strong> к 2030 г. дети с дипломом СПО заходят в 1-ю волну в профильное ОУ ВО с отсрочкой и перезачётом (2-й курс)</li>
-        </ul>
-      </div>
-      <div class="card card-accent">
-        <div class="card-title"><span class="num">03</span> Целевой (Своё СПО + Свой ОУ ВО)</div>
-        <ul>
-          <li><strong>Юрлицо:</strong> регистрация отдельного АНО ВО через Минюст РФ (весна 2027 г.)</li>
-          <li><strong>Критическая дата:</strong> март 2027 г. - объявление набора внешней пилотной группы (хотя бы 10-15 чел.: взрослые, заочники, выпускники СПО)</li>
-          <li><strong>Аккредитация:</strong> март 2029 г. подача в Рособрнадзор на 3-м курсе пилота; к 2030 г. ОУ ВО аккредитовано</li>
-        </ul>
-      </div>
-    </div>
-    <div class="banner">
-      Важно: Сценарий 2 и Сценарий 3 не противоречат друг другу - колледж СПО выступает и страховкой для 26 учеников, и базой для набора в свой университет
-    </div>
-  </div>
-  <div class="footer"><span>Проработка сценариев для принятия решения в начале января 2027 года</span><span>09 / 14</span></div>
-</div>
+  <h2>9. Поэтапная дорожная карта запуска (2026-2030 гг.)</h2>
+  <p class="lead">Календарный график синхронизации лицензирования, аккредитации и движения контингента</p>
 
-<!-- СЛАЙД 10 -->
-<div class="slide light" id="s10">
-  <div class="topbar"><span>БОЛЬШОЙ ФИЗТЕХ</span><span class="right">ЮРИДИЧЕСКИЙ АУДИТ И РЕГЛАМЕНТЫ РОСОБРНАДЗОРА</span></div>
-  <div>
-    <h1>Аудит документов заказчика и регламенты лицензирования (2026 г.)</h1>
-    <div class="subtitle">ЕГРЮЛ, Устав, действующая лицензия, ПП РФ № 1490 и ПП РФ № 797</div>
-  </div>
-  <div class="content">
-    <div class="grid-3">
-      <div class="card card-accent">
-        <div class="card-title"><span class="num">01</span> Текущий статус (ЕГРЮЛ и Устав)</div>
-        <ul>
-          <li><strong>ОАНО «Школа-пансион Большого Физтеха»</strong>, ОГРН 1267700083177, рег. 11.03.2026</li>
-          <li>Лицензия № Л035-01298-77/05393973 от 23.06.2026 (Департамент образования г. Москвы)</li>
-          <li>В ЕГРЮЛ есть ОКВЭД 85.13, 85.14, 85.30, 85.41, 85.42. Для СПО необходимо добавить ОКВЭД <strong>85.21</strong> и проверить п. 2.3 Устава</li>
-        </ul>
-      </div>
-      <div class="card card-accent">
-        <div class="card-title"><span class="num">02</span> Положение о лицензировании (ПП № 1490)</div>
-        <ul>
-          <li><strong>ПП РФ № 1490 от 18.09.2020</strong> (продлено ПП РФ № 52 от 27.01.2026 до 01.09.2032): лицензия бессрочная, реестровая модель</li>
-          <li><strong>Срок рассмотрения:</strong> до <strong>5 рабочих дней</strong> через ЕПГУ при полном пакете электронных справок (МТО, ЭИОС, ОВЗ)</li>
-          <li><strong>Органы (п. 3):</strong> СПО - Департамент г. Москвы (Приказ № 1012); ОУ ВО - Рособрнадзор (Приказ № 1029)</li>
-        </ul>
-      </div>
-      <div class="card card-accent">
-        <div class="card-title"><span class="num">03</span> Аккредитация и кадры (ПП № 797)</div>
-        <ul>
-          <li><strong>ПП РФ № 797 от 19.05.2023</strong> и Приказ Рособрнадзора № 1287: срок госаккредитации - до <strong>20 рабочих дней</strong> через ИС ГА, бессрочная</li>
-          <li><strong>Требования к ректору и ППС:</strong> на этапе подачи документов в 2027 г. достаточно назначения и.о. ректора решением совета и <strong>гарантийных писем</strong> по ППС и ЭБС</li>
-        </ul>
-      </div>
-    </div>
-    <div class="grid-2" style="margin-top:0.5mm;">
-      <div class="card" style="padding:2mm 3mm; display:flex; align-items:center; gap:3mm; cursor:pointer;" onclick="openDocModal('docs/ustav_p3.png', 'Устав ОАНО «Школа-пансион Большого Физтеха» — п. 2.3 (виды образовательных программ)')">
-        <img src="docs/ustav_p3.png" alt="Устав стр. 3" style="height:26mm; width:auto; border:1px solid #CBD5E1; border-radius:1mm;">
-        <div>
-          <div style="font-size:9pt; font-weight:700; color:#0F2537;">Устав ОАНО (утв. 02.03.2026), стр. 3</div>
-          <div style="font-size:8.2pt; color:#475569;">Пункт 2.3 закрепляет дошкольное, общее, ДПО и профессиональное обучение. Для СПО проверяем/дополняем формулировки</div>
-          <div style="font-size:8pt; color:#0D9488; font-weight:700; margin-top:1mm;">Открыть документ +</div>
-        </div>
-      </div>
-      <div class="card" style="padding:2mm 3mm; display:flex; align-items:center; gap:3mm; cursor:pointer;" onclick="openDocModal('docs/licenziya_p9.png', 'Выписка из ЕГРЮЛ — сведения о действующей лицензии № Л035-01298-77/05393973')">
-        <img src="docs/licenziya_p9.png" alt="Лицензия стр. 9" style="height:26mm; width:auto; border:1px solid #CBD5E1; border-radius:1mm;">
-        <div>
-          <div style="font-size:9pt; font-weight:700; color:#0F2537;">Выписка ЕГРЮЛ / Лицензия от 23.06.2026</div>
-          <div style="font-size:8.2pt; color:#475569;">Рег. номер Л035-01298-77/05393973, Департамент образования и науки г. Москвы</div>
-          <div style="font-size:8pt; color:#0D9488; font-weight:700; margin-top:1mm;">Открыть документ +</div>
-        </div>
-      </div>
-    </div>
-    <div class="banner-dark">
-      Правовая готовность: действующая лицензия школы подтверждает прохождение базовых проверок здания СЭЗ/МЧС, что существенно ускоряет добор лицензии на СПО
-    </div>
-  </div>
-  <div class="footer"><span>Источники: Выписка ЕГРЮЛ от 24.06.2026, Устав от 02.03.2026, ПП РФ № 1490, ПП РФ № 797, Приказы № 1012, № 1029, № 1287</span><span>10 / 14</span></div>
-</div>
+  <table>
+    <thead>
+      <tr><th style="width:24%;">Этап и ключевой результат</th><th style="width:14%;">Янв-Фев 2027</th><th style="width:15%;">Март-Авг 2027</th><th style="width:15%;">Сент 2027-2028</th><th style="width:16%;">2028-2029</th><th style="width:16%;">2029-2030</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>1. Выбор модели, аудит лицензии и штата</strong></td><td style="background:#D1FAE5; font-weight:700;">Январь 2027</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td><strong>2. Регистрация АНО ВО (Минюст) + УМК 3 УГСН</strong></td><td style="background:#ECFDF5;">Февраль 2027</td><td style="background:#D1FAE5; font-weight:700;">Март-Июнь 2027</td><td></td><td></td><td></td></tr>
+      <tr><td><strong>3. Объявление приёмной кампании в ОУ ВО</strong></td><td></td><td style="background:#0F2537; color:#10B981; font-weight:700;">Март 2027 (Старт)</td><td></td><td></td><td></td></tr>
+      <tr><td><strong>4. Получение лицензий СПО и ОУ ВО (5 раб. дн.)</strong></td><td></td><td style="background:#D1FAE5; font-weight:700;">Лето 2027</td><td></td><td></td><td></td></tr>
+      <tr><td><strong>5. Внешний пилотный набор ОУ ВО (ежегодно)</strong></td><td></td><td></td><td style="background:#D1FAE5; font-weight:700;">Сент. 2027 (1-й)</td><td style="background:#ECFDF5;">Сент. 2028 (2-й)</td><td style="background:#ECFDF5;">Сент. 2029 (3-й)</td></tr>
+      <tr><td><strong>6. Вход 26 учеников в СПО (на базу 9 кл.)</strong></td><td></td><td></td><td></td><td style="background:#0F2537; color:#10B981; font-weight:700;">Сент. 2028 (1 курс)</td><td style="background:#D1FAE5; font-weight:700;">2029-2030 (Диплом)</td></tr>
+      <tr><td><strong>7. Госаккредитация ОУ ВО и переход 26 чел.</strong></td><td></td><td></td><td></td><td style="background:#DBEAFE; font-weight:700;">Март 2029 (Подача)</td><td style="background:#10B981; color:#0F1A26; font-weight:800;">2030 (Приём с отсрочкой)</td></tr>
+    </tbody>
+  </table>
 
-<!-- СЛАЙД 11 -->
-<div class="slide dark" id="s11">
-  <div class="topbar"><span>БОЛЬШОЙ ФИЗТЕХ</span><span class="right">АУДИТ МТО ЗДАНИЯ (ПР-Д ЛАЗОРЕВЫЙ, Д. 7)</span></div>
-  <div>
-    <h1>Возможность лицензирования СПО и ОУ ВО на текущих площадях</h1>
-    <div class="subtitle">Сопоставление экспликации (16 495,7 м²) с требованиями ФГОС СПО, ФГОС ВО и ПП РФ № 1490</div>
-  </div>
-  <div class="content">
-    <div class="grid-2-1">
-      <div class="card">
-        <table>
-          <thead><tr><th>Требование МТО (ФГОС и ПП № 1490)</th><th>Факт по экспликации от 01.04.2026</th><th>Вывод</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Учебные аудитории и спецклассы</strong></td><td>20+ классов (50-63 м²), кабинеты физики (87,7 м²), химии (87,8 м²), биологии (87,7 м²) с лаборантскими</td><td><span class="badge b-green">Закрыто</span></td></tr>
-            <tr><td><strong>Лаборатории и мастерские СПО/ВО</strong></td><td>15+ кабинетов доп. образования (~50 м² каждый), 2 мастерские (77,1 и 78,1 м²), черчение/ИЗО (86,2 м²)</td><td><span class="badge b-green">Под ИИ/БПЛА/3D</span></td></tr>
-            <tr><td><strong>Поточные лекции и мероприятия</strong></td><td>Актовый зал на 370 мест (397,9 м²), универсальный зал (203,7 м²)</td><td><span class="badge b-green">Готово для ВО</span></td></tr>
-            <tr><td><strong>Библиотека, ЭБС и ЭИОС</strong></td><td>Читальный зал (186,5 м²), медиатека (55,5 м²), книгохранилище (15,6 м²), серверная (21,1 м²)</td><td><span class="badge b-green">Готово (+ЭБС)</span></td></tr>
-            <tr><td><strong>Спорт, питание, медблок, МГН</strong></td><td>Спортзал (650,7 м²), зал единоборств (332,6 м²), 2 бассейна (317,4 и 72,2 м²), столовая (235,6 м²), 4 медкабинета, лифты и санузлы МГН</td><td><span class="badge b-green">Полный комплект</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="card">
-        <div class="card-title"><span class="num">М²</span> Площадь по этажам (16 495,7 м²)</div>
-        <div style="font-size:8.8pt; color:#CBD5E1;">Подвал — <strong>2 962,1 м²</strong></div>
-        <div class="bar-track"><div class="bar-fill" style="width:54%; background:#64748B;"></div></div>
-        <div style="font-size:8.8pt; color:#CBD5E1;">1 этаж — <strong>3 145,4 м²</strong></div>
-        <div class="bar-track"><div class="bar-fill" style="width:57%; background:#0D9488;"></div></div>
-        <div style="font-size:8.8pt; color:#CBD5E1;">2 этаж — <strong>5 490,6 м²</strong></div>
-        <div class="bar-track"><div class="bar-fill" style="width:100%; background:#10B981;"></div></div>
-        <div style="font-size:8.8pt; color:#CBD5E1;">3 этаж — <strong>4 897,6 м²</strong></div>
-        <div class="bar-track"><div class="bar-fill" style="width:89%; background:#34D399;"></div></div>
-        <p style="font-size:8.6pt; margin-top:2mm; color:#94A3B8;">Проектная мощность: <strong>550 мест школы + 240 мест ДОО</strong>. Дополнительно 57,5 м² лоджий и балконов. Избыточный резерв кабинетов ~50 м² позволяет развернуть лаборатории СПО и ОУ ВО без нового строительства</p>
-        <div style="margin-top:2.5mm; display:flex; align-items:center; gap:2.5mm; background:rgba(255,255,255,0.05); padding:2mm; border-radius:1.5mm; cursor:pointer;" onclick="openDocModal('docs/eksplikaciya_itog.png', 'Экспликация помещений (стр. 12) — итого 16 495,7 м²')">
-          <img src="docs/eksplikaciya_itog.png" alt="Экспликация итог" style="height:20mm; width:auto; border-radius:1mm; border:1px solid rgba(255,255,255,0.2);">
-          <div>
-            <div style="font-size:8.5pt; font-weight:700; color:#10B981;">Оригинал экспликации (01.04.2026)</div>
-            <div style="font-size:7.8pt; color:#CBD5E1;">Итого по помещениям: 16 495,7 м² (+57,5 м²). Нажмите для просмотра документа +</div>
-          </div>
-        </div>
-      </div>
+  <h3>9.1. Расчётная структура бюджета (три контура затрат)</h3>
+  <p>Точная смета проекта фиксируется после выбора сценария (2 или 3) и аудита приложения к лицензии школы, однако финансовая модель разделяется на три понятных контура:</p>
+  <div class="grid-3">
+    <div class="box" style="margin:0;">
+      <p><strong>1. Юридический и методический контур</strong></p>
+      <p style="font-size:13px; margin-bottom:0;">Изменение Устава/ОКВЭД и добор лицензии СПО; регистрация АНО ВО в Минюсте; разработка полных пакетов УМК по специальностям СПО и минимум 3 УГСН ОУ ВО; сопровождение лицензирования и аккредитации.</p>
+    </div>
+    <div class="box" style="margin:0;">
+      <p><strong>2. Инфраструктурный контур (МТО)</strong></p>
+      <p style="font-size:13px; margin-bottom:0;">Дооснащение профильных лабораторий (09.02.13 ИИ, 25.02.08 БПЛА, 15.02.09 3D) на базе имеющихся кабинетов ~50 м²; подключение ЭБС и ЭИОС; договорное закрепление площадей на АНО ВО.</p>
+    </div>
+    <div class="box" style="margin:0;">
+      <p><strong>3. Операционный контур (2027-2029)</strong></p>
+      <p style="font-size:13px; margin-bottom:0;">Привлечение внешнего пилотного набора ОУ ВО (взрослые/заочники) с марта 2027 г.; базовый ФОТ руководства (и.о. ректора, проректор) и ППС; сопровождение учебного процесса до выхода 26 учеников в 2030 г.</p>
     </div>
   </div>
-  <div class="footer"><span>Источник: Поэтажные планы с экспликацией от 01.04.2026 (Москва, СВАО, пр-д Лазоревый, д. 7)</span><span>11 / 14</span></div>
-</div>
 
-<!-- СЛАЙД 12 -->
-<div class="slide light" id="s12">
-  <div class="topbar"><span>БОЛЬШОЙ ФИЗТЕХ</span><span class="right">ПОЭТАЖНОЕ ЗОНИРОВАНИЕ И ОФОРМЛЕНИЕ МТО</span></div>
-  <div>
-    <h1>Поэтажный план размещения Школы, СПО и ОУ ВО на одной площадке</h1>
-    <div class="subtitle">Распределение учебно-вспомогательных и профильных помещений по уровням здания</div>
+  <div class="box-dark" style="margin-top:16px;">
+    <h3 style="color:#10B981; margin-top:0;">9.2. Что нужно от заказчика прямо сейчас для старта в январе 2027 года:</h3>
+    <ol style="margin-bottom:0;">
+      <li>Копия приложения к действующей лицензии школы № Л035-01298-77/05393973 (перечень разрешённых программ).</li>
+      <li>Справка по текущему штатному расписанию (педагоги, управленцы, наличие учёных степеней).</li>
+      <li>Правоустанавливающие документы на здание (собственность/аренда) для привязки СПО и АНО ВО к площадям.</li>
+      <li>Утверждение целевого сценария (рекомендуется связка Сценария 2 и Сценария 3) в начале января 2027 года.</li>
+    </ol>
   </div>
-  <div class="content">
-    <div class="grid-4">
-      <div class="card card-accent" style="padding:3mm 3.5mm;">
-        <div class="card-title" style="font-size:10pt;"><span class="num">0</span> Подвал (2 962,1 м²)</div>
-        <img src="docs/plan_podval.png" alt="Чертёж подвала" style="width:100%; height:24mm; object-fit:contain; background:#FFF; border:1px solid #CBD5E1; border-radius:1mm; margin-bottom:2mm; cursor:pointer;" onclick="openDocModal('docs/plan_podval.png', 'Поэтажный план: Подвальный этаж (2 962,1 м²)')">
-        <ul>
-          <li>Зал единоборств (332,6 м²) и инвентарная</li>
-          <li>Зал бальных танцев (55,9 м²)</li>
-          <li>Серверная здания (21,1 м²)</li>
-          <li>Раздевалки, душевые, венткамеры</li>
-        </ul>
-      </div>
-      <div class="card card-accent" style="padding:3mm 3.5mm;">
-        <div class="card-title" style="font-size:10pt;"><span class="num">1</span> 1-й этаж (3 145,4 м²)</div>
-        <img src="docs/plan_1et.png" alt="Чертёж 1 этажа" style="width:100%; height:24mm; object-fit:contain; background:#FFF; border:1px solid #CBD5E1; border-radius:1mm; margin-bottom:2mm; cursor:pointer;" onclick="openDocModal('docs/plan_1et.png', 'Поэтажный план: 1-й этаж (3 145,4 м²)')">
-        <ul>
-          <li>Спортивный зал (650,7 м²) + балкон (126,1 м²)</li>
-          <li>6+ учебных кабинетов (50-63 м²)</li>
-          <li>8+ кабинетов доп. обр. (~50 м²) -> <strong>классы СПО</strong></li>
-          <li>Методкабинет, учительская, зимний сад</li>
-        </ul>
-      </div>
-      <div class="card card-accent" style="padding:3mm 3.5mm;">
-        <div class="card-title" style="font-size:10pt;"><span class="num">2</span> 2-й этаж (5 490,6 м²)</div>
-        <img src="docs/plan_2et.png" alt="Чертёж 2 этажа" style="width:100%; height:24mm; object-fit:contain; background:#FFF; border:1px solid #CBD5E1; border-radius:1mm; margin-bottom:2mm; cursor:pointer;" onclick="openDocModal('docs/plan_2et.png', 'Поэтажный план: 2-й этаж (5 490,6 м²)')">
-        <ul>
-          <li>Бассейн 25 м (317,4 м²) + детсад (72,2 м²)</li>
-          <li>Универсальный зал (203,7 м²)</li>
-          <li>Столовая (235,6 м²) + буфет + медблок</li>
-          <li>Мастерская (78,1 м²), лаборантские, классы</li>
-        </ul>
-      </div>
-      <div class="card card-accent" style="padding:3mm 3.5mm;">
-        <div class="card-title" style="font-size:10pt;"><span class="num">3</span> 3-й этаж (4 897,6 м²)</div>
-        <img src="docs/plan_3et.png" alt="Чертёж 3 этажа" style="width:100%; height:24mm; object-fit:contain; background:#FFF; border:1px solid #CBD5E1; border-radius:1mm; margin-bottom:2mm; cursor:pointer;" onclick="openDocModal('docs/plan_3et.png', 'Поэтажный план: 3-й этаж (4 897,6 м²)')">
-        <ul>
-          <li>Актовый зал 370 мест (397,9 м²) -> <strong>лекции ВО</strong></li>
-          <li>Библиотека (186,5 м²) + медиатека (55,5 м²)</li>
-          <li>Физика, химия, био (~88 м² + лаб.), черчение</li>
-          <li>Мастерская (77,1 м²), 10+ каб. доп. обр.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="banner-dark">
-      Условие лицензирования: для СПО (на текущем ОАНО) и ОУ ВО (на новом АНО ВО) формируется раздельная справка о МТО с закреплением конкретных кабинетов, расписанием и договором пользования
-    </div>
-  </div>
-  <div class="footer"><span>Регламентная база: Справка о МТО (ПП РФ № 1490), ст. 37 и ст. 41 ФЗ № 273-ФЗ</span><span>12 / 14</span></div>
-</div>
-
-<!-- СЛАЙД 13 -->
-<div class="slide dark" id="s13">
-  <div class="topbar"><span>БОЛЬШОЙ ФИЗТЕХ</span><span class="right">ДОРОЖНАЯ КАРТА 2026-2030 (ДИАГРАММА ГАНТА)</span></div>
-  <div>
-    <h1>Поэтапная дорожная карта запуска (2026-2030 гг.)</h1>
-    <div class="subtitle">Синхронизация юридических процедур, лицензирования и контингента</div>
-  </div>
-  <div class="content">
-    <div class="card">
-      <table>
-        <thead>
-          <tr><th style="width:28%;">Этап / Ключевая задача</th><th style="width:12%;">2026-2027</th><th style="width:15%;">Март-Авг 2027</th><th style="width:15%;">Сент 2027-2028</th><th style="width:15%;">2028-2029</th><th style="width:15%;">2029-2030</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>1. Выбор сценария и аудит МТО/лицензии</strong></td><td style="background:rgba(16,185,129,0.28); font-weight:700;">Январь 2027</td><td></td><td></td><td></td><td></td></tr>
-          <tr><td><strong>2. Регистрация АНО ВО (Минюст) + УМК 3 УГСН</strong></td><td style="background:rgba(16,185,129,0.18);">Февраль 2027</td><td style="background:rgba(16,185,129,0.28); font-weight:700;">Март-Июнь 2027</td><td></td><td></td><td></td></tr>
-          <tr><td><strong>3. Объявление приёмной кампании ОУ ВО</strong></td><td></td><td style="background:#10B981; color:#0F1A26; font-weight:800;">Март 2027 (Старт)</td><td></td><td></td><td></td></tr>
-          <tr><td><strong>4. Получение лицензий СПО и ОУ ВО (5 раб. дн.)</strong></td><td></td><td style="background:rgba(16,185,129,0.28); font-weight:700;">Лето 2027</td><td></td><td></td><td></td></tr>
-          <tr><td><strong>5. Внешний пилотный набор ОУ ВО (ежегодно)</strong></td><td></td><td></td><td style="background:rgba(16,185,129,0.28); font-weight:700;">Сент. 2027 (1-й)</td><td style="background:rgba(16,185,129,0.18);">Сент. 2028 (2-й)</td><td style="background:rgba(16,185,129,0.18);">Сент. 2029 (3-й)</td></tr>
-          <tr><td><strong>6. Зачисление 26 учеников в СПО (после 9 кл.)</strong></td><td></td><td></td><td></td><td style="background:#10B981; color:#0F1A26; font-weight:800;">Сент. 2028 (1 курс)</td><td style="background:rgba(16,185,129,0.28); font-weight:700;">2029-2030 (Выпуск)</td></tr>
-          <tr><td><strong>7. Госаккредитация ОУ ВО и переход 26 чел.</strong></td><td></td><td></td><td></td><td style="background:rgba(56,189,248,0.28); font-weight:700;">Март 2029 (Подача)</td><td style="background:#10B981; color:#0F1A26; font-weight:800;">2030 (Приём с отсрочкой)</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="banner">
-      Критическая точка: для аккредитации собственного ОУ ВО к 2030 году приёмную кампанию первого внешнего набора необходимо объявить в марте 2027 года
-    </div>
-  </div>
-  <div class="footer"><span>Сроки процедур рассчитаны по ПП РФ № 1490 (5 раб. дн.) и ПП РФ № 797 (20 раб. дн.)</span><span>13 / 14</span></div>
-</div>
-
-<!-- СЛАЙД 14 -->
-<div class="slide light" id="s14">
-  <div class="topbar"><span>БОЛЬШОЙ ФИЗТЕХ</span><span class="right">РАСЧЁТНАЯ МОДЕЛЬ БЮДЖЕТА И ПЛАН ПЕРВЫХ 90 ДНЕЙ</span></div>
-  <div>
-    <h1>Структура затрат по сценариям и первые шаги в январе 2027</h1>
-    <div class="subtitle">Три контура бюджета (точная смета фиксируется после выбора модели и аудита приложения к лицензии)</div>
-  </div>
-  <div class="content">
-    <div class="grid-3">
-      <div class="card card-accent">
-        <div class="card-title"><span class="num">01</span> Юридический и методический контур</div>
-        <ul>
-          <li>Корректировка Устава/ОКВЭД и добор лицензии СПО (Сценарии 2-3)</li>
-          <li>Регистрация АНО ВО в Минюсте (Сценарий 3)</li>
-          <li>Разработка полных пакетов УМК по каждой специальности СПО и 3 УГСН ОУ ВО</li>
-          <li>Экспертное сопровождение лицензирования и аккредитации</li>
-        </ul>
-      </div>
-      <div class="card card-accent">
-        <div class="card-title"><span class="num">02</span> Инфраструктурный контур (МТО)</div>
-        <ul>
-          <li>Специализированное оснащение лабораторий под ИИ (09.02.13), БПЛА (25.02.08), 3D (15.02.09) на базе имеющихся кабинетов ~50 м²</li>
-          <li>Подключение ЭБС и ЭИОС под требования ФГОС СПО и ОУ ВО</li>
-          <li>Договорное закрепление помещений на АНО ВО</li>
-        </ul>
-      </div>
-      <div class="card card-accent">
-        <div class="card-title"><span class="num">03</span> Операционный контур (2027-2029)</div>
-        <ul>
-          <li>Запуск и маркетинг внешнего пилотного набора ОУ ВО (взрослые/заочники) с марта 2027 г.</li>
-          <li>Базовый ФОТ управленческой команды (и.о. ректора, проректор, методисты) и привлечённого ППС</li>
-          <li>Текущее содержание образовательных программ до выхода 26 учеников в 2030 г.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="banner-dark">
-      Первые 90 дней (январь - март 2027): 1) Передача приложения к лицензии № Л035-01298-77/05393973 и справки по штату · 2) Выбор Сценария 2 или 3 · 3) Утверждение сметы и старт лицензирования СПО / регистрации АНО ВО
-    </div>
-  </div>
-  <div class="footer"><span>Готово к утверждению на стратегической сессии · Декабрь 2026</span><span>14 / 14</span></div>
 </div>
 
 </div>
 
-<!-- MODAL PHOTO / DOC -->
+<!-- MODAL -->
 <div class="modal-overlay" id="photoModal" onclick="if(event.target===this) closePhotoModal()">
-  <div class="modal-box" style="max-width:1040px; max-height:92vh; overflow-y:auto;">
+  <div class="modal-box">
     <button class="modal-close" onclick="closePhotoModal()">×</button>
-    <div id="modalTitle" style="color:#10B981; font-size:13px; font-weight:700; margin-bottom:10px;">Кампус «Школа-пансион Большого Физтеха» (пр-д Лазоревый, д. 7 · 16 495,7 м²)</div>
-    <img id="modalImg" src="campus.jpg" alt="Документ Большой Физтех" style="width:100%; border-radius:4px; display:block; background:#FFF;">
+    <div id="modalTitle" style="color:#10B981; font-size:14px; font-weight:700; margin-bottom:10px;">Документ</div>
+    <img id="modalImg" src="" alt="Документ" style="width:100%; border-radius:4px; display:block; background:#FFF;">
   </div>
 </div>
 
 <script>
-  const slides = Array.from(document.querySelectorAll('.slide'));
-  let curIdx = 0;
-
-  function jumpToSlide(id) {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      curIdx = slides.indexOf(el);
-    }
-  }
-  function nextSlide() {
-    if (curIdx < slides.length - 1) {
-      curIdx++;
-      slides[curIdx].scrollIntoView({ behavior: 'smooth', block: 'start' });
-      document.getElementById('slideSelect').value = slides[curIdx].id;
-    }
-  }
-  function prevSlide() {
-    if (curIdx > 0) {
-      curIdx--;
-      slides[curIdx].scrollIntoView({ behavior: 'smooth', block: 'start' });
-      document.getElementById('slideSelect').value = slides[curIdx].id;
-    }
-  }
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight' || e.key === 'PageDown') nextSlide();
-    if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevSlide();
-  });
-  function openPhotoModal() {
-    document.getElementById('modalImg').src = 'campus.jpg';
-    document.getElementById('modalTitle').textContent = 'Кампус «Школа-пансион Большого Физтеха» (пр-д Лазоревый, д. 7 · 16 495,7 м²)';
-    document.getElementById('photoModal').classList.add('open');
-  }
   function openDocModal(src, title) {
     document.getElementById('modalImg').src = src;
     document.getElementById('modalTitle').textContent = title;
     document.getElementById('photoModal').classList.add('open');
   }
-  function closePhotoModal() { document.getElementById('photoModal').classList.remove('open'); }
+  function closePhotoModal() {
+    document.getElementById('photoModal').classList.remove('open');
+  }
 </script>
 </body>
 </html>
