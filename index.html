@@ -299,7 +299,7 @@
     align-items: flex-start;
     gap: 10px;
   }
-  .bf-lbl.row-cont { background: #FFFBEB; border-top: 2px solid #F59E0B; }
+  .bf-lbl.row-cont { background: #F1F5F9; border-top: 2px solid #0F2537; }
   .bf-dot {
     width: 10px;
     height: 10px;
@@ -328,7 +328,7 @@
     background: #FFFFFF;
   }
   .bf-cell.yr-start { border-left: 2px solid #CBD5E1; }
-  .bf-cell.row-cont { background: #FFFBEB; border-top: 2px solid #F59E0B; }
+  .bf-cell.row-cont { background: #F1F5F9; border-top: 2px solid #0F2537; }
   .bf-bar {
     z-index: 2;
     align-self: center;
@@ -360,7 +360,15 @@
   .b-red { background: linear-gradient(90deg, #B91C1C, #DC2626); }
   .b-teal { background: linear-gradient(90deg, #0F766E, #0D9488); }
   .b-green { background: linear-gradient(90deg, #047857, #10B981); }
-  .b-gold { background: linear-gradient(90deg, #B45309, #D97706); }
+  .b-gold {
+    background: linear-gradient(90deg, #0A192F 0%, #1E3A5F 55%, #0F766E 100%);
+    border: 1px solid #334155;
+    height: 34px;
+    font-size: 13px;
+    letter-spacing: 0.3px;
+    padding: 0 18px;
+    justify-content: space-between;
+  }
   .b-soft-navy { background: #F1F5F9; color: #334155; border: 1px dashed #94A3B8; box-shadow: none; font-weight: 600; }
   .b-soft-blue { background: #EFF6FF; color: #1E40AF; border: 1px dashed #93C5FD; box-shadow: none; font-weight: 600; }
   .b-soft-teal { background: #F0FDFA; color: #115E59; border: 1px dashed #5EEAD4; box-shadow: none; font-weight: 600; }
@@ -1095,7 +1103,7 @@
     <span><i style="background:#DC2626;"></i>Приёмные кампании и вехи</span>
     <span><i style="background:#0D9488;"></i>Лицензии, МТО и учебный цикл</span>
     <span><i style="background:#10B981;"></i>Госаккредитация и 2030 г.</span>
-    <span><i style="background:#D97706;"></i>Сквозное сопровождение (Блок Д)</span>
+    <span><i style="background:linear-gradient(90deg,#0A192F,#0F766E);"></i>Сквозное сопровождение и Минобрнауки (Блок Д)</span>
   </div>
 
   <div class="bf-gantt-hint">↔ Двигайте синий ползунок под таблицей вправо-влево, чтобы просмотреть весь календарь (2027-2030 гг.) целиком</div>
@@ -1229,10 +1237,10 @@
 
       <!-- ROW 7 (grid-row: 9) - СКВОЗНОЕ СОПРОВОЖДЕНИЕ -->
       <div class="bf-lbl row-cont" style="grid-row:9;">
-        <span class="bf-dot" style="background:#D97706;"></span>
+        <span class="bf-dot" style="background:#0A192F;"></span>
         <div class="bf-lbl-body">
           <div class="bf-lbl-title">7. Сквозное сопровождение (Блок Д)</div>
-          <div class="bf-lbl-sub">Непрерывно 2027-2030 · КНД, 53-ФЗ, GR</div>
+          <div class="bf-lbl-sub">Команда Татьяны Яблоновской + Минобрнауки</div>
           <button class="btn-more" onclick="openScenario('gs7')">Подробнее →</button>
         </div>
       </div>
@@ -1240,7 +1248,11 @@
       <div class="bf-cell yr-start row-cont" style="grid-column:6; grid-row:9;"></div><div class="bf-cell row-cont" style="grid-column:7; grid-row:9;"></div><div class="bf-cell row-cont" style="grid-column:8; grid-row:9;"></div><div class="bf-cell row-cont" style="grid-column:9; grid-row:9;"></div>
       <div class="bf-cell yr-start row-cont" style="grid-column:10; grid-row:9;"></div><div class="bf-cell row-cont" style="grid-column:11; grid-row:9;"></div><div class="bf-cell row-cont" style="grid-column:12; grid-row:9;"></div><div class="bf-cell row-cont" style="grid-column:13; grid-row:9;"></div>
       <div class="bf-cell yr-start row-cont" style="grid-column:14; grid-row:9;"></div><div class="bf-cell row-cont" style="grid-column:15; grid-row:9;"></div><div class="bf-cell row-cont" style="grid-column:16; grid-row:9;"></div>
-      <div class="bf-bar b-gold" data-bar="s7" style="grid-column:2/17; grid-row:9;" onclick="openScenario('gs7')">Непрерывное методическое, юридическое и GR-сопровождение (Команда Татьяны Яблоновской) · КНД Рособрнадзора · Контроль отсрочек 53-ФЗ (2027 - 2030 гг.)</div>
+      <div class="bf-bar b-gold" data-bar="s7" style="grid-column:2/17; grid-row:9;" onclick="openScenario('gs7')">
+        <span>Непрерывное сопровождение Команды Татьяны Яблоновской</span>
+        <span>Взаимодействие с Минобрнауки, Минпросвещения и Рособрнадзором (КНД)</span>
+        <span>Контроль отсрочек по 53-ФЗ и перевод потока до 2030 года →</span>
+      </div>
     </div>
   </div>
 
